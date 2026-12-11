@@ -19,6 +19,8 @@ const lessons = defineCollection({
     steps: z.number(),
     /** Vue affichée par défaut sur mobile : clock, staff, keyboard ou roll. */
     mainView: z.enum(['clock', 'staff', 'keyboard', 'roll']).default('clock'),
+    /** « distance » tant que les intervalles n'ont pas été vus : la lecture ne donne que les demi-tons. */
+    readingMode: z.enum(['distance', 'intervalle']).default('intervalle'),
     resources: z.array(z.object({ title: z.string(), url: z.string().url(), note: z.string().optional() })),
     source: z.object({ title: z.string(), url: z.string().url() }),
   }),

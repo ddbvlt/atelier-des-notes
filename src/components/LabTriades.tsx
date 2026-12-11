@@ -10,7 +10,7 @@ import Challenges, { type Defi } from './Challenges';
 const LESSON = 'triades';
 const ROOTS = ['C4', 'Db4', 'D4', 'Eb4', 'E4', 'F4', 'F#4', 'G4', 'Ab4', 'A4', 'Bb4', 'B4'].map(parseNote);
 const QUALITIES: TriadQuality[] = ['majeur', 'mineur', 'diminué', 'augmenté'];
-const POSITIONS = ['Fondamentale', '1er renversement', '2e renversement'];
+const POSITIONS = ['Position fondamentale', '1er renversement', '2e renversement'];
 const DEFIS: Defi[] = [
   { id: 'mineur-blanches', texte: 'Trouve un accord mineur qui se joue seulement sur des touches blanches.' },
   { id: 'diminue-blanches', texte: 'Trouve l’accord diminué qui tient sur trois touches blanches.' },

@@ -40,14 +40,16 @@ import { arpegePuisAccord } from '../../lib/ecriture';
 export const etapes = [
   {
     titre: 'L’accord de do majeur',
-    texte: `Do, mi et sol forment un accord de trois notes. On part de do, la **fondamentale**, on ajoute une tierce majeure (mi, 4 demi-tons) puis une tierce mineure (sol, 3 demi-tons de plus).
+    texte: `Do, mi et sol forment un accord de trois notes. On part de do, la **fondamentale** de l’accord. On ajoute mi, une tierce majeure plus haut (4 demi-tons), puis sol, une tierce mineure au-dessus de mi (3 demi-tons de plus).
+
+Mi est appelée la **tierce** de l’accord. Sol est appelée la **quinte**, parce que de do à sol on compte cinq noms : do, ré, mi, fa, sol. Ici la fondamentale est en bas : on dit que l’accord est en **position fondamentale**.
 
 Sur l’horloge, les trois notes dessinent un triangle. Ses côtés mesurent 4, 3 et 5 demi-tons. Le côté de 5 ramène de sol à do.`,
     notes: arpegePuisAccord(['C4', 'E4', 'G4']),
   },
   {
     titre: 'L’accord de do mineur',
-    texte: `Remplace mi par mi♭. La première tierce devient mineure et la seconde majeure : 3 puis 4 demi-tons.
+    texte: `Remplace mi par mi♭. La tierce du bas devient mineure et celle du haut majeure : 3 puis 4 demi-tons.
 
 Le triangle a les mêmes côtés que celui de do majeur, mais dans l’autre sens, comme dans un miroir. À l’écoute, l’accord est plus sombre.`,
     notes: arpegePuisAccord(['C4', 'Eb4', 'G4']),
@@ -77,6 +79,8 @@ Sur l’horloge, on retrouve exactement le même triangle, tourné pour partir d
     titre: 'Renverser l’accord',
     vue: 'staff',
     texte: `Monte do d’une octave : l’accord devient mi, sol, do. C’est toujours do majeur, mais la note la plus grave est maintenant la tierce. On dit que l’accord est en **premier renversement**.
+
+Si tu montes aussi mi d’une octave, l’accord devient sol, do, mi. La quinte est en bas : c’est le **deuxième renversement**.
 
 Le clavier et la portée changent. L’horloge, elle, ne change pas : ce sont les mêmes notes, donc le même triangle.`,
     notes: arpegePuisAccord(['E4', 'G4', 'C5'], [1, 2, 0]),

@@ -86,6 +86,7 @@ takeaway: "Ce qu’il faut retenir, en une ou deux phrases."
 legend: [Note grave, Note aiguë]  # noms des couleurs : corail, violet, vert
 steps: 2                          # nombre d’étapes de « Découvrir »
 mainView: clock                   # vue montrée d’abord sur mobile : clock, staff, keyboard ou roll
+readingMode: intervalle           # « distance » si les intervalles n’ont pas encore été vus : la lecture ne donne que les demi-tons
 resources:
   - title: Un lien utile
     url: https://example.org/

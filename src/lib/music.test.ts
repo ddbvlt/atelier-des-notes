@@ -97,6 +97,10 @@ describe('scène', () => {
     const s = sceneFromSpec('a', [['C4', 0, 0, 1], ['E4', 1, 1, 1]]);
     expect(readScene(s)).toEqual({ title: 'do → mi : 4 demi-tons', sub: 'Tierce majeure · deux tons' });
   });
+  it('se contente des demi-tons en mode « distance »', () => {
+    const s = sceneFromSpec('a', [['E4', 0, 0, 1], ['F4', 1, 1, 1]]);
+    expect(readScene(s, 'distance')).toEqual({ title: 'mi → fa : 1 demi-ton', sub: 'Un demi-ton' });
+  });
   it('lit une triade renversée', () => {
     const s = sceneFromSpec('b', [['E4', 1, 0, 1], ['G4', 2, 0, 1], ['C5', 0, 0, 1]]);
     expect(readScene(s)).toEqual({ title: 'Do majeur : 4 + 3', sub: 'mi – sol – do · 1er renversement' });

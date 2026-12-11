@@ -561,6 +561,11 @@ main {
 }
 
 /* Ateliers */
+.lab-note {
+  margin-top: -0.4em;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
 .lab-instruction {
   margin-top: 0;
   font-weight: 500;

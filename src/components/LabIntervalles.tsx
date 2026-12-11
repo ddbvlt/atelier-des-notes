@@ -60,6 +60,7 @@ export default function LabIntervalles() {
   return (
     <div className="lab">
       <p className="lab-instruction">Choisis la note grave, puis clique sur une note plus aiguë du clavier.</p>
+      <p className="lab-note">Si tu choisis des notes plus éloignées, la lecture donne aussi le nom de l’intervalle (quarte, quinte…). Ces intervalles seront expliqués dans une prochaine leçon.</p>
       <fieldset className="choice-row">
         <legend>Note grave</legend>
         {LETTERS_FR.map((l, i) => (

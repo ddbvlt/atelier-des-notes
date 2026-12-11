@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { useScene } from './useScene';
 import { $audioStatus, $noteHandler, $playhead, $scene } from '../lib/store';
-import { readScene, type ViewName } from '../lib/scene';
+import { readScene, type ReadingMode, type ViewName } from '../lib/scene';
 import { ensureAudio, playMidi, playScene, stopAll, stopIfOtherScene } from './audio';
 import { downloadSceneMidi } from './midi';
 import Clock from './Clock';
@@ -20,6 +20,8 @@ interface Props {
   legend?: string[];
   /** Vue affichée par défaut sur mobile (une seule vue à la fois sur petit écran). */
   mainView?: MainView;
+  /** « distance » : la lecture compte les demi-tons sans nommer les intervalles (pas encore vus). */
+  readingMode?: ReadingMode;
 }
 
 const VIEWS: { name: MainView; title: string }[] = [
@@ -52,14 +54,14 @@ function View({ name, title, veiled, current, children }: { name: ViewName; titl
 }
 
 /** La scène : quatre vues reliées + lecture du contenu + barre d'écoute. */
-export default function Scene({ slug, legend = [], mainView = 'clock' }: Props) {
+export default function Scene({ slug, legend = [], mainView = 'clock', readingMode = 'intervalle' }: Props) {
   const [mobileView, setMobileView] = useState<MainView>(mainView);
   const scene = useScene();
   const playhead = useStore($playhead);
   const status = useStore($audioStatus);
   const playing = playhead !== null;
   const veil = scene.veil ?? {};
-  const reading = readScene(scene);
+  const reading = readScene(scene, readingMode);
   const roles = [...new Set(scene.notes.map((n) => n.role))].filter((r) => r < 3).sort();
   const legendNames = scene.legend ?? legend;
 

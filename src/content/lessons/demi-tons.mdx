@@ -9,6 +9,7 @@ intro: "Le demi-ton est la plus petite distance entre deux notes du clavier. On 
 takeaway: "Un demi-ton sépare deux touches voisines, qu’elles soient blanches ou noires. Un ton vaut deux demi-tons."
 legend: [Départ, Arrivée]
 steps: 5
+readingMode: distance            # pas encore de noms d’intervalles dans la lecture
 mainView: keyboard                # vue montrée d’abord sur mobile
 resources:
   - title: Ableton Learning Music — Notes et gammes
@@ -43,7 +44,7 @@ export const etapes = [
     vue: 'clock',
     texte: `Écoute cette montée de do à do. Elle passe par toutes les touches, blanches et noires, sans en sauter aucune. C’est la gamme chromatique.
 
-Entre do et le do suivant, il y a douze notes différentes. Sur l’horloge, chaque note avance d’une heure, et après douze heures on retombe sur do.`,
+Entre un do et le do suivant, il y a douze notes différentes. Cette distance d’un do au suivant s’appelle une **octave**. Sur l’horloge, chaque note avance d’une heure, et après douze heures on retombe sur do, une octave plus haut.`,
     notes: [
       ['C4', 0, 0, 0.5], ['C#4', 3, 0.5, 0.5], ['D4', 3, 1, 0.5], ['D#4', 3, 1.5, 0.5], ['E4', 3, 2, 0.5],
       ['F4', 3, 2.5, 0.5], ['F#4', 3, 3, 0.5], ['G4', 3, 3.5, 0.5], ['G#4', 3, 4, 0.5], ['A4', 3, 4.5, 0.5],
@@ -77,7 +78,7 @@ Ce sont les deux seuls endroits du clavier où deux touches blanches sont à un 
     vue: 'staff',
     texte: `Le dièse (♯) monte une note d’un demi-ton, le bémol (♭) la descend d’un demi-ton. La touche noire entre do et ré peut donc s’appeler do♯ ou ré♭.
 
-Les deux noms désignent le même son : on dit que ces notes sont **enharmoniques**. La différence se voit seulement sur la portée : do♯ s’écrit à la place de do, avec un dièse, et ré♭ à la place de ré, avec un bémol.`,
+Les deux noms désignent le même son : on dit que ces notes sont **enharmoniques**. La différence se voit seulement sur la portée, les cinq lignes où l’on écrit les notes : do♯ s’écrit à la place de do, avec un dièse devant, et ré♭ à la place de ré, avec un bémol devant.`,
     notes: [['C4', 0, 0, 1], ['C#4', 1, 1, 1], ['Db4', 1, 2, 1]],
     lecture: { titre: 'do♯ et ré♭', sous: 'le même son, écrit de deux façons' },
   },

@@ -132,15 +132,24 @@ export function readTriad(scene: Scene): TriadReading | null {
   return { name, stack: [lower, upper], inversion, ordered };
 }
 
+/**
+ * Niveau de lecture : « distance » compte seulement les demi-tons (avant la leçon sur les intervalles),
+ * « intervalle » nomme aussi l'intervalle et l'accord.
+ */
+export type ReadingMode = 'distance' | 'intervalle';
+
 /** Lecture du contenu affichée au-dessus des vues. */
-export function readScene(scene: Scene): { title: string; sub?: string } {
+export function readScene(scene: Scene, mode: ReadingMode = 'intervalle'): { title: string; sub?: string } {
   if (scene.caption) return scene.caption;
   const notes = distinctNotes(scene);
   if (notes.length === 0) return { title: 'Choisis des notes', sub: 'Clique sur le clavier ou l’horloge.' };
-  if (notes.length === 1) return { title: noteName(notes[0].note), sub: `${notes[0].note.oct}e octave` };
+  if (notes.length === 1) return { title: noteName(notes[0].note) };
   if (notes.length === 2) {
     const [a, b] = [...notes].sort((x, y) => x.midi - y.midi || x.note.letter - y.note.letter);
     const info = intervalName(a.note, b.note);
+    if (mode === 'distance') {
+      return { title: `${noteName(a.note)} → ${noteName(b.note)} : ${semisLabel(info.semis)}`, sub: capitalize(semisInTones(info.semis)) };
+    }
     return {
       title: `${noteName(a.note)} → ${noteName(b.note)} : ${semisLabel(info.semis)}`,
       sub: `${capitalize(info.name)} · ${semisInTones(info.semis)}`,
