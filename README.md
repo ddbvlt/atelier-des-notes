@@ -81,8 +81,8 @@ order: 4                          # place dans le cursus (et précédente / suiv
 part: Fondamentaux                # partie du cursus
 duration: 5 min
 kicker: Sept demi-tons            # petite ligne au-dessus du titre
-intro: Une phrase qui donne envie.
-takeaway: Ce qu’il faut retenir, en une ou deux phrases.
+intro: "Une phrase qui présente la leçon."   # entre guillemets si le texte contient « : »
+takeaway: "Ce qu’il faut retenir, en une ou deux phrases."
 legend: [Note grave, Note aiguë]  # noms des couleurs : corail, violet, vert
 steps: 2                          # nombre d’étapes de « Découvrir »
 mainView: clock                   # vue montrée d’abord sur mobile : clock, staff, keyboard ou roll

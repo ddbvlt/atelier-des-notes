@@ -85,7 +85,7 @@ export default function Stepper({ lesson, etapes }: Props) {
       </div>
       {i === etapes.length - 1 && (
         <p className="step-end">
-          Tu as fait le tour. Passe à <a href="#experimenter" data-tab-link="experimenter">Expérimenter</a> pour manipuler toi-même.
+          C’était la dernière étape. Dans l’onglet <a href="#experimenter" data-tab-link="experimenter">Expérimenter</a>, tu peux essayer avec tes propres notes.
         </p>
       )}
     </div>

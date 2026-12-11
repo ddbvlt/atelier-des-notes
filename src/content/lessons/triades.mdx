@@ -4,9 +4,9 @@ slug: triades
 order: 3
 part: Harmonie
 duration: 7 min
-kicker: Les quatre triades
-intro: Empile deux tierces et tu obtiens un accord de trois notes. Sur l’horloge, il dessine un triangle — et chaque qualité a le sien.
-takeaway: Majeur 4 + 3, mineur 3 + 4, diminué 3 + 3, augmenté 4 + 4. Le triangle ne change pas quand on transpose ou qu’on renverse.
+kicker: "Majeur, mineur, diminué, augmenté"
+intro: "Une triade est un accord de trois notes, construit en empilant deux tierces. Selon les tierces choisies, on obtient quatre sortes d’accords."
+takeaway: "Un accord majeur empile 4 + 3 demi-tons, un mineur 3 + 4, un diminué 3 + 3 et un augmenté 4 + 4. Sur l’horloge, chaque sorte d’accord a sa forme, qui reste la même quand on change de note de départ ou d’ordre des notes."
 legend: [Fondamentale, Tierce, Quinte]
 steps: 6
 mainView: clock                # vue montrée d’abord sur mobile
@@ -39,46 +39,46 @@ import { arpegePuisAccord } from '../../lib/ecriture';
 
 export const etapes = [
   {
-    titre: 'Do majeur',
-    texte: `Do, mi, sol : une tierce majeure (4) puis une tierce mineure (3).
+    titre: 'L’accord de do majeur',
+    texte: `Do, mi et sol forment un accord de trois notes. On part de do, la **fondamentale**, on ajoute une tierce majeure (mi, 4 demi-tons) puis une tierce mineure (sol, 3 demi-tons de plus).
 
-Sur l’horloge, les trois notes dessinent un **triangle**. Ses côtés valent 4, 3 et 5 : le 5 referme le tour jusqu’à do.`,
+Sur l’horloge, les trois notes dessinent un triangle. Ses côtés mesurent 4, 3 et 5 demi-tons. Le côté de 5 ramène de sol à do.`,
     notes: arpegePuisAccord(['C4', 'E4', 'G4']),
   },
   {
-    titre: 'Do mineur',
-    texte: `Baisse la tierce d’un demi-ton : **mi♭**. On a maintenant 3 puis 4.
+    titre: 'L’accord de do mineur',
+    texte: `Remplace mi par mi♭. La première tierce devient mineure et la seconde majeure : 3 puis 4 demi-tons.
 
-Le triangle se retourne **en miroir**. Même forme, autre sens — et un son plus sombre.`,
+Le triangle a les mêmes côtés que celui de do majeur, mais dans l’autre sens, comme dans un miroir. À l’écoute, l’accord est plus sombre.`,
     notes: arpegePuisAccord(['C4', 'Eb4', 'G4']),
   },
   {
-    titre: 'Do diminué',
-    texte: `Baisse aussi la quinte : **sol♭**. Deux tierces mineures : 3 + 3.
+    titre: 'L’accord de do diminué',
+    texte: `Baisse aussi sol en sol♭. On a maintenant deux tierces mineures : 3 puis 3 demi-tons.
 
-Le triangle se resserre et laisse un grand **vide de 6** pour revenir à do. Le son est tendu.`,
+Le triangle se resserre, et le côté qui revient à do mesure 6 demi-tons. L’accord sonne tendu, comme s’il demandait une suite.`,
     notes: arpegePuisAccord(['C4', 'Eb4', 'Gb4']),
   },
   {
-    titre: 'Do augmenté',
-    texte: `Repars de do majeur et monte la quinte : **sol♯**. Deux tierces majeures : 4 + 4.
+    titre: 'L’accord de do augmenté',
+    texte: `Reprends do majeur et monte sol en sol♯. On a maintenant deux tierces majeures : 4 puis 4 demi-tons.
 
-Le triangle devient **régulier** : 4, 4, 4. Il coupe l’octave en trois parts égales.`,
+Les trois côtés mesurent 4 demi-tons. Le triangle est régulier et partage l’octave en trois parts égales.`,
     notes: arpegePuisAccord(['C4', 'E4', 'G#4']),
   },
   {
-    titre: 'Fa majeur : transposer',
-    texte: `Fa, la, do : encore 4 + 3. C’est un accord majeur, construit sur fa.
+    titre: 'L’accord de fa majeur',
+    texte: `Fa, la et do forment aussi un accord majeur : 4 puis 3 demi-tons, comme do, mi, sol.
 
-Sur l’horloge, c’est **le même triangle**, simplement tourné. Transposer, c’est faire tourner la forme.`,
+Sur l’horloge, on retrouve exactement le même triangle, tourné pour partir de fa. Changer la note de départ d’un accord s’appelle **transposer**.`,
     notes: arpegePuisAccord(['F4', 'A4', 'C5']),
   },
   {
-    titre: 'Do majeur, 1er renversement',
+    titre: 'Renverser l’accord',
     vue: 'staff',
-    texte: `Passe do au-dessus : mi, sol, do. La tierce (violet) est maintenant en bas : c’est le **1er renversement**.
+    texte: `Monte do d’une octave : l’accord devient mi, sol, do. C’est toujours do majeur, mais la note la plus grave est maintenant la tierce. On dit que l’accord est en **premier renversement**.
 
-Le clavier et la portée changent. L’horloge, elle, ne bouge pas : ce sont les mêmes notes, donc le même triangle.`,
+Le clavier et la portée changent. L’horloge, elle, ne change pas : ce sont les mêmes notes, donc le même triangle.`,
     notes: arpegePuisAccord(['E4', 'G4', 'C5'], [1, 2, 0]),
   },
 ];
@@ -96,10 +96,10 @@ export const majMin = [
 
 export const oreille = majMin.map(([notes, r]) => ({
   notes: arpegePuisAccord(notes),
-  question: 'Écoute : accord majeur ou mineur ?',
+  question: 'Écoute cet accord. Est-il majeur ou mineur ?',
   choix: ['Majeur', 'Mineur'],
   reponse: r,
-  explication: r === 'Majeur' ? 'Majeur : 4 + 3, la grande tierce en bas.' : 'Mineur : 3 + 4, la petite tierce en bas.',
+  explication: r === 'Majeur' ? 'Dans un accord majeur, la tierce du bas est majeure (4 demi-tons).' : 'Dans un accord mineur, la tierce du bas est mineure (3 demi-tons).',
 }));
 
 export const oeil = [
@@ -113,11 +113,11 @@ export const oeil = [
   [['Bb4', 'D5', 'F5'], 'Majeur'],
 ].map(([notes, r]) => ({
   notes: arpegePuisAccord(notes),
-  question: 'Regarde le triangle : quelle est la qualité de cet accord ?',
+  question: 'D’après le triangle, de quelle sorte d’accord s’agit-il ?',
   choix: ['Majeur', 'Mineur', 'Diminué', 'Augmenté'],
   reponse: r,
   montrer: ['clock'],
-  explication: 'Lis les côtés à partir de la fondamentale (corail) : 4 + 3 majeur, 3 + 4 mineur, 3 + 3 diminué, 4 + 4 augmenté.',
+  explication: 'Pars de la fondamentale (en corail) et lis les deux premiers côtés : 4 et 3 pour majeur, 3 et 4 pour mineur, 3 et 3 pour diminué, 4 et 4 pour augmenté.',
 }));
 
 <Decouvrir>

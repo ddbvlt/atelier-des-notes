@@ -12,9 +12,9 @@ const ROOTS = ['C4', 'Db4', 'D4', 'Eb4', 'E4', 'F4', 'F#4', 'G4', 'Ab4', 'A4', '
 const QUALITIES: TriadQuality[] = ['majeur', 'mineur', 'diminué', 'augmenté'];
 const POSITIONS = ['Fondamentale', '1er renversement', '2e renversement'];
 const DEFIS: Defi[] = [
-  { id: 'mineur-blanches', texte: 'Trouve un accord mineur joué uniquement sur des touches blanches.' },
+  { id: 'mineur-blanches', texte: 'Trouve un accord mineur qui se joue seulement sur des touches blanches.' },
   { id: 'diminue-blanches', texte: 'Trouve l’accord diminué qui tient sur trois touches blanches.' },
-  { id: 'augmente-meme-triangle', texte: 'Trouve un autre accord augmenté qui dessine le même triangle que do augmenté.' },
+  { id: 'augmente-meme-triangle', texte: 'Trouve un autre accord augmenté qui a les mêmes notes sur l’horloge que do augmenté.' },
 ];
 
 /** Construit les notes de l'accord dans la plage du clavier (do4 → si5). */
@@ -54,7 +54,7 @@ export default function LabTriades() {
     ];
     wins.forEach(([id, ok]) => ok && markChallenge(LESSON, id));
     const won = wins.find(([, ok]) => ok);
-    setFlash(won ? `Défi réussi : ${DEFIS.find((d) => d.id === won[0])!.texte}` : null);
+    setFlash(won ? 'Défi réussi !' : null);
   }, [root, quality, inv, active]);
 
   const pick = <T,>(set: (v: T) => void) => (v: T) => {
@@ -64,7 +64,7 @@ export default function LabTriades() {
 
   return (
     <div className="lab">
-      <p className="lab-instruction">Choisis une fondamentale, une qualité et une position. Regarde le triangle sur l’horloge.</p>
+      <p className="lab-instruction">Choisis la note de départ, la sorte d’accord et la note placée en bas. Observe comment le triangle change sur l’horloge.</p>
       <fieldset className="choice-row roots">
         <legend>Fondamentale</legend>
         {ROOTS.map((r, i) => (

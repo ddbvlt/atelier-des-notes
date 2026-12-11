@@ -8,9 +8,9 @@ import { useLabTab } from './useLabTab';
 import Challenges, { type Defi } from './Challenges';
 
 const DEFIS: Defi[] = [
-  { id: 'deux-blanches', texte: 'Trouve deux touches blanches voisines séparées par un seul demi-ton.' },
+  { id: 'deux-blanches', texte: 'Trouve deux touches blanches à un demi-ton l’une de l’autre.' },
   { id: 'ton-noires', texte: 'Trouve un ton entre deux touches noires.' },
-  { id: 'trois-demi-tons', texte: 'Fais un écart de 3 demi-tons.' },
+  { id: 'trois-demi-tons', texte: 'Choisis deux notes à 3 demi-tons l’une de l’autre.' },
 ];
 
 const LESSON = 'demi-tons';
@@ -49,7 +49,7 @@ export default function LabDemiTons() {
       ['trois-demi-tons', d === 3],
     ];
     const won = wins.find(([, ok]) => ok);
-    setFlash(won ? `Défi réussi : ${DEFIS.find((x) => x.id === won[0])!.texte}` : null);
+    setFlash(won ? 'Défi réussi !' : null);
     wins.forEach(([id, ok]) => ok && markChallenge(LESSON, id));
   }, [start, end, active]);
 
@@ -67,10 +67,10 @@ export default function LabDemiTons() {
     <div className="lab">
       <p className="lab-instruction">
         {!start
-          ? 'Clique une note sur le clavier, l’horloge ou le piano roll : ce sera le départ.'
+          ? 'Clique sur une note du clavier, de l’horloge ou du piano roll. Ce sera la note de départ.'
           : !end
-            ? 'Clique une deuxième note : l’arrivée.'
-            : 'Compte les pas. Un nouveau clic recommence avec un nouveau départ.'}
+            ? 'Clique sur une deuxième note, la note d’arrivée.'
+            : 'Compte les demi-tons entre les deux notes. Clique ailleurs pour recommencer avec un autre départ.'}
       </p>
       <dl className="lab-state">
         <div>

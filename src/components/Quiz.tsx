@@ -120,10 +120,10 @@ export default function Quiz({ lesson, oreille, oeil, nbOreille = 3, nbOeil = 2 
     return (
       <div className="quiz">
         <p>
-          {total} questions mélangées : {nbOreille} à l’oreille (les vues sont voilées, écoute d’abord), {nbOeil} à l’œil (une seule vue reste visible).
+          Le quiz a {total} questions. Pour {nbOreille} d’entre elles, les vues sont cachées et tu réponds à l’oreille. Pour les {nbOeil} autres, tu réponds en lisant une seule vue.
         </p>
         <p className="muted">
-          Il faut {QUIZ_PASS}/{total} pour valider la leçon.{best > 0 && ` Ton meilleur score : ${best}/${total}.`}
+          Avec {QUIZ_PASS} bonnes réponses sur {total}, la leçon est validée.{best > 0 && ` Ton meilleur score : ${best}/${total}.`}
         </p>
         <button type="button" className="btn btn-primary" onClick={start}>
           Commencer le quiz
@@ -137,7 +137,7 @@ export default function Quiz({ lesson, oreille, oeil, nbOreille = 3, nbOeil = 2 
     return (
       <div className="quiz">
         <p className={ok ? 'quiz-result ok' : 'quiz-result'} role="status">
-          {score}/{total} — {ok ? 'Bravo, quiz validé !' : `Encore un essai : il faut ${QUIZ_PASS}/${total}.`}
+          {score}/{total} — {ok ? 'Quiz réussi.' : `Il faut ${QUIZ_PASS} bonnes réponses pour valider. Tu peux recommencer.`}
         </p>
         <p className="muted">Meilleur score : {Math.max(best, score)}/{total}</p>
         <button type="button" className="btn btn-primary" onClick={start}>

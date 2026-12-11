@@ -21,18 +21,18 @@ const base = import.meta.env.BASE_URL;
   <section class="hero">
     <div class="hero-text">
       <p class="kicker">Théorie musicale · en français · gratuit</p>
-      <h1>Voir, entendre et toucher les notes.</h1>
+      <h1>La théorie musicale, en l’écoutant.</h1>
       <p class="intro">
-        Des leçons de quelques minutes où les mêmes notes s’affichent en même temps sur quatre vues reliées :
-        l’horloge des douze notes, la portée, le clavier et le piano roll. Tu écoutes, tu manipules, tu comprends.
+        Des leçons courtes pour comprendre les notes, les intervalles et les accords. Chaque exemple s’écoute
+        et s’affiche à la fois sur une horloge des douze notes, sur une portée, sur un clavier et sur un piano roll.
       </p>
       <a class="btn btn-primary btn-lg" href={`${base}lecons/${lessons[0].slug}/`}>Commencer par « {lessons[0].title} »</a>
     </div>
     <ul class="hero-views" aria-label="Les quatre vues">
-      <li><strong>Horloge</strong> 12 demi-tons, un tour complet. Les distances se comptent d’un coup d’œil.</li>
-      <li><strong>Portée</strong> l’écriture : la lettre de la note et son altération.</li>
-      <li><strong>Clavier</strong> où poser les doigts, touches blanches et noires.</li>
-      <li><strong>Piano roll</strong> la hauteur et le temps, comme dans ton logiciel de musique.</li>
+      <li><strong>Horloge</strong> Les douze notes de l’octave en cercle. On y compte facilement les demi-tons.</li>
+      <li><strong>Portée</strong> La note telle qu’elle s’écrit, avec son dièse ou son bémol.</li>
+      <li><strong>Clavier</strong> Les touches à jouer, blanches et noires.</li>
+      <li><strong>Piano roll</strong> La hauteur et la durée des notes, comme dans un logiciel de musique.</li>
     </ul>
   </section>
   <section class="roles-explainer" aria-label="Le code couleur">

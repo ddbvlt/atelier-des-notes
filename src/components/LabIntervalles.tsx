@@ -11,7 +11,7 @@ const LESSON = 'intervalles';
 const DEFIS: Defi[] = [
   { id: 'tierce-majeure-re', texte: 'Construis une tierce majeure au-dessus de ré.' },
   { id: 'tierce-mineure-fa', texte: 'Construis une tierce mineure au-dessus de fa.' },
-  { id: 'seconde-augmentee', texte: 'Écris une seconde augmentée (n’importe où).' },
+  { id: 'seconde-augmentee', texte: 'Écris une seconde augmentée, à partir de la note de ton choix.' },
 ];
 
 /** Atelier : une note grave, une note plus aiguë, et l'écriture des touches noires. */
@@ -52,14 +52,14 @@ export default function LabIntervalles() {
     const won = wins.find(([, ok]) => ok);
     const trap = bass.letter === 3 && info.semis === 3 && info.name !== 'tierce mineure';
     if (trap)
-      setFlash((won ? 'Défi réussi (seconde augmentée) ! ' : '') + `Attention : ${noteName(bass)} → ${noteName(upper)} fait bien 3 demi-tons, mais il n’y a que deux noms (fa, sol) : c’est une seconde augmentée. Pour une tierce mineure, écris la touche avec un bémol.`);
-    else if (won) setFlash(`Défi réussi : ${DEFIS.find((d) => d.id === won[0])!.texte}`);
+      setFlash((won ? 'Défi réussi pour la seconde augmentée. ' : '') + `${capitalize(noteName(bass))} et ${noteName(upper)} sont bien à 3 demi-tons, mais il n’y a que deux noms de notes, fa et sol. C’est donc une seconde augmentée. Pour obtenir une tierce mineure, choisis l’écriture avec bémol : la touche devient la♭.`);
+    else if (won) setFlash('Défi réussi !');
     else setFlash(null);
   }, [bass, upperMidi, pref, active]);
 
   return (
     <div className="lab">
-      <p className="lab-instruction">Choisis la note grave, puis clique une note plus aiguë sur le clavier.</p>
+      <p className="lab-instruction">Choisis la note grave, puis clique sur une note plus aiguë du clavier.</p>
       <fieldset className="choice-row">
         <legend>Note grave</legend>
         {LETTERS_FR.map((l, i) => (
