@@ -85,6 +85,7 @@ intro: Une phrase qui donne envie.
 takeaway: Ce qu’il faut retenir, en une ou deux phrases.
 legend: [Note grave, Note aiguë]  # noms des couleurs : corail, violet, vert
 steps: 2                          # nombre d’étapes de « Découvrir »
+mainView: clock                   # vue montrée d’abord sur mobile : clock, staff, keyboard ou roll
 resources:
   - title: Un lien utile
     url: https://example.org/
@@ -103,6 +104,7 @@ export const etapes = [
     titre: 'Do et sol',
     texte: `Compte les noms : do, ré, mi, fa, sol. **Cinq** noms, c’est une quinte.`,
     notes: deuxNotes('C4', 'G4'),          // do puis sol
+    vue: 'clock',                          // facultatif : vue montrée sur mobile pour cette étape
   },
   {
     titre: 'Ensemble',

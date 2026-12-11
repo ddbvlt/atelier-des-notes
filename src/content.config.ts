@@ -17,6 +17,8 @@ const lessons = defineCollection({
     legend: z.array(z.string()),
     /** Nombre d'étapes de l'onglet Découvrir (sert au calcul de la progression). */
     steps: z.number(),
+    /** Vue affichée par défaut sur mobile : clock, staff, keyboard ou roll. */
+    mainView: z.enum(['clock', 'staff', 'keyboard', 'roll']).default('clock'),
     resources: z.array(z.object({ title: z.string(), url: z.string().url(), note: z.string().optional() })),
     source: z.object({ title: z.string(), url: z.string().url() }),
   }),

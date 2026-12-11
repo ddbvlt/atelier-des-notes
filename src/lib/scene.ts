@@ -43,6 +43,11 @@ export interface Scene {
   veil?: Partial<Record<ViewName, boolean>>;
   /** Noms des rôles (légende). */
   legend?: string[];
+  /**
+   * Vue à montrer en priorité sur mobile, où une seule vue est affichée à la fois.
+   * 'main' = la vue principale de la leçon. Absent = on garde la vue choisie.
+   */
+  focus?: Exclude<ViewName, 'reading'> | 'main';
 }
 
 /** Format auteur : [note, rôle, début, durée], par exemple ["Eb4", 1, 1, 1]. */

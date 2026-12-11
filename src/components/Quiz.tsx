@@ -62,7 +62,11 @@ export default function Quiz({ lesson, oreille, oeil, nbOreille = 3, nbOeil = 2 
   const sceneFor = (qq: Question & { ear: boolean }, k: number, answered: boolean, withHint: boolean): Scene => {
     const visible = new Set<ViewName>(answered ? ALL : [...(qq.montrer ?? []), ...(withHint ? qq.indice ?? [] : [])]);
     const veil = Object.fromEntries(ALL.map((v) => [v, !visible.has(v)]));
-    return sceneFromSpec(`${lesson}-quiz-${k}-${answered}-${withHint}`, qq.notes, { veil });
+    const shown = [...(qq.montrer ?? []), ...(withHint ? qq.indice ?? [] : [])].find((v) => v !== 'reading');
+    return sceneFromSpec(`${lesson}-quiz-${k}-${answered}-${withHint}`, qq.notes, {
+      veil,
+      focus: answered ? undefined : (shown as Scene['focus']),
+    });
   };
 
   useEffect(() => {

@@ -1,5 +1,5 @@
 import type React from 'react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { useScene } from './useScene';
 import { $audioStatus, $noteHandler, $playhead, $scene } from '../lib/store';
@@ -13,10 +13,21 @@ import PianoRoll from './PianoRoll';
 import Veil from './Veil';
 import { ROLE } from './theme';
 
+type MainView = 'clock' | 'staff' | 'keyboard' | 'roll';
+
 interface Props {
   slug: string;
   legend?: string[];
+  /** Vue affichée par défaut sur mobile (une seule vue à la fois sur petit écran). */
+  mainView?: MainView;
 }
+
+const VIEWS: { name: MainView; title: string }[] = [
+  { name: 'clock', title: 'Horloge' },
+  { name: 'staff', title: 'Portée' },
+  { name: 'keyboard', title: 'Clavier' },
+  { name: 'roll', title: 'Piano roll' },
+];
 
 const STATUS: Record<string, string> = {
   idle: 'Son prêt au premier clic',
@@ -25,9 +36,9 @@ const STATUS: Record<string, string> = {
   synth: 'Synthé de secours',
 };
 
-function View({ name, title, veiled, children }: { name: ViewName; title: string; veiled?: boolean; children: React.ReactNode }) {
+function View({ name, title, veiled, current, children }: { name: ViewName; title: string; veiled?: boolean; current: boolean; children: React.ReactNode }) {
   return (
-    <figure className={`view view-${name}`} data-view={name}>
+    <figure className={`view view-${name}${current ? ' is-current' : ''}`} data-view={name} id={`vue-${name}`}>
       <figcaption>{title}</figcaption>
       <div className="view-body">
         {/* Sous le voile, la vue est retirée de l'arbre d'accessibilité et ne réagit plus. */}
@@ -41,7 +52,8 @@ function View({ name, title, veiled, children }: { name: ViewName; title: string
 }
 
 /** La scène : quatre vues reliées + lecture du contenu + barre d'écoute. */
-export default function Scene({ slug, legend = [] }: Props) {
+export default function Scene({ slug, legend = [], mainView = 'clock' }: Props) {
+  const [mobileView, setMobileView] = useState<MainView>(mainView);
   const scene = useScene();
   const playhead = useStore($playhead);
   const status = useStore($audioStatus);
@@ -73,6 +85,16 @@ export default function Scene({ slug, legend = [] }: Props) {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, []);
+
+  // Sur mobile : la scène peut demander une vue ; sinon, si la vue choisie est voilée, on passe à une vue visible.
+  useEffect(() => {
+    const v = scene.veil ?? {};
+    if (scene.focus) setMobileView(scene.focus === 'main' ? mainView : scene.focus);
+    else if (v[mobileView]) {
+      const visible = VIEWS.find((x) => !v[x.name]);
+      if (visible) setMobileView(visible.name);
+    }
+  }, [scene.id]);
 
   // Une nouvelle scène arrête la lecture d'une autre scène (pas celle qu'on vient de lancer).
   useEffect(() => {
@@ -120,17 +142,32 @@ export default function Scene({ slug, legend = [] }: Props) {
           </ul>
         )}
       </div>
+      <div className="view-switch" role="group" aria-label="Vue affichée">
+        {VIEWS.map((v) => (
+          <button
+            key={v.name}
+            type="button"
+            aria-pressed={mobileView === v.name}
+            aria-controls={`vue-${v.name}`}
+            className={mobileView === v.name ? 'selected' : ''}
+            onClick={() => setMobileView(v.name)}
+          >
+            {v.title}
+            {veil[v.name] ? ' ?' : ''}
+          </button>
+        ))}
+      </div>
       <div className="views">
-        <View name="clock" title="Horloge" veiled={veil.clock}>
+        <View name="clock" title="Horloge" veiled={veil.clock} current={mobileView === 'clock'}>
           <Clock onPlay={onPlay} />
         </View>
-        <View name="staff" title="Portée" veiled={veil.staff}>
+        <View name="staff" title="Portée" veiled={veil.staff} current={mobileView === 'staff'}>
           <Staff />
         </View>
-        <View name="keyboard" title="Clavier" veiled={veil.keyboard}>
+        <View name="keyboard" title="Clavier" veiled={veil.keyboard} current={mobileView === 'keyboard'}>
           <Keyboard onPlay={onPlay} />
         </View>
-        <View name="roll" title="Piano roll" veiled={veil.roll}>
+        <View name="roll" title="Piano roll" veiled={veil.roll} current={mobileView === 'roll'}>
           <PianoRoll onPlay={onPlay} />
         </View>
       </div>

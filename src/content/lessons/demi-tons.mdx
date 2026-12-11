@@ -9,6 +9,7 @@ intro: Entre deux touches voisines du clavier, il y a toujours la même distance
 takeaway: Un pas d’une case = un demi-ton. Deux pas = un ton.
 legend: [Départ, Arrivée]
 steps: 5
+mainView: keyboard                # vue montrée d’abord sur mobile
 resources:
   - title: Ableton Learning Music — Notes et gammes
     url: https://learningmusic.ableton.com/fr/notes-and-scales/notes-and-scales.html
@@ -39,6 +40,7 @@ import { deuxNotes } from '../../lib/ecriture';
 export const etapes = [
   {
     titre: 'Douze cases par octave',
+    vue: 'clock',
     texte: `Écoute la gamme chromatique : on monte de do à do en jouant **toutes** les touches, blanches et noires.
 
 Sur l’horloge, chaque note avance d’une heure. Douze pas, et on retombe sur do, une octave plus haut.`,
@@ -72,6 +74,7 @@ Si → do, c’est donc aussi un demi-ton. Mi–fa et si–do sont les deux seul
   },
   {
     titre: 'Un son, deux noms',
+    vue: 'staff',
     texte: `La touche noire entre do et ré peut s’écrire **do♯** (do monté d’un demi-ton) ou **ré♭** (ré descendu d’un demi-ton).
 
 Même touche, même heure, même son. Seule la portée montre la différence : la note n’est pas posée sur la même ligne.`,

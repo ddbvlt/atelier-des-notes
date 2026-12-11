@@ -13,6 +13,8 @@ export interface Etape {
   notes: NoteSpec[];
   /** Texte imposé pour la lecture au-dessus des vues. */
   lecture?: { titre: string; sous?: string };
+  /** Vue à montrer sur mobile pour cette étape : clock, staff, keyboard ou roll (facultatif). */
+  vue?: 'clock' | 'staff' | 'keyboard' | 'roll';
 }
 
 interface Props {
@@ -33,6 +35,7 @@ export default function Stepper({ lesson, etapes }: Props) {
     $scene.set(
       sceneFromSpec(`${lesson}-etape-${i}`, step.notes, {
         caption: step.lecture ? { title: step.lecture.titre, sub: step.lecture.sous } : undefined,
+        focus: step.vue ?? 'main',
       }),
     );
     markStep(lesson, i, etapes.length);

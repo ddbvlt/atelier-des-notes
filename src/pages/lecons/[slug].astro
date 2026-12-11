@@ -27,11 +27,18 @@ const tabs = [
 ---
 <Base title={d.title} description={d.intro}>
   <div class="lesson">
-    <div class="lesson-text">
+    <div class="lesson-head">
       <p class="kicker">{d.part} · {d.duration} · {d.kicker}</p>
       <h1>{d.title}</h1>
       <p class="intro">{d.intro}</p>
       <LessonProgress client:load lesson={d.slug} steps={d.steps} />
+    </div>
+
+    <div class="lesson-scene">
+      <Scene client:load slug={d.slug} legend={d.legend} mainView={d.mainView} />
+    </div>
+
+    <div class="lesson-body">
 
       <div class="tabs" role="tablist" aria-label="Parties de la leçon">
         {tabs.map((t, i) => (
@@ -82,10 +89,6 @@ const tabs = [
           <a href={`${base}#cursus`} class="next"><span>Fin du parcours actuel</span>Retour au cursus</a>
         )}
       </nav>
-    </div>
-
-    <div class="lesson-scene">
-      <Scene client:load slug={d.slug} legend={d.legend} />
     </div>
   </div>
 </Base>
