@@ -14,6 +14,8 @@ Le site est construit avec [Astro](https://astro.build/) (pages statiques) et de
 
 ## Ligne éditoriale
 
+Les représentations (les quatre vues, les figures, et les idées pour les leçons à venir) sont décrites dans [`docs/representations.md`](docs/representations.md).
+
 La version complète, avec les règles d’écriture, la liste des notions déjà expliquées, la liste de vérification avant publication et le journal des corrections, est dans [`docs/ligne-editoriale.md`](docs/ligne-editoriale.md). En résumé :
 
 - **Un objectif observable par leçon.** Formuler ce que la personne pourra distinguer, expliquer ou refaire après avoir manipulé les exemples. Garder les précisions secondaires dans un court encadré repliable.
@@ -109,6 +111,7 @@ export const etapes = [
     texte: `Compte les noms : do, ré, mi, fa, sol. **Cinq** noms, c’est une quinte.`,
     notes: deuxNotes('C4', 'G4'),          // do puis sol
     vue: 'clock',                          // facultatif : vue montrée sur mobile pour cette étape
+    comptes: [['C4', 'G4']],               // facultatif : figure « les deux comptes » sous le texte
   },
   {
     titre: 'Ensemble',

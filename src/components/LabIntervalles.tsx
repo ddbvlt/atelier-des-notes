@@ -6,6 +6,7 @@ import { initProgress, markChallenge } from '../lib/progress';
 import { playMidi, playScene } from './audio';
 import { useLabTab } from './useLabTab';
 import Challenges, { type Defi } from './Challenges';
+import DeuxComptes from './DeuxComptes';
 
 const LESSON = 'intervalles';
 const DEFIS: Defi[] = [
@@ -104,6 +105,7 @@ export default function LabIntervalles() {
           <dd>{info ? `${capitalize(info.name)} (${info.semis})` : '—'}</dd>
         </div>
       </dl>
+      {upper && info && info.semis <= 12 && <DeuxComptes de={bass} a={upper} />}
       <div className="lab-buttons">
         <button type="button" className="btn" onClick={() => playScene($scene.get())} disabled={!upper}>▶ Écouter</button>
         <button type="button" className="btn btn-ghost" onClick={() => { setUpperMidi(null); setFlash(null); }}>Effacer</button>

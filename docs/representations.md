@@ -1,0 +1,86 @@
+# Les représentations
+
+Ce document recense les façons de montrer la musique dans L’Atelier des notes : celles qui existent, et les idées pour les leçons à venir. Il complète la [ligne éditoriale](ligne-editoriale.md).
+
+## Principe : la scène, et le reste ailleurs
+
+La **scène** montre toujours les mêmes notes de quatre façons reliées : l’horloge, la portée, le clavier et le piano roll. Elle reste à quatre vues. Une cinquième surchargerait l’écran, surtout sur téléphone, où une seule vue est affichée à la fois.
+
+Une représentation propre à une notion se place ailleurs, à l’un de ces trois endroits :
+
+1. **Une figure dans le texte** d’une étape : un petit schéma sous le paragraphe qui l’explique, comme dans un manuel. Elle suit l’étape et ne change pas quand on clique.
+2. **Un outil dans l’atelier** (onglet Expérimenter) : la figure suit les notes que l’élève choisit.
+3. **Une fiche mémo** en fin de leçon : un tableau qui résume la leçon, à garder ou à imprimer.
+
+Une représentation n’est utile que si le texte s’en sert : l’étape doit dire ce qu’il faut y regarder.
+
+## Les quatre vues de la scène
+
+| Vue | Ce qu’elle montre | Ce qu’elle ne montre pas |
+| --- | --- | --- |
+| **Horloge** | Les douze notes de l’octave placées comme les heures d’un cadran, do en haut, en montant dans le sens des aiguilles d’une montre. Un demi-ton = une heure. Les accords y dessinent des polygones. | L’octave (un do grave et un do aigu tombent sur la même heure) et l’écriture (ré♯ et mi♭ sont la même heure). |
+| **Portée** | L’écriture : nom de note, altérations, empilement des notes jouées ensemble. | Le nombre de demi-tons. |
+| **Clavier** | Les touches, blanches et noires, et donc les demi-tons. | L’écriture (ré♯ ou mi♭ ?). |
+| **Piano roll** | Le temps : quand chaque note commence et combien elle dure. | L’écriture. |
+
+**Sur le mot « horloge ».** Ce n’est pas un terme officiel en français : on dit aussi *cercle chromatique*. L’image vient des manuels anglophones, où l’on parle de *clock face*. Open Music Theory l’utilise ainsi dans son chapitre 8 (*Pitch and Pitch Class*, *Intervals in Integer Notation*) et compare le calcul des intervalles au calcul des heures : de 9 h à 5 h, il y a 8 heures, jamais 4. Le site garde « horloge » et le définit dans la leçon 1. Le mot « cercle » est réservé au **cercle des quintes**, pour ne pas confondre les deux.
+
+## Représentations en place
+
+| Représentation | Leçon | Où | Ce qu’elle apporte |
+| --- | --- | --- | --- |
+| **Les deux comptes** (`DeuxComptes.tsx`) | 2. Entendre les tierces | Figure sous le texte des étapes (champ `comptes`), et atelier | En haut, les noms de notes comptés (ils donnent le nombre : tierce, seconde…). En bas, les demi-tons comptés touche par touche (ils donnent la qualité). Les deux lignes partagent la même échelle, une colonne par demi-ton : on voit que mi–fa est serré, et que do–ré♯ et do–mi♭ ont les mêmes demi-tons mais pas les mêmes noms. |
+
+Pour ajouter la figure à une étape :
+
+```js
+{
+  titre: 'Même son, autre intervalle',
+  texte: `…`,
+  notes: puisEnsemble('C4', 'D#4'),
+  comptes: [['C4', 'D#4'], ['C4', 'Eb4']],   // une figure par paire [note grave, note aiguë]
+}
+```
+
+## Idées pour les leçons existantes
+
+| Leçon | Représentation | Où | Ce qu’elle apporterait |
+| --- | --- | --- | --- |
+| 1. Un demi-ton à la fois | **Échelle des demi-tons** : une marche par demi-ton, les tons en marches doubles | Figure dans le texte | Montre que mi–fa et si–do sont des demi-tons sans touche noire entre eux. Prépare l’échelle de la gamme majeure. |
+| 3. Trois notes, un triangle | **Blocs empilés** : 4 + 3, 3 + 4, 3 + 3, 4 + 4 | Atelier | Le « bonhomme de neige » de l’accord : on voit la taille de chaque tierce. |
+| 3. Trois notes, un triangle | **Tableau des quatre sortes d’accords** (tierces, demi-tons, forme sur l’horloge, son) | Fiche mémo | Résume la leçon d’un coup d’œil. |
+
+## Idées pour les leçons à venir
+
+Dans l’ordre du cursus (`src/data/cursus.ts`).
+
+| Leçon à venir | Représentation | Où | Pourquoi |
+| --- | --- | --- | --- |
+| Portée et clés | **Grande portée** reliant clé de sol et clé de fa par le do central | Figure, puis atelier | Montre que les deux clés sont une seule échelle coupée en deux. |
+| Clavier et octaves | **Clavier entier numéroté** (do1 à do7), avec l’étendue de la scène encadrée | Figure | Situe le do4 utilisé partout ailleurs. |
+| Durées et mesures simples | **Arbre des durées** : une ronde = 2 blanches = 4 noires = 8 croches | Figure, fiche mémo | Les quatre vues montrent mal le rythme : c’est le plus gros manque actuel. |
+| Durées et mesures simples | **Grille de pulsations** : une case par temps, les notes posées dessus, temps fort marqué | Atelier | Permet de construire un rythme et de l’entendre. Proche du piano roll, mais centré sur les temps plutôt que sur les hauteurs. |
+| Mesures composées | **Grille 2 × 3 contre 3 × 2** : 6/8 et 3/4 avec les mêmes six croches groupées autrement | Figure, atelier | La différence se voit tout de suite et s’entend en accentuant les groupes. |
+| Gammes majeures et degrés | **Échelle ton-ton-demi-ton-ton-ton-ton-demi-ton**, degrés numérotés | Figure, atelier (choisir la tonique) | Prolonge l’échelle de la leçon 1. Sur l’horloge, la gamme dessine un polygone à 7 côtés toujours de même forme. |
+| Armures | **Cercle des quintes** | Atelier ou figure, jamais dans la scène | Indispensable pour les armures. On peut animer le passage de l’horloge au cercle : en sautant de 7 heures en 7 heures sur l’horloge, on parcourt le cercle des quintes. |
+| Gammes mineures | **Les trois formes superposées** (naturelle, harmonique, mélodique), degrés modifiés en couleur | Figure, fiche mémo | Montre la différence sans la décrire longuement. |
+| Intervalles (complet) | **Les deux comptes**, étendus à tous les intervalles, et **tableau nombre × qualité** | Atelier, fiche mémo | La figure existe déjà ; le tableau range tous les noms. |
+| Triades sur les degrés | **Grille des 7 accords de la gamme**, colorés selon leur sorte (majeur, mineur, diminué) | Figure, fiche mémo | Prépare les chiffres romains. |
+| Accords de septième | **Blocs empilés** à quatre étages | Atelier | Suite directe des blocs des triades. |
+| Renversements et chiffrage | **Intervalles au-dessus de la basse**, avec le chiffrage à côté (6, 6/4, 7, 6/5…) | Figure | Explique d’où viennent les chiffres. |
+
+## Plus loin dans Open Music Theory
+
+| Partie | Représentation | Pourquoi |
+| --- | --- | --- |
+| Harmonie, enchaînements d’accords | **Tonnetz** : un réseau où chaque accord est un triangle, et où deux accords voisins partagent deux notes | Suite naturelle des triangles déjà dessinés sur l’horloge. Montre pourquoi certains enchaînements sont « doux ». |
+| Écriture à quatre voix | **Lignes de conduite des voix** : chaque voix relie sa note d’un accord à la suivante | Rend visibles les mouvements parallèles, contraires, et les notes communes. |
+| Orchestration (chapitre 10) | **Tessitures des instruments** sur le clavier, et **une couleur par instrument** dans le piano roll | C’est ce que le chapitre décrit avec des mots : comment répartir un accord entre les instruments, et dans quels registres. |
+
+## Règles pour une nouvelle représentation
+
+- Elle garde le **code couleur** du site : corail pour la note de départ ou la fondamentale, violet pour l’arrivée ou la tierce, vert pour la quinte, gris pour le reste.
+- Elle **n’emploie aucun mot pas encore vu** (voir la [liste des notions déjà expliquées](ligne-editoriale.md#notions-déjà-expliquées)), ou elle a un réglage pour le cacher (comme `qualite={false}` pour les deux comptes).
+- Elle est lisible **sur téléphone** à 360 px de large.
+- Ce qu’elle dit est aussi écrit en **texte** à côté du dessin, pour les lecteurs d’écran (le dessin est alors `aria-hidden`).
+- Le calcul est dans `src/lib/music.ts` et a un **test** ; le composant ne fait que dessiner.

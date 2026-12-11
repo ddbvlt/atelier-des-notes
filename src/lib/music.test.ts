@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  above, formatNote, intervalName, midiOf, noteLabel, noteName, parseNote, pcOf, semisInTones, spell, triad,
+  above, deuxComptes, formatNote, intervalName, midiOf, noteLabel, noteName, parseNote, pcOf, semisInTones, spell, triad,
 } from './music';
 import { polygonOrder, polygonSides, readScene, sceneFromSpec } from './scene';
 
@@ -112,5 +112,25 @@ describe('scène', () => {
     expect(polygonSides(order)).toEqual([4, 3, 5]);
     const dim = sceneFromSpec('d', [['C4', 0, 0, 1], ['Eb4', 1, 0, 1], ['Gb4', 2, 0, 1]]);
     expect(polygonSides(polygonOrder(dim))).toEqual([3, 3, 6]);
+  });
+});
+
+describe('deuxComptes', () => {
+  it('do → ré♯ : deux noms, trois demi-tons', () => {
+    const c = deuxComptes(parseNote('C4'), parseNote('D#4'));
+    expect(c.noms).toEqual([{ nom: 'do', col: 0 }, { nom: 'ré♯', col: 3 }]);
+    expect(c.semis).toBe(3);
+    expect(c.info.name).toBe('seconde augmentée');
+  });
+  it('do → mi♭ : trois noms, trois demi-tons', () => {
+    const c = deuxComptes(parseNote('C4'), parseNote('Eb4'));
+    expect(c.noms.map((n) => n.nom)).toEqual(['do', 'ré', 'mi♭']);
+    expect(c.noms.map((n) => n.col)).toEqual([0, 2, 3]);
+    expect(c.info.name).toBe('tierce mineure');
+  });
+  it('si → ré : passe l’octave', () => {
+    const c = deuxComptes(parseNote('B3'), parseNote('D4'));
+    expect(c.noms.map((n) => n.nom)).toEqual(['si', 'do', 'ré']);
+    expect(c.noms.map((n) => n.col)).toEqual([0, 1, 3]);
   });
 });

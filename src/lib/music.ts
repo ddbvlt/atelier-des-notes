@@ -250,3 +250,34 @@ export function triadQualityFromSemis(lower: number, upper: number): TriadQualit
 export function shiftOct(n: Note, by: number): Note {
   return { ...n, oct: n.oct + by };
 }
+
+/* ------------------------------------------------------------------ */
+/* Les deux comptes d'un intervalle                                   */
+/* ------------------------------------------------------------------ */
+
+export interface DeuxComptes {
+  /** Noms de notes comptés, de la note grave à la note aiguë, avec leur colonne (en demi-tons depuis la note grave). */
+  noms: { nom: string; col: number }[];
+  /** Nombre de demi-tons entre les deux notes. */
+  semis: number;
+  info: IntervalInfo;
+}
+
+/**
+ * Prépare la figure « les deux comptes » : les noms de notes (pour le numéro)
+ * et les demi-tons (pour la qualité), alignés sur la même échelle.
+ * Les notes intermédiaires sont comptées sans altération (do, ré, mi).
+ */
+export function deuxComptes(a: Note, b: Note): DeuxComptes {
+  const [lo, hi] = midiOf(b) < midiOf(a) ? [b, a] : [a, b];
+  const base = midiOf(lo);
+  const semis = midiOf(hi) - base;
+  const noms: { nom: string; col: number }[] = [];
+  for (let d = diaOf(lo); d <= diaOf(hi); d++) {
+    const n: Note =
+      d === diaOf(lo) ? lo : d === diaOf(hi) ? hi : { letter: mod(d, 7), alt: 0, oct: Math.floor(d / 7) };
+    const col = Math.max(0, Math.min(semis, midiOf(n) - base));
+    noms.push({ nom: noteName(n), col });
+  }
+  return { noms, semis, info: intervalName(lo, hi) };
+}

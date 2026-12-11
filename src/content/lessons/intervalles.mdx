@@ -50,8 +50,11 @@ Un intervalle de trois noms s’appelle une **tierce**. Sur la portée, une tier
     vue: 'clock',
     texte: `Le nombre ne suffit pas : toutes les tierces n’ont pas la même taille. Compte maintenant les demi-tons entre do et mi. Il y en a 4.
 
-Une tierce de 4 demi-tons est une **tierce majeure**. « Majeure » est la qualité de l’intervalle.`,
+Une tierce de 4 demi-tons est une **tierce majeure**. « Majeure » est la qualité de l’intervalle.
+
+La figure ci-dessous montre les deux comptes l’un au-dessus de l’autre : en haut les noms de notes, qui donnent le nombre ; en bas les demi-tons, qui donnent la qualité.`,
     notes: deuxNotes('C4', 'E4'),
+    comptes: [['C4', 'E4']],
   },
   {
     titre: 'Une tierce plus petite',
@@ -59,6 +62,7 @@ Une tierce de 4 demi-tons est une **tierce majeure**. « Majeure » est la quali
 
 Mais il n’y a plus que 3 demi-tons. Une tierce de 3 demi-tons est une **tierce mineure**. Compare à l’oreille : elle sonne plus sombre que la tierce majeure.`,
     notes: deuxNotes('C4', 'Eb4'),
+    comptes: [['C4', 'Eb4']],
   },
   {
     titre: 'D’autres tierces mineures',
@@ -66,6 +70,7 @@ Mais il n’y a plus que 3 demi-tons. Une tierce de 3 demi-tons est une **tierce
 
 Pour connaître la qualité, il faut donc compter les demi-tons. La couleur des touches ne suffit pas.`,
     notes: deuxNotes('D4', 'F4'),
+    comptes: [['D4', 'F4']],
   },
   {
     titre: 'Successives ou simultanées',
@@ -81,14 +86,18 @@ Quand on les joue en même temps, on parle d’intervalle **harmonique**. Sur la
 
 Tu connais déjà ses deux tailles habituelles grâce à la leçon sur les demi-tons. De do à ré, il y a un ton (2 demi-tons) : c’est une **seconde majeure**. De mi à fa, il n’y a qu’un demi-ton : c’est une **seconde mineure**.`,
     notes: puisEnsemble('C4', 'D4'),
+    comptes: [['C4', 'D4'], ['E4', 'F4']],
   },
   {
     titre: 'Même son, autre intervalle',
     vue: 'staff',
     texte: `Remplace ré par ré♯. Il y a toujours deux noms de notes, do et ré : c’est toujours une seconde. Mais elle mesure maintenant 3 demi-tons, un de plus que la seconde majeure do–ré. Une seconde agrandie d’un demi-ton s’appelle une **seconde augmentée**.
 
-Écoute : do–ré♯ sonne exactement comme do–mi♭, la tierce mineure de tout à l’heure, car ré♯ et mi♭ sont la même touche. L’horloge montre le même son. Seule la portée montre la différence : ré♯ s’écrit à la place de ré, mi♭ à la place de mi.`,
+Écoute : do–ré♯ sonne exactement comme do–mi♭, la tierce mineure de tout à l’heure, car ré♯ et mi♭ sont la même touche. L’horloge montre le même son. Seule la portée montre la différence : ré♯ s’écrit à la place de ré, mi♭ à la place de mi.
+
+Les deux figures le montrent aussi : le compte des demi-tons est identique, celui des noms de notes ne l’est pas.`,
     notes: puisEnsemble('C4', 'D#4'),
+    comptes: [['C4', 'D#4'], ['C4', 'Eb4']],
   },
 ];
 

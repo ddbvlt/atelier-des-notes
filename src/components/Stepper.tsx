@@ -5,6 +5,7 @@ import { sceneFromSpec, type NoteSpec } from '../lib/scene';
 import { initProgress, markStep } from '../lib/progress';
 import { playScene } from './audio';
 import RichText from './RichText';
+import DeuxComptes from './DeuxComptes';
 
 export interface Etape {
   titre: string;
@@ -15,6 +16,8 @@ export interface Etape {
   lecture?: { titre: string; sous?: string };
   /** Vue à montrer sur mobile pour cette étape : clock, staff, keyboard ou roll (facultatif). */
   vue?: 'clock' | 'staff' | 'keyboard' | 'roll';
+  /** Figures « les deux comptes » sous le texte : [note grave, note aiguë] (facultatif). */
+  comptes?: [string, string][];
 }
 
 interface Props {
@@ -71,6 +74,13 @@ export default function Stepper({ lesson, etapes }: Props) {
         </p>
         <h3>{step.titre}</h3>
         <RichText text={step.texte} />
+        {step.comptes && (
+          <div className="dc-group">
+            {step.comptes.map(([de, a]) => (
+              <DeuxComptes key={`${de}-${a}`} de={de} a={a} />
+            ))}
+          </div>
+        )}
       </div>
       <div className="step-nav">
         <button type="button" className="btn" onClick={() => go(i - 1)} disabled={i === 0}>

@@ -1093,3 +1093,36 @@ main {
     }
   }
 }
+
+/* Figure « les deux comptes » (leçon sur les intervalles) */
+.dc-group {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 4px;
+}
+.deux-comptes {
+  margin: 0;
+  padding: 10px 14px 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.lab .deux-comptes {
+  margin: 0 0 14px;
+}
+.deux-comptes figcaption {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.deux-comptes .dc-label {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+}
+.deux-comptes .dc-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

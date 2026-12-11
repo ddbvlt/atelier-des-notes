@@ -83,6 +83,7 @@ Chaque phrase qui décrit une écriture, un nombre de demi-tons ou un nom de not
 - **Le texte parle de ce qui est affiché.** Si une étape dit « sur l’horloge… », l’horloge doit montrer ce qui est décrit.
 - **Sur téléphone, une seule vue est affichée à la fois**, collée en haut de l’écran au-dessus du texte. Chaque leçon choisit sa vue principale (`mainView`) : celle qui explique le mieux la notion. Une étape qui parle d’une autre vue la demande avec `vue` (par exemple `vue: 'staff'` quand le texte dit « seule la portée montre la différence »).
 - **Dans le quiz**, une question « à l’œil » montre une seule vue ; les vues voilées sont cachées aussi aux lecteurs d’écran, et la lecture ne donne pas la réponse.
+- **La scène garde ses quatre vues.** Une représentation propre à une notion (figure, outil d’atelier, fiche mémo) se place ailleurs : voir [`representations.md`](representations.md), qui recense aussi les idées pour les leçons à venir.
 - **Les couleurs gardent leur rôle** dans tout le site : corail pour la fondamentale, le départ ou la note grave ; violet pour la tierce, l’arrivée ou la note aiguë ; vert pour la quinte ; gris pour les notes neutres.
 
 ## Notions déjà expliquées
@@ -91,7 +92,7 @@ Chaque phrase qui décrit une écriture, un nombre de demi-tons ou un nom de not
 
 | Leçon | Notions définies |
 | --- | --- |
-| 1. Un demi-ton à la fois | gamme chromatique, octave, demi-ton, ton, portée (en une phrase), dièse, bémol, notes enharmoniques |
+| 1. Un demi-ton à la fois | horloge (cercle chromatique), gamme chromatique, octave, demi-ton, ton, portée (en une phrase), dièse, bémol, notes enharmoniques |
 | 2. Entendre les tierces | intervalle, nombre d’un intervalle, qualité, tierce, tierce majeure, tierce mineure, interligne, intervalle mélodique, intervalle harmonique, seconde, seconde majeure, seconde mineure, seconde augmentée |
 | 3. Trois notes, un triangle | triade (accord de trois notes), fondamentale, tierce et quinte d’un accord, position fondamentale, accords majeur, mineur, diminué et augmenté, transposer, premier et deuxième renversement |
 
@@ -128,3 +129,5 @@ Les corrections faites depuis la v2 (décembre 2026), et la règle qu’elles on
 | Dans le quiz, les vues voilées et la lecture ne donnent plus la réponse aux lecteurs d’écran. | Les visuels et le texte |
 | Les guillemets sont ajoutés autour de `intro`, `takeaway` et `kicker` dans l’en-tête des leçons, après un fichier cassé par un « : ». | 7. Ton et forme |
 | Liens « Pour aller plus loin » vérifiés un par un : musictheory.net pointait sur « La gamme majeure » au lieu de « Steps and Accidentals » ; les tutoriels teoria n’existent qu’en anglais (les liens `/fr/` renvoyaient une erreur) ; la page Puget Sound sur les triades avait changé d’adresse. | Avant de publier une leçon |
+| Le mot « horloge » est défini dans la leçon 1 : un cadran de douze notes, do en haut ; un terme d’usage, pas officiel (on dit aussi cercle chromatique). « Cercle » est réservé au cercle des quintes. | 1. Jamais une notion avant sa définition |
+| Figure « les deux comptes » ajoutée à la leçon sur les intervalles (étapes et atelier) : noms de notes et demi-tons sur la même échelle. | Les visuels et le texte |
