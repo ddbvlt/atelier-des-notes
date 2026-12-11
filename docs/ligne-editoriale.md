@@ -107,6 +107,7 @@ Pas encore expliqués : la lecture des notes sur la portée et les clés, la num
 - [ ] Sur téléphone, la vue affichée à chaque étape est celle dont parle le texte.
 - [ ] Les questions du quiz sont des phrases entières, et leur explication dit pourquoi.
 - [ ] La liste des notions déjà expliquées est mise à jour.
+- [ ] Chaque lien « Pour aller plus loin » ouvre la bonne page, et sa note dit la langue du site.
 - [ ] `npm test` et `npm run build` passent.
 
 ## Journal des corrections
@@ -126,3 +127,4 @@ Les corrections faites depuis la v2 (décembre 2026), et la règle qu’elles on
 | Sur téléphone, le texte de l’étape suit directement les visuels : scène compacte collée en haut, une vue à la fois, choisie selon la leçon et l’étape. | Les visuels et le texte |
 | Dans le quiz, les vues voilées et la lecture ne donnent plus la réponse aux lecteurs d’écran. | Les visuels et le texte |
 | Les guillemets sont ajoutés autour de `intro`, `takeaway` et `kicker` dans l’en-tête des leçons, après un fichier cassé par un « : ». | 7. Ton et forme |
+| Liens « Pour aller plus loin » vérifiés un par un : musictheory.net pointait sur « La gamme majeure » au lieu de « Steps and Accidentals » ; les tutoriels teoria n’existent qu’en anglais (les liens `/fr/` renvoyaient une erreur) ; la page Puget Sound sur les triades avait changé d’adresse. | Avant de publier une leçon |
