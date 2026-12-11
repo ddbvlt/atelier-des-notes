@@ -17,6 +17,9 @@
   .practice{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;margin-top:18px}.quiz h2,.next h2{margin-bottom:7px}.answers{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.quiz button{background:#f4edff;color:#45237d;border-color:#dfcff7}.quiz button[aria-pressed=true]{background:#e6d3ff;border-color:#9f70df}.quiz button.correct{background:#e5f4c9;color:#304813;border-color:#8eaa50}.quiz button.wrong{background:#ffe5ef;color:#72204b;border-color:#d777a2}.feedback:not(:empty){margin-top:10px;font-weight:650}.next{background:#ece2ff}.next>a{display:inline-block;margin-top:11px;font-weight:800;color:#4f238e;text-underline-offset:4px}.credits{border-top:1px solid var(--line);margin-top:27px;padding-top:13px;color:var(--muted);font-size:.8125rem}.credits a{text-underline-offset:3px}
   @media(max-width:780px){.layout,.practice{grid-template-columns:1fr}.wrap{padding-top:16px}.chapters{margin-bottom:24px}.know{gap:12px}.next,.know,.quiz{padding:17px}}
   @media(max-width:435px){.bar,.wrap{width:calc(100% - 24px)}.bar{min-height:59px}.brand{font-size:1rem}.chapters{gap:5px}.chapters a{padding:8px 6px;min-height:43px;gap:4px;font-size:.83rem}.dot{width:6px;height:6px}.studio{padding:13px}.studio-top{align-items:flex-start}.studio-top p{font-size:.75rem}.roll{grid-template-columns:46px minmax(0,1fr)}.timeline{margin-left:46px}.roll-guide{left:46px}.controls button{padding-inline:9px}}
+  .roll{--row-height:28px;grid-template-rows:repeat(var(--rows,8),var(--row-height))}.note{top:calc(var(--row) * var(--row-height) + 3px);height:calc(var(--row-height) - 6px)}
+  .hint{min-height:0}.observation{margin:0 0 12px;padding:8px 10px;border-left:3px solid var(--rose);background:#392a50;border-radius:0 6px 6px 0;font-size:.925rem;color:#fff4fb}.steps{display:grid;gap:12px;padding:0;list-style:none;margin:0}.steps li{border-left:3px solid #d6befc;padding-left:10px}.steps li:nth-child(2){border-color:#f7acd3}.steps b{display:block;color:var(--ink)}.study{display:grid;gap:13px}.study details,.resources{border:1px solid var(--line);border-radius:16px;background:white;padding:13px 15px}.study summary{cursor:pointer;color:var(--purple);font-weight:750}.study details p{margin-top:7px;color:var(--muted)}.quiz-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.quiz-head span{font-size:.875rem;color:var(--muted);white-space:nowrap}.quiz-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.quiz-actions button{background:#e8dbff}.quiz-actions button:disabled{opacity:.55;cursor:default}.quiz .audio-note{font-size:.875rem;margin:5px 0}.resources{margin-top:18px;padding:17px 20px}.resources h2{margin-bottom:8px}.resources ul{margin:0;padding-left:1.2em;display:grid;gap:6px}.resources a{color:var(--purple);font-weight:700;text-underline-offset:3px}.resources li{color:var(--muted)}
+  @media(max-width:435px){.roll{--row-height:26px}.quiz-head{gap:6px}}
 </style>
 </head>
 <body>
@@ -32,6 +35,7 @@
     <section class="studio" aria-labelledby="studio-title">
       <div class="studio-top"><h2 id="studio-title">Piano roll</h2><p>Grave en bas · temps de gauche à droite</p></div>
       <div class="switcher" id="switcher" role="group" aria-label="Exemples à comparer"></div>
+      <p class="observation" id="observation" aria-live="polite"></p>
       <div class="roll" id="roll" role="group" aria-label="Clavier et notes du piano roll"></div>
       <div class="timeline" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
       <div class="controls"><button class="primary" id="play" type="button">▶ Écouter</button><button id="stop" type="button" disabled>Arrêter</button><button id="midi" type="button">Télécharger le MIDI</button></div>
@@ -39,65 +43,93 @@
     </section>
     <aside class="know" aria-labelledby="takeaway-title">
       <div><p class="kicker">À retenir</p><h2 id="takeaway-title"></h2></div>
-      <p id="explanation"></p><div class="pattern" id="pattern"></div>
+      <p id="explanation"></p><ol class="steps" id="steps"></ol><div class="pattern" id="pattern" aria-label="Résumé de l’exemple"></div>
       <p class="rule"><b id="rule-title"></b><span id="rule"></span></p>
     </aside>
   </div>
   <div class="practice">
-    <section class="quiz" aria-labelledby="quiz-title"><h2 id="quiz-title">À toi de jouer</h2><p id="question"></p><div class="answers" id="answers" role="group" aria-labelledby="question"></div><p class="feedback" id="feedback" role="status"></p></section>
-    <section class="next" aria-labelledby="next-title"><h2 id="next-title"></h2><p id="next-description"></p><a id="next-link"></a></section>
+    <section class="quiz" aria-labelledby="quiz-title"><div class="quiz-head"><h2 id="quiz-title">À toi de jouer</h2><span id="quiz-progress"></span></div><p id="question" tabindex="-1"></p><div class="quiz-actions" id="ear-controls" hidden><button type="button" id="hear-question">▶ Écouter l’extrait</button><button type="button" id="show-ear-clue">Indice visuel</button></div><p class="audio-note" id="ear-clue" hidden></p><p class="audio-note" id="ear-status" role="status" hidden></p><div class="answers" id="answers" role="group" aria-labelledby="question"></div><p class="feedback" id="feedback" role="status"></p><div class="quiz-actions"><button type="button" id="previous-question">Question précédente</button><button type="button" id="next-question">Question suivante</button></div></section>
+    <div class="study"><details><summary id="extra-title"></summary><p id="extra-text"></p></details><section class="next" aria-labelledby="next-title"><h2 id="next-title"></h2><p id="next-description"></p><a id="next-link"></a></section></div>
   </div>
+  <section class="resources" aria-labelledby="resources-title"><h2 id="resources-title">Pour aller plus loin</h2><ul id="resources-list"></ul></section>
   <footer class="credits" id="credits">Micro-leçons et exemples originaux, avec adaptation pédagogique en français d’<a id="chapter-source" href="https://viva.pressbooks.pub/openmusictheory/">Open Music Theory, version 2</a>, de Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood et John Peterson. Contenu pédagogique sous <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>.</footer>
 </main>
 <script>
 'use strict';
 const lessons = [
   {
-    id:'demi-tons', nav:'Demi-tons', time:'3 min', title:'Un demi-ton à la fois',
-    intro:'Deux touches voisines, un tout petit écart. Écoute ce qui change quand on ajoute un deuxième demi-ton.',
-    takeaway:'Une touche d’écart', explanation:'Sur le piano, un demi-ton sépare deux touches voisines, qu’elles soient blanches ou noires. Deux demi-tons font un ton.',
-    ruleTitle:'Regarde mi et fa', rule:'Mi et fa sont deux touches blanches voisines. Elles sont à un demi-ton l’une de l’autre.',
+    id:'demi-tons', nav:'Demi-tons', time:'5 min', title:'Un demi-ton à la fois', range:[60,67],
+    intro:'Compte les lignes qui séparent deux notes sur le piano roll, puis écoute l’écart. Tu pourras reconnaître un demi-ton ou un ton à partir de n’importe quelle touche.',
+    takeaway:'Compte les déplacements', explanation:'Sur le piano, chaque passage à la touche immédiatement voisine vaut un demi-ton. Sur cette grille, monter ou descendre d’une ligne produit le même déplacement.',
+    steps:[['Pars de mi','Pose-toi sur la ligne de mi. Le point de départ vaut zéro.'],['Monte d’une ligne','Tu arrives sur fa. Entre mi et fa, il n’y a aucune touche noire à franchir.'],['Monte encore d’une ligne','Tu arrives sur fa♯. Mi → fa → fa♯ fait deux déplacements, donc un ton.']],
+    ruleTitle:'Lis les deux axes', rule:'La hauteur se lit verticalement. La position et la durée dans le temps se lisent horizontalement.',
+    extra:['Dièse et bémol','Un dièse élève la note d’un demi-ton, un bémol l’abaisse. Sur un piano accordé en tempérament égal, do♯ et ré♭ désignent la même touche. Le nom choisi dépend de l’écriture musicale.'],
     examples:[
-      {label:'Mi → fa', notes:[[64,0,1.5],[65,2,1.5]], pattern:['Mi','1 demi-ton','Fa']},
-      {label:'Mi → fa♯', notes:[[64,0,1.5],[66,2,1.5]], pattern:['Mi','2 demi-tons','Fa♯'], names:{66:'Fa♯'}}
+      {label:'Mi → fa', notes:[[64,0,1.5],[65,2,1.5]], pattern:['Mi','1 demi-ton','Fa'], tip:'Les barres sont sur deux lignes voisines. Les deux touches sont pourtant blanches.'},
+      {label:'Mi → fa♯', notes:[[64,0,1.5],[66,2,1.5]], pattern:['Mi','2 demi-tons','Fa♯'], tip:'Compte deux changements de ligne. Clique aussi sur la touche fa pour entendre l’étape intermédiaire.'},
+      {label:'Do → do♯', notes:[[60,0,1.5],[61,2,1.5]], pattern:['Do','1 demi-ton','Do♯'], tip:'L’écart est le même que de mi à fa, cette fois entre une touche blanche et une touche noire.'},
+      {label:'Do → ré', notes:[[60,0,1.5],[62,2,1.5]], pattern:['Do','2 demi-tons','Ré'], tip:'Do et ré sont des touches blanches. La touche noire entre les deux compte dans le trajet.'}
     ],
-    quiz:{question:'Combien de demi-tons séparent mi et fa♯ ?', options:['Un','Deux','Trois'], correct:1, success:'Bien vu. Mi → fa, puis fa → fa♯. Deux demi-tons font un ton.', retry:'Suis les touches voisines en partant de mi. Passe par fa avant d’arriver à fa♯.'},
-    source:'half-and-whole-steps', summary:'Compare deux tierces qui partent de la même note.'
+    quiz:[
+      {question:'Combien de demi-tons séparent mi et fa♯ ?', options:['Un','Deux','Trois'], correct:1, success:'Mi → fa, puis fa → fa♯. Deux demi-tons font un ton.', retry:'Compte chaque déplacement. Il y a une étape intermédiaire, fa.'},
+      {question:'En descendant de ré d’un demi-ton, sur quelle touche arrives-tu ?', options:['Ré♭','Do','Mi♭'], correct:0, success:'La touche juste sous ré peut s’écrire ré♭ ou do♯.', retry:'Pars de ré et descends d’une seule ligne. La touche noire est entre ré et do.'},
+      {question:'Écoute cette paire. Quel écart entends-tu ?', notes:[[64,0,0.8],[65,1,1]], clue:'Le deuxième son est une ligne au-dessus du premier.', options:['Un ton','Deux tons','Un demi-ton'], correct:2, success:'C’était mi → fa, deux touches voisines.', retry:'Réécoute mi → fa et mi → fa♯ dans le piano roll, puis compare leur écart avec l’extrait.'}
+    ],
+    source:'https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/01%3A_Fundamentals/1.05%3A_Half_Steps_Whole_Steps_and_Accidentals', summary:'Utilise les demi-tons pour distinguer deux sortes de tierces.',
+    resources:[['Ableton Learning Music · Notes et gammes','https://learningmusic.ableton.com/fr/','En français, pour placer et déplacer des notes dans une grille musicale.'],['Music Theory for the 21st-Century Classroom · Half Steps and Whole Steps','https://musictheory.pugetsound.edu/mt21c/HalfStepsAndWholeSteps.html','En anglais, pour revoir les distances sur un clavier horizontal.']]
   },
   {
-    id:'intervalles', nav:'Intervalles', time:'4 min', title:'Entendre les tierces',
-    intro:'Do reste en place. Passe de « Tierce majeure » à « Tierce mineure » pour voir la deuxième note descendre d’un demi-ton, puis écoute la différence.',
-    takeaway:'Une note bouge. La tierce reste.', explanation:'De do à mi, on compte trois noms de notes, do, ré, mi. Avec mi♭, on compte les mêmes noms. Le nombre de demi-tons change.',
-    ruleTitle:'Majeure ou mineure ?', rule:'La tierce majeure compte 4 demi-tons. La tierce mineure en compte 3.',
+    id:'intervalles', nav:'Intervalles', time:'6 min', title:'Entendre les tierces', range:[60,67],
+    intro:'Apprends à nommer un intervalle en deux gestes. Compte d’abord les noms de notes, puis mesure la distance sur le piano roll.',
+    takeaway:'Le nombre, puis la qualité', explanation:'Un intervalle décrit l’écart entre deux notes. Tu peux les entendre l’une après l’autre (intervalle mélodique) ou ensemble (intervalle harmonique).',
+    steps:[['Compte les noms, départ compris','Do, ré, mi font trois noms. Do → mi et do → mi♭ sont donc deux tierces.'],['Mesure les demi-tons','Do → mi en couvre quatre. En baissant le mi d’une ligne, do → mi♭ en couvre trois.'],['Vérifie à partir d’une autre note','Ré, mi, fa font aussi trois noms. Ré → fa couvre trois demi-tons. La tierce reste mineure.']],
+    ruleTitle:'Deux repères pour les tierces', rule:'Tierce majeure = 4 demi-tons. Tierce mineure = 3 demi-tons. Le nom de l’intervalle dépend aussi de l’écriture des notes.',
+    extra:['Même son, autre intervalle écrit','Sur ce piano, mi♭ et ré♯ ont la même hauteur. Do → mi♭ est une tierce mineure. Do → ré♯ est une seconde augmentée, car do et ré sont deux noms voisins. Le piano roll montre la hauteur. L’étiquette apporte l’information d’écriture.'],
     examples:[
-      {label:'Tierce majeure', notes:[[60,0,1.5],[64,2,1.5]], pattern:['Do','4 demi-tons','Mi']},
-      {label:'Tierce mineure', notes:[[60,0,1.5],[63,2,1.5]], pattern:['Do','3 demi-tons','Mi♭']}
+      {label:'Tierce majeure', notes:[[60,0,1.5],[64,2,1.5]], pattern:['Do','4 demi-tons','Mi'], tip:'Do, ré, mi donnent une tierce. Sur la grille, compte quatre déplacements de do à mi.'},
+      {label:'Tierce mineure', notes:[[60,0,1.5],[63,2,1.5]], pattern:['Do','3 demi-tons','Mi♭'], tip:'La deuxième note descend d’une ligne. Le nom mi♭ garde le même rang que mi dans le comptage des noms.'},
+      {label:'Ré → fa', notes:[[62,0,1.5],[65,2,1.5]], pattern:['Ré','3 demi-tons','Fa'], tip:'La forme de la tierce mineure se retrouve deux lignes plus haut. Essaie de chanter le deuxième son après avoir joué le premier.'},
+      {label:'Do → ré♯', notes:[[60,0,1.5],[63,2,1.5]], names:{63:'Ré♯'}, pattern:['Do','3 demi-tons','Ré♯'], tip:'Compare avec do → mi♭. Les barres et le son coïncident, tandis que le nom de la deuxième note change.'}
     ],
-    quiz:{question:'Ré → fa couvre trois demi-tons. Quel est cet intervalle ?', options:['Tierce majeure','Tierce mineure','Seconde majeure'], correct:1, success:'Exact. Ré, mi, fa donnent une tierce. Ses trois demi-tons en font une tierce mineure.', retry:'Compte d’abord ré, mi, fa pour trouver une tierce. Puis utilise les trois demi-tons pour préciser sa qualité.'},
-    source:'intervals', summary:'Écoute comment la tierce transforme un accord de trois notes.'
+    quiz:[
+      {question:'Pourquoi do → mi♭ est-il une tierce ?', options:['Do, ré, mi donnent trois noms','Le bémol décide du nombre','Les demi-tons déterminent seuls le nom'], correct:0, success:'Do, ré, mi donne le nombre trois. Le bémol intervient dans le calcul de la distance.', retry:'Pour le nombre, compte les noms de notes en incluant le départ et l’arrivée.'},
+      {question:'Ré → fa♯ couvre quatre demi-tons. Quel intervalle est-ce ?', options:['Tierce mineure','Quarte juste','Tierce majeure'], correct:2, success:'Ré, mi, fa donnent une tierce. Quatre demi-tons en font une tierce majeure.', retry:'Compte ré, mi, fa, puis compare quatre demi-tons avec les deux exemples de do.'},
+      {question:'Écoute cette tierce ascendante. Quelle est sa qualité ?', notes:[[62,0,0.8],[65,1,1]], clue:'Les deux notes sont ré et fa, à trois lignes de distance.', options:['Majeure','Mineure'], correct:1, success:'C’était ré → fa, une tierce mineure. Compare sa forme à do → mi♭.', retry:'Compare l’extrait aux deux tierces de do. Tu peux afficher l’indice et compter les lignes.'}
+    ],
+    source:'https://viva.pressbooks.pub/openmusictheory/chapter/intervals/', summary:'Utilise la tierce pour transformer un accord de trois notes.',
+    resources:[['musictheory.net · Exercices','https://www.musictheory.net/exercises/','En anglais, pour identifier les intervalles sur portée ou à l’oreille.'],['teoria · Interval Ear Training','https://www.teoria.com/en/exercises/ie.php','En anglais, pour répéter un exercice d’écoute. Commence en limitant les choix aux deux tierces.']]
   },
   {
-    id:'triades', nav:'Triades', time:'4 min', title:'Trois notes, un accord',
-    intro:'Écoute do, mi et sol ensemble. Puis sélectionne « Do mineur » et observe quelle note descend d’un demi-ton.',
-    takeaway:'La tierce donne sa couleur', explanation:'Une triade empile une fondamentale, une tierce et une quinte. Pour les deux accords ici, do est la fondamentale et sol est la quinte.',
-    ruleTitle:'Le geste à retenir', rule:'Dans cet accord, remplacer mi par mi♭ fait passer de do majeur à do mineur.',
+    id:'triades', nav:'Triades', time:'7 min', title:'Trois notes, un accord', range:[60,68],
+    intro:'Construis une triade en empilant deux tierces. Compare les quatre qualités d’accord en déplaçant une seule note à la fois.',
+    takeaway:'Deux tierces empilées', explanation:'En position fondamentale, lis les trois notes du bas vers le haut. En do majeur, ce sont do (fondamentale), mi (tierce) et sol (quinte).',
+    steps:[['Mesure les deux étages','Do → mi fait quatre demi-tons. Mi → sol en fait trois. La triade majeure suit le modèle 4 + 3.'],['Abaisse la tierce','Do → mi♭ fait trois demi-tons. Mi♭ → sol en fait quatre. Tu obtiens une triade mineure, 3 + 4.'],['Déplace aussi la quinte','Depuis le mineur, abaisse sol en sol♭ pour obtenir 3 + 3 (diminué). Depuis le majeur, monte sol en sol♯ pour obtenir 4 + 4 (augmenté).']],
+    ruleTitle:'Lis les barres ensemble', rule:'Des barres qui commencent au même endroit se jouent ensemble. Écoute-les une à une pour faire ressortir les deux tierces.',
+    extra:['Quand la basse change','Mi–sol–do est un renversement de do majeur. La basse devient mi, tandis que do reste la fondamentale. Pour retrouver les deux tierces, remets les notes dans l’ordre do–mi–sol.'],
     examples:[
-      {label:'Do majeur', notes:[[60,0,3.8],[64,0,3.8],[67,0,3.8]], pattern:['Do','+','Mi','+','Sol']},
-      {label:'Do mineur', notes:[[60,0,3.8],[63,0,3.8],[67,0,3.8]], pattern:['Do','+','Mi♭','+','Sol']}
+      {label:'Do majeur', notes:[[60,0,3.8],[64,0,3.8],[67,0,3.8]], pattern:['Do','4','Mi','3','Sol'], tip:'Quatre demi-tons sous la note du milieu, trois au-dessus. Entre les extrêmes, la quinte fait sept demi-tons.'},
+      {label:'Do mineur', notes:[[60,0,3.8],[63,0,3.8],[67,0,3.8]], pattern:['Do','3','Mi♭','4','Sol'], tip:'Seule la barre du milieu descend par rapport à do majeur. La distance entre les extrêmes reste la même.'},
+      {label:'Do diminué', notes:[[60,0,3.8],[63,0,3.8],[66,0,3.8]], names:{66:'Sol♭'}, pattern:['Do','3','Mi♭','3','Sol♭'], tip:'Deux tierces mineures. Compare avec do mineur et repère la baisse de la note du haut.'},
+      {label:'Do augmenté', notes:[[60,0,3.8],[64,0,3.8],[68,0,3.8]], pattern:['Do','4','Mi','4','Sol♯'], tip:'Deux tierces majeures. Compare avec do majeur et repère la montée de la note du haut.'}
     ],
-    quiz:{question:'Dans la triade do–mi♭–sol, quelle note faut-il monter pour obtenir do majeur ?', options:['Do','Mi♭','Sol'], correct:1, success:'Oui. Mi♭ remonte à mi, pendant que do et sol restent en place.', retry:'Compare les deux exemples du piano roll et repère la seule barre qui change de hauteur.'},
-    source:'triads', summary:'Retrouve sur le clavier le plus petit écart utilisé dans ce parcours.'
+    quiz:[
+      {question:'Dans do–mi♭–sol, quelle note faut-il monter pour obtenir do majeur ?', options:['Do','Mi♭','Sol'], correct:1, success:'Mi♭ remonte à mi. Le premier étage passe de trois à quatre demi-tons.', retry:'Compare les deux accords sur le piano roll et repère la seule barre qui change de hauteur.'},
+      {question:'Ré–fa–la♭ empile deux tierces de trois demi-tons chacune. Quelle est sa qualité ?', options:['Diminuée','Mineure','Augmentée'], correct:0, success:'Trois plus trois donne une triade diminuée quelle que soit sa fondamentale.', retry:'Compare la formule 3 + 3 avec les quatre modèles du piano roll.'},
+      {question:'Écoute cette triade en position fondamentale. Est-elle majeure ou mineure ?', notes:[[62,0,1.5],[65,0,1.5],[69,0,1.5]], clue:'L’accord est ré–fa–la. De ré à fa, il y a trois demi-tons, puis quatre de fa à la.', options:['Majeure','Mineure'], correct:1, success:'C’était ré mineur, construit avec le modèle 3 + 4.', retry:'Réécoute les modèles de do majeur et do mineur. L’indice te donne les deux étages de l’accord.'}
+    ],
+    source:'https://viva.pressbooks.pub/openmusictheory/chapter/triads/', summary:'Reviens aux demi-tons pour reconstruire les accords à partir d’une autre fondamentale.',
+    resources:[['Ableton Learning Music · Triades majeures','https://learningmusic.ableton.com/fr/chords/major-triads.html','En français, pour placer les notes d’un accord, puis créer une progression dans les leçons suivantes.'],['teoria · Exercices sur les accords','https://www.teoria.com/en/exercises/index.php','En anglais, pour entraîner la reconnaissance des triades.'],['Music Theory for the 21st-Century Classroom · Triads','https://musictheory.pugetsound.edu/mt21c/Triads.html','En anglais, pour approfondir les symboles d’accords et les renversements.']]
   }
 ];
 
-const pitchNames = ['Do','Do♯','Ré','Mi♭','Mi','Fa','Fa♯','Sol'];
-const blackPitches = [61,63,66];
+const pitchNames = ['Do','Do♯','Ré','Mi♭','Mi','Fa','Fa♯','Sol','Sol♯','La','Si♭','Si'];
+const blackPitches = [1,3,6,8,10];
 const $ = id => document.getElementById(id);
-const baseSource = 'https://viva.pressbooks.pub/openmusictheory/chapter/';
 const idleHint = 'Clique sur une note ou sur une touche pour l’entendre.';
 const secondsPerBeat = 60 / 96;
 let lesson;
 let exampleIndex = 0;
+let questionIndex = 0;
 let audio;
 let frame = 0;
 let generation = 0;
@@ -105,7 +137,7 @@ const voices = new Set();
 const savedAnswers = new Map();
 
 function nameOf(pitch) {
-  return lesson.examples[exampleIndex].names?.[pitch] ?? pitchNames[pitch - 60];
+  return lesson.examples[exampleIndex].names?.[pitch] ?? pitchNames[pitch % 12];
 }
 
 function addButton(parent, text, action) {
@@ -119,6 +151,7 @@ function addButton(parent, text, action) {
 
 function paintExample() {
   const example = lesson.examples[exampleIndex];
+  $('observation').textContent = example.tip;
   Array.from($('switcher').children).forEach((button, index) => {
     button.setAttribute('aria-pressed', String(exampleIndex === index));
   });
@@ -130,15 +163,17 @@ function paintExample() {
 
   const roll = $('roll');
   roll.replaceChildren();
-  for (let pitch = 67; pitch >= 60; pitch--) {
-    const isBlack = blackPitches.includes(pitch);
+  const [low, high] = lesson.range;
+  roll.style.setProperty('--rows', high - low + 1);
+  for (let pitch = high; pitch >= low; pitch--) {
+    const isBlack = blackPitches.includes(pitch % 12);
     const key = addButton(roll, nameOf(pitch), () => preview(pitch));
     key.className = isBlack ? 'key black' : 'key';
     key.setAttribute('aria-label', `Touche ${nameOf(pitch)}`);
-    key.style.gridRow = 68 - pitch;
+    key.style.gridRow = high - pitch + 1;
     const lane = document.createElement('div');
     lane.className = isBlack ? 'lane dark' : 'lane';
-    lane.style.gridRow = 68 - pitch;
+    lane.style.gridRow = high - pitch + 1;
     roll.append(lane);
   }
 
@@ -150,7 +185,7 @@ function paintExample() {
     note.className = 'note';
     note.dataset.start = start;
     note.dataset.end = start + duration;
-    note.style.setProperty('--row', 67 - pitch);
+    note.style.setProperty('--row', high - pitch);
     note.style.left = `calc(${start * 25}% + 4px)`;
     note.style.width = `calc(${duration * 25}% - 8px)`;
     note.style.pointerEvents = 'auto';
@@ -163,14 +198,34 @@ function paintExample() {
 }
 
 function paintAnswers() {
-  const quiz = lesson.quiz;
-  const answer = savedAnswers.get(lesson.id);
+  const quiz = lesson.quiz[questionIndex];
+  const answer = savedAnswers.get(`${lesson.id}:${questionIndex}`);
   Array.from($('answers').children).forEach((button, index) => {
     const selected = answer === index;
     button.setAttribute('aria-pressed', String(selected));
     button.className = selected ? (index === quiz.correct ? 'correct' : 'wrong') : '';
   });
-  $('feedback').textContent = answer === undefined ? '' : (answer === quiz.correct ? quiz.success : quiz.retry);
+  $('feedback').textContent = answer === undefined ? '' : (answer === quiz.correct ? `Exact. ${quiz.success}` : `Essaie encore. ${quiz.retry}`);
+}
+
+function showQuestion(moveFocus = false) {
+  const quiz = lesson.quiz[questionIndex];
+  $('quiz-progress').textContent = `${questionIndex + 1} sur ${lesson.quiz.length}`;
+  $('question').textContent = quiz.question;
+  $('ear-controls').hidden = !quiz.notes;
+  $('ear-clue').hidden = true;
+  $('ear-clue').textContent = quiz.clue ?? '';
+  $('show-ear-clue').textContent = 'Indice visuel';
+  $('show-ear-clue').setAttribute('aria-expanded', 'false');
+  $('previous-question').disabled = questionIndex === 0;
+  $('next-question').disabled = questionIndex === lesson.quiz.length - 1;
+  $('answers').replaceChildren();
+  quiz.options.forEach((option, index) => addButton($('answers'), option, () => {
+    savedAnswers.set(`${lesson.id}:${questionIndex}`, index);
+    paintAnswers();
+  }));
+  paintAnswers();
+  if (moveFocus) $('question').focus();
 }
 
 function showLesson() {
@@ -180,6 +235,7 @@ function showLesson() {
   stopPlayback();
   lesson = selected;
   exampleIndex = 0;
+  questionIndex = 0;
   for (const link of document.querySelectorAll('.chapters a')) {
     if (link.hash === `#${lesson.id}`) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
@@ -191,7 +247,25 @@ function showLesson() {
   $('explanation').textContent = lesson.explanation;
   $('rule-title').textContent = lesson.ruleTitle;
   $('rule').textContent = lesson.rule;
-  $('chapter-source').href = baseSource + lesson.source + '/';
+  $('chapter-source').href = lesson.source;
+  $('steps').replaceChildren(...lesson.steps.map(([title, detail]) => {
+    const step = document.createElement('li');
+    const label = document.createElement('b');
+    label.textContent = title;
+    step.append(label, detail);
+    return step;
+  }));
+  $('extra-title').textContent = lesson.extra[0];
+  $('extra-text').textContent = lesson.extra[1];
+  $('extra-title').parentElement.open = false;
+  $('resources-list').replaceChildren(...lesson.resources.map(([title, url, detail]) => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = title;
+    item.append(link, ` — ${detail}`);
+    return item;
+  }));
 
   $('switcher').replaceChildren();
   lesson.examples.forEach((example, index) => addButton($('switcher'), example.label, () => {
@@ -201,13 +275,7 @@ function showLesson() {
   }));
   paintExample();
 
-  $('question').textContent = lesson.quiz.question;
-  $('answers').replaceChildren();
-  lesson.quiz.options.forEach((option, index) => addButton($('answers'), option, () => {
-    savedAnswers.set(lesson.id, index);
-    paintAnswers();
-  }));
-  paintAnswers();
+  showQuestion();
 
   const next = lessons[(lessons.indexOf(lesson) + 1) % lessons.length];
   $('next-title').textContent = next === lessons[0] ? 'Revoir les bases' : 'Leçon suivante';
@@ -263,6 +331,30 @@ function stopPlayback() {
   $('roll').querySelectorAll('.sounding').forEach(note => note.classList.remove('sounding'));
   $('stop').disabled = true;
   $('audio-status').textContent = idleHint;
+  $('ear-status').hidden = true;
+  $('ear-status').textContent = '';
+}
+
+async function playQuestion() {
+  stopPlayback();
+  const token = generation;
+  const ready = await openAudio();
+  if (token !== generation) return;
+  $('ear-status').hidden = false;
+  if (!ready) {
+    $('ear-status').textContent = 'Le son est indisponible. Tu peux utiliser l’indice visuel.';
+    return;
+  }
+  const start = audio.currentTime + .04;
+  const notes = lesson.quiz[questionIndex].notes;
+  for (const [pitch, offset, duration] of notes) {
+    scheduleNote(pitch, start + offset * secondsPerBeat, duration * secondsPerBeat, .16);
+  }
+  $('ear-status').textContent = 'Lecture de l’extrait.';
+  const endBeat = Math.max(...notes.map(([, offset, duration]) => offset + duration));
+  setTimeout(() => {
+    if (token === generation) $('ear-status').textContent = 'Extrait terminé.';
+  }, (endBeat * secondsPerBeat + .16) * 1000);
 }
 
 async function preview(pitch) {
@@ -350,6 +442,23 @@ function downloadMidi() {
 $('play').addEventListener('click', play);
 $('stop').addEventListener('click', stopPlayback);
 $('midi').addEventListener('click', downloadMidi);
+$('hear-question').addEventListener('click', playQuestion);
+$('show-ear-clue').addEventListener('click', () => {
+  const clue = $('ear-clue');
+  clue.hidden = !clue.hidden;
+  $('show-ear-clue').textContent = clue.hidden ? 'Indice visuel' : 'Masquer l’indice';
+  $('show-ear-clue').setAttribute('aria-expanded', String(!clue.hidden));
+});
+$('previous-question').addEventListener('click', () => {
+  stopPlayback();
+  questionIndex--;
+  showQuestion(true);
+});
+$('next-question').addEventListener('click', () => {
+  stopPlayback();
+  questionIndex++;
+  showQuestion(true);
+});
 window.addEventListener('hashchange', showLesson);
 $('next-link').addEventListener('click', () => {
   window.scrollTo(0, 0);
