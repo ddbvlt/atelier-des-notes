@@ -12,6 +12,15 @@ La progression (étapes vues, défis réussis, meilleur score) est enregistrée 
 
 Le site est construit avec [Astro](https://astro.build/) (pages statiques) et des îlots [React](https://react.dev/) pour tout ce qui est interactif.
 
+## Ligne éditoriale
+
+- **Un objectif observable par leçon.** Formuler ce que la personne pourra distinguer, expliquer ou refaire après avoir manipulé les exemples. Garder les précisions secondaires dans un court encadré repliable.
+- **Montrer la relation avant de l’expliquer.** Mettre les exemples et le schéma au premier plan. Quand une note descend, la grille se déplace avec elle, le trajet se raccourcit et le son change. Le texte attire l’attention sur ce qu’il faut regarder ou écouter.
+- **Comparer avec une intention.** Faire varier une note à la fois pour isoler l’effet, puis donner un exemple sur un autre point de départ pour retrouver la même relation. Dans la leçon sur les tierces, do–mi♭ et ré–fa permettent ce deuxième geste.
+- **Faire manipuler directement la notion.** Les interactions servent à déplacer, écouter, comparer ou reconstruire un exemple. Le parcours actuel privilégie ces démonstrations et réserve les exercices à des gestes qui apporteraient une pratique nouvelle.
+- **Écrire pour la lecture à l’écran.** Des titres qui nomment l’idée, des consignes brèves, des noms de notes en français et des couleurs associées à des rôles visibles. Les libellés, les positions et les nombres portent aussi l’information. L’interface se lit sur téléphone et les commandes principales sont accessibles au clavier.
+- **Garder une navigation libre.** Chaque leçon a son propre lien et se lit à son rythme. Storylingua est une référence pour le rythme de lecture, la hiérarchie visuelle et l’usage des couleurs. Ici, le format est celui d’un atelier consultable par notion.
+
 ## Lancer le site en local
 
 Il faut [Node.js](https://nodejs.org/) 22 (voir `.node-version`).
