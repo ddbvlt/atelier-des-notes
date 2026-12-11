@@ -25,6 +25,8 @@ const voices = new Set<Voice>();
 let timers: number[] = [];
 let raf = 0;
 let playToken = 0;
+/** Identifiant de la scène en cours de lecture (null = aucune). */
+let playingSceneId: string | null = null;
 
 function sampleUrls() {
   const urls: Record<string, string> = {};
@@ -178,6 +180,16 @@ export function stopAll() {
   }
   $playhead.set(null);
   $sounding.set([]);
+  playingSceneId = null;
+}
+
+/**
+ * Appelé quand la scène affichée change : arrête la lecture seulement si elle
+ * concerne une autre scène. Une scène publiée puis jouée aussitôt continue,
+ * et les notes isolées jouées au clic ne sont pas coupées.
+ */
+export function stopIfOtherScene(sceneId: string) {
+  if (playingSceneId !== null && playingSceneId !== sceneId) stopAll();
 }
 
 /** Joue la scène du début à la fin, avec tête de lecture et anneaux. */
@@ -185,6 +197,7 @@ export function playScene(scene: Scene, onEnd?: () => void) {
   const c = ensureAudio();
   if (!c || !scene.notes.length) return;
   stopAll();
+  playingSceneId = scene.id;
   const token = playToken;
   const t0 = c.currentTime + 0.12;
   const length = scene.notes.reduce((m, n) => Math.max(m, n.start + n.dur), 0);
@@ -220,6 +233,7 @@ export function playScene(scene: Scene, onEnd?: () => void) {
     if (token !== playToken) return;
     const beats = (c.currentTime - t0) / BEAT;
     if (beats >= length + 0.1) {
+      playingSceneId = null;
       $playhead.set(null);
       $sounding.set([]);
       onEnd?.();

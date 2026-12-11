@@ -4,7 +4,7 @@ import { useStore } from '@nanostores/react';
 import { useScene } from './useScene';
 import { $audioStatus, $noteHandler, $playhead, $scene } from '../lib/store';
 import { readScene, type ViewName } from '../lib/scene';
-import { ensureAudio, playMidi, playScene, stopAll } from './audio';
+import { ensureAudio, playMidi, playScene, stopAll, stopIfOtherScene } from './audio';
 import { downloadSceneMidi } from './midi';
 import Clock from './Clock';
 import Staff from './Staff';
@@ -30,7 +30,10 @@ function View({ name, title, veiled, children }: { name: ViewName; title: string
     <figure className={`view view-${name}`} data-view={name}>
       <figcaption>{title}</figcaption>
       <div className="view-body">
-        {children}
+        {/* Sous le voile, la vue est retirée de l'arbre d'accessibilité et ne réagit plus. */}
+        <div className="view-content" inert={veiled} aria-hidden={veiled || undefined}>
+          {children}
+        </div>
         <Veil show={veiled} label={title} />
       </div>
     </figure>
@@ -71,18 +74,28 @@ export default function Scene({ slug, legend = [] }: Props) {
     return () => document.removeEventListener('keydown', onKey);
   }, []);
 
-  // Une nouvelle scène arrête la lecture en cours.
+  // Une nouvelle scène arrête la lecture d'une autre scène (pas celle qu'on vient de lancer).
   useEffect(() => {
-    stopAll();
+    stopIfOtherScene(scene.id);
   }, [scene.id]);
 
   return (
     <section className="scene" aria-label="Scène : quatre vues des mêmes notes">
       <div className="reading-wrap">
         <div className="reading" aria-live="polite" aria-atomic="true">
-          <p className="reading-title">{reading.title}</p>
-          {reading.sub && <p className="reading-sub">{reading.sub}</p>}
-          <Veil show={veil.reading} label="Lecture" />
+          {veil.reading ? (
+            <>
+              {/* La réponse n'est pas du tout rendue tant qu'elle est voilée. */}
+              <p className="reading-title" aria-hidden="true">&nbsp;</p>
+              <p className="sr-only">Lecture masquée pour la question.</p>
+              <Veil show label="Lecture" />
+            </>
+          ) : (
+            <>
+              <p className="reading-title">{reading.title}</p>
+              {reading.sub && <p className="reading-sub">{reading.sub}</p>}
+            </>
+          )}
         </div>
         <div className="toolbar">
           <button type="button" className="btn btn-primary" onClick={() => { ensureAudio(); playScene($scene.get()); }} disabled={!scene.notes.length} aria-keyshortcuts="Space">

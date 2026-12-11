@@ -127,6 +127,11 @@ const tabs = [
     document.querySelector('.tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  const fromHash = location.hash.slice(1) as Tab;
-  if (ids.includes(fromHash)) select(fromHash);
+  // Onglet demandé par l'adresse (#experimenter, #jouer), au chargement et quand l'ancre change.
+  const fromHash = () => {
+    const h = location.hash.slice(1) as Tab;
+    if (ids.includes(h)) select(h);
+  };
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
 </script>

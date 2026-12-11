@@ -826,6 +826,9 @@ main {
   display: flex;
   align-items: center;
 }
+.view-content {
+  width: 100%;
+}
 .view-svg {
   display: block;
   width: 100%;
