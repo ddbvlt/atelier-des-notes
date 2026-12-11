@@ -14,6 +14,8 @@ Le site est construit avec [Astro](https://astro.build/) (pages statiques) et de
 
 ## Ligne éditoriale
 
+La version complète, avec les règles d’écriture, la liste des notions déjà expliquées, la liste de vérification avant publication et le journal des corrections, est dans [`docs/ligne-editoriale.md`](docs/ligne-editoriale.md). En résumé :
+
 - **Un objectif observable par leçon.** Formuler ce que la personne pourra distinguer, expliquer ou refaire après avoir manipulé les exemples. Garder les précisions secondaires dans un court encadré repliable.
 - **Montrer la relation avant de l’expliquer.** Mettre les exemples et le schéma au premier plan. Quand une note descend, la grille se déplace avec elle, le trajet se raccourcit et le son change. Le texte attire l’attention sur ce qu’il faut regarder ou écouter.
 - **Comparer avec une intention.** Faire varier une note à la fois pour isoler l’effet, puis donner un exemple sur un autre point de départ pour retrouver la même relation. Dans la leçon sur les tierces, do–mi♭ et ré–fa permettent ce deuxième geste.
@@ -68,6 +70,7 @@ src/
 2. Remplis l’en-tête (entre les `---`), puis écris les trois onglets.
 3. Si la leçon était annoncée dans `src/data/cursus.ts`, retire-la de la liste `upcoming`.
 4. Lance `npm run dev` et vérifie la leçon dans le navigateur.
+5. Relis la [liste de vérification](docs/ligne-editoriale.md#avant-de-publier-une-leçon) de la ligne éditoriale, puis ajoute les notions de la leçon au tableau des notions déjà expliquées.
 
 Les notes s’écrivent en notation anglaise : `C4` = do4 (do central), `Eb4` = mi♭4, `F#4` = fa♯4, `Bbb4` = si♭♭4, `Fx4` = fa double dièse. Chaque note d’une scène est une liste `[note, rôle, début, durée]`, avec le début et la durée en temps (1 temps = 0,5 s). Rôles : `0` corail, `1` violet, `2` vert, `3` gris neutre.
 

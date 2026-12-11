@@ -1,0 +1,128 @@
+# Ligne éditoriale
+
+Ce document fixe la manière d’écrire et de construire les leçons de L’Atelier des notes. Il reprend les principes de départ du projet et les règles tirées des corrections faites depuis le passage à la v2. Avant de publier une leçon, relis la [liste de vérification](#avant-de-publier-une-leçon).
+
+## Ce qu’on cherche
+
+L’Atelier des notes s’adresse à des personnes qui débutent, souvent habituées à un piano roll. Une leçon doit leur permettre de **voir, entendre et refaire** une relation entre des notes, puis de la nommer. Le texte accompagne les visuels : il dit quoi regarder et quoi écouter, et il donne le mot juste au moment où la personne en a besoin.
+
+## Principes de départ
+
+- **Un objectif observable par leçon.** Formuler ce que la personne pourra distinguer, expliquer ou refaire après avoir manipulé les exemples. Garder les précisions secondaires dans un court encadré repliable.
+- **Montrer la relation avant de l’expliquer.** Mettre les exemples et le schéma au premier plan. Le texte attire l’attention sur ce qu’il faut regarder ou écouter.
+- **Comparer avec une intention.** Faire varier une note à la fois pour isoler l’effet, puis donner un exemple sur un autre point de départ pour retrouver la même relation (do–mi♭, puis ré–fa).
+- **Faire manipuler directement la notion.** Les interactions servent à déplacer, écouter, comparer ou reconstruire un exemple.
+- **Écrire pour la lecture à l’écran.** Des titres qui nomment l’idée, des consignes brèves, des noms de notes en français et des couleurs associées à des rôles visibles.
+- **Garder une navigation libre.** Chaque leçon a son propre lien et se lit à son rythme.
+
+## Règles d’écriture
+
+### 1. Jamais une notion avant sa définition
+
+Un mot technique n’apparaît, ni dans le texte, ni dans les visuels, ni dans les ateliers, ni dans le quiz, qu’après avoir été expliqué dans cette leçon ou dans une leçon précédente. Vérifie aussi ce que **l’interface affiche toute seule** : la lecture au-dessus des vues, la légende des couleurs, les boutons de l’atelier.
+
+- Si une leçon vient avant les intervalles, règle `readingMode: distance` dans son en-tête : la lecture affiche alors « mi → fa : 1 demi-ton » et non « Seconde mineure ».
+- Si un atelier peut afficher un nom pas encore vu (par exemple « quarte » quand on choisit des notes éloignées), ajoute une ligne qui prévient que ce sera expliqué plus tard.
+- La [liste des notions déjà vues](#notions-déjà-expliquées) dit ce qu’on peut utiliser sans le redéfinir.
+
+### 2. Définir à partir de ce qu’on connaît déjà
+
+Une nouvelle notion se présente à partir d’une notion connue, avec ce qu’il faut compter ou regarder. Si la définition en suppose une autre, on présente d’abord celle-là.
+
+> Avant : « Comme elle a un demi-ton de plus qu’une seconde majeure, on l’appelle seconde augmentée. » (sans avoir jamais vu les secondes)
+>
+> Après : une étape « Les secondes » (do–ré = seconde majeure, mi–fa = seconde mineure, en rappelant la leçon sur les demi-tons), puis : « Elle mesure maintenant 3 demi-tons, un de plus que la seconde majeure do–ré. Une seconde agrandie d’un demi-ton s’appelle une seconde augmentée. »
+
+### 3. Des phrases complètes et naturelles
+
+Écrire comme un professeur qui parle à une personne, pas comme une liste de mots-clés. En cas de doute, partir de la définition du manuel source (Open Music Theory) et la dire simplement en français.
+
+À éviter :
+- les phrases télégraphiques construites autour de deux-points : « Puis ensemble : un intervalle harmonique. » ;
+- les formules qui sonnent comme des slogans ou des rythmes à trois temps : « Tu écoutes, tu manipules, tu comprends. » ;
+- les métaphores qui remplacent l’explication : « Transposer, c’est faire tourner la forme. » ;
+- les points-virgules qui juxtaposent deux idées sans les relier ;
+- le gras partout. Le gras sert seulement au **mot nouveau**, au moment où il est défini.
+
+> Avant : « Joue les deux notes l’une après l’autre : c’est un intervalle mélodique. Puis ensemble : un intervalle harmonique. Sur la portée, les têtes s’empilent ; sur le piano roll, les barres se superposent. »
+>
+> Après : « Quand on joue les deux notes l’une après l’autre, comme dans une mélodie, on parle d’intervalle mélodique. Quand on les joue en même temps, on parle d’intervalle harmonique. Sur la portée, les deux notes sont alors écrites l’une au-dessus de l’autre, et sur le piano roll leurs barres commencent au même moment. »
+
+### 4. Pas de mot à double sens
+
+Un mot qui est aussi un terme musical ne s’emploie pas dans son sens courant. « Seconde », « tierce », « quinte », « mesure », « temps », « juste » et « majeure » sont réservés à leur sens musical.
+
+> Avant : « La première tierce devient mineure et la seconde majeure. »
+>
+> Après : « La tierce du bas devient mineure et celle du haut majeure. »
+
+### 5. Des questions et des consignes entières
+
+- Une question de quiz est une vraie question : « Écoute ces deux notes. Sont-elles à un demi-ton ou à un ton ? », pas « Écoute : demi-ton ou ton ? ».
+- Une consigne dit quoi faire et où : « Clique sur une note du clavier, de l’horloge ou du piano roll. Ce sera la note de départ. »
+- Les messages de réussite restent courts (« Défi réussi ! ») et ne recopient pas la consigne.
+- Une explication de quiz dit pourquoi, en une phrase : « Entre do et ré, il y a la touche noire do♯ : deux demi-tons. »
+
+### 6. Exactitude musicale
+
+Chaque phrase qui décrit une écriture, un nombre de demi-tons ou un nom de note se vérifie sur les vues de la leçon.
+
+- ré4 s’écrit dans un interligne, sous la portée : on ne dit pas « sur la ligne de ré ».
+- Un dièse ou un bémol s’écrit **devant** la note, à la place de la note naturelle.
+- Les noms d’intervalles et d’accords affichés viennent de `src/lib/music.ts`, qui est testé : ne pas les recopier à la main dans un texte sans vérifier.
+
+### 7. Ton et forme
+
+- Tutoiement, phrases courtes, une idée par phrase.
+- Noms de notes en français (do, ré, mi…), altérations avec les vrais signes (♯, ♭).
+- Titres d’étape qui nomment l’idée (« Le demi-ton », « Les secondes »), sans deux-points.
+- Dans l’en-tête d’un fichier `.mdx`, mettre `intro`, `takeaway` et `kicker` entre guillemets : un « : » dans le texte casse sinon le fichier.
+
+## Les visuels et le texte
+
+- **Le texte parle de ce qui est affiché.** Si une étape dit « sur l’horloge… », l’horloge doit montrer ce qui est décrit.
+- **Sur téléphone, une seule vue est affichée à la fois**, collée en haut de l’écran au-dessus du texte. Chaque leçon choisit sa vue principale (`mainView`) : celle qui explique le mieux la notion. Une étape qui parle d’une autre vue la demande avec `vue` (par exemple `vue: 'staff'` quand le texte dit « seule la portée montre la différence »).
+- **Dans le quiz**, une question « à l’œil » montre une seule vue ; les vues voilées sont cachées aussi aux lecteurs d’écran, et la lecture ne donne pas la réponse.
+- **Les couleurs gardent leur rôle** dans tout le site : corail pour la fondamentale, le départ ou la note grave ; violet pour la tierce, l’arrivée ou la note aiguë ; vert pour la quinte ; gris pour les notes neutres.
+
+## Notions déjà expliquées
+
+À mettre à jour à chaque nouvelle leçon. Une notion qui n’est pas dans cette liste doit être définie avant d’être utilisée.
+
+| Leçon | Notions définies |
+| --- | --- |
+| 1. Un demi-ton à la fois | gamme chromatique, octave, demi-ton, ton, portée (en une phrase), dièse, bémol, notes enharmoniques |
+| 2. Entendre les tierces | intervalle, nombre d’un intervalle, qualité, tierce, tierce majeure, tierce mineure, interligne, intervalle mélodique, intervalle harmonique, seconde, seconde majeure, seconde mineure, seconde augmentée |
+| 3. Trois notes, un triangle | triade (accord de trois notes), fondamentale, tierce et quinte d’un accord, position fondamentale, accords majeur, mineur, diminué et augmenté, transposer, premier et deuxième renversement |
+
+Pas encore expliqués : la lecture des notes sur la portée et les clés, la numérotation des octaves (do4), la quarte, la quinte en tant qu’intervalle, la qualité « juste », les intervalles diminués, les gammes, les degrés, les armures, le rythme et les mesures.
+
+## Avant de publier une leçon
+
+- [ ] Chaque mot technique est défini avant d’être utilisé, ou figure dans la liste des notions déjà vues.
+- [ ] La lecture au-dessus des vues, la légende, l’atelier et le quiz n’affichent aucun mot pas encore vu (sinon : `readingMode: distance` ou une ligne de prévention).
+- [ ] Chaque phrase se lit à voix haute sans buter : phrases complètes, pas de formule télégraphique, gras seulement sur le mot défini.
+- [ ] Aucun mot musical employé dans son sens courant.
+- [ ] Ce que dit le texte se voit sur les vues (écriture sur la portée, nombre de demi-tons, nom de la note).
+- [ ] Sur téléphone, la vue affichée à chaque étape est celle dont parle le texte.
+- [ ] Les questions du quiz sont des phrases entières, et leur explication dit pourquoi.
+- [ ] La liste des notions déjà expliquées est mise à jour.
+- [ ] `npm test` et `npm run build` passent.
+
+## Journal des corrections
+
+Les corrections faites depuis la v2 (décembre 2026), et la règle qu’elles ont fait naître.
+
+| Correction | Règle |
+| --- | --- |
+| Les explications des trois leçons, de l’accueil, des ateliers et du quiz sont réécrites en phrases complètes, à partir des définitions d’Open Music Theory (par exemple l’étape « Mélodique, puis harmonique », devenue « Successives ou simultanées »). | 3. Des phrases complètes et naturelles |
+| Une étape « Les secondes » est ajoutée avant la seconde augmentée, qui est maintenant définie à partir de la seconde majeure. | 2. Définir à partir de ce qu’on connaît déjà |
+| Dans la leçon sur les demi-tons, la lecture au-dessus des vues n’affiche plus de noms d’intervalles (« Seconde mineure ») : elle donne seulement les demi-tons. | 1. Jamais une notion avant sa définition |
+| L’octave et la portée sont définies dans la leçon 1 ; l’interligne dans la leçon 2 ; la tierce et la quinte d’un accord, la position fondamentale et le deuxième renversement dans la leçon 3. | 1. Jamais une notion avant sa définition |
+| L’atelier des intervalles prévient que les noms affichés pour des notes éloignées (quarte, quinte…) seront expliqués plus tard. | 1. Jamais une notion avant sa définition |
+| « La première tierce devient mineure et la seconde majeure » devient « la tierce du bas… celle du haut ». | 4. Pas de mot à double sens |
+| « do♯ s’écrit sur la ligne de do » est corrigé : ré4 est dans un interligne, et l’altération s’écrit devant la note. | 6. Exactitude musicale |
+| Les questions du quiz deviennent des questions entières ; les messages « Défi réussi : Trouve… » deviennent « Défi réussi ! ». | 5. Des questions et des consignes entières |
+| Sur téléphone, le texte de l’étape suit directement les visuels : scène compacte collée en haut, une vue à la fois, choisie selon la leçon et l’étape. | Les visuels et le texte |
+| Dans le quiz, les vues voilées et la lecture ne donnent plus la réponse aux lecteurs d’écran. | Les visuels et le texte |
+| Les guillemets sont ajoutés autour de `intro`, `takeaway` et `kicker` dans l’en-tête des leçons, après un fichier cassé par un « : ». | 7. Ton et forme |
