@@ -1,0 +1,33 @@
+---
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = 'Des micro-leçons de théorie musicale en français avec une horloge chromatique, une portée, un clavier et un piano roll liés.' } = Astro.props;
+const pageTitle = title ? `${title} · L’Atelier des notes` : 'L’Atelier des notes — Théorie musicale interactive';
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="/">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="var(--ink)" stroke-width="1.5"/><polygon points="16,4 26.4,22 5.6,22" fill="var(--r1-soft)" stroke="var(--r1)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16" cy="4" r="3" fill="var(--r0)"/><circle cx="26.4" cy="22" r="3" fill="var(--r1)"/><circle cx="5.6" cy="22" r="3" fill="var(--r2)"/></svg>
+        L’Atelier des notes
+      </a>
+      <nav class="site-links" aria-label="Navigation principale"><a href="/#parcours">Parcours</a><a href="/a-propos/">À propos</a></nav>
+    </header>
+    <slot />
+    <footer>
+      Adapté d’<a href="https://viva.pressbooks.pub/openmusictheory/">Open Music Theory, version 2</a>, de Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood et John Peterson. Contenu pédagogique sous <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>. Piano <a href="https://github.com/Tonejs/audio/tree/master/salamander">Salamander Grand Piano</a> d’Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via <a href="https://tonejs.github.io/">Tone.js</a>.
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import LessonStage from '../../components/LessonStage';
+import path from '../../data/curriculum.json';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('lessons');
+  const ordered = path.filter(item=>item.available).flatMap(item=>{
+    const entry = entries.find(lesson=>lesson.id === item.slug);
+    return entry ? [entry] : [];
+  });
+  return ordered.map((entry,index)=>({params:{slug:entry.id},props:{entry, index, ordered}}));
+}
+
+const { entry, index, ordered } = Astro.props;
+const lesson = entry.data;
+const previous = ordered[index-1];
+const next = ordered[index+1];
+---
+<Site title={lesson.title} description={lesson.intro}>
+  <nav class="lessons" aria-label="Leçons disponibles">
+    {ordered.map(item => <a class="lesson-tab" href={`/lecons/${item.id}/`} aria-current={item.id === entry.id ? 'page' : undefined}><span class="t">{item.data.nav}</span><span class="s">{item.data.time}</span></a>)}
+  </nav>
+  <main class="lesson-page shell">
+    <LessonStage lesson={lesson} slug={entry.id} client:visible />
+    <details class="lesson-sources">
+      <summary>Sources et ressources de la leçon</summary>
+      <ul>{lesson.resources.map(([label,href,detail]) => <li><a href={href}>{label}</a><p>{detail}</p></li>)}</ul>
+    </details>
+    <nav class="lesson-links" aria-label="Leçon précédente et suivante">
+      {previous && <a class="btn" href={`/lecons/${previous.id}/`}>Précédente · {previous.data.nav}</a>}
+      <a class="btn" href="/#parcours">Carte du cursus</a>
+      {next && <a class="btn primary" href={`/lecons/${next.id}/`}>Suivante · {next.data.nav}</a>}
+    </nav>
+  </main>
+</Site>

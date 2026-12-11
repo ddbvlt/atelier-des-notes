@@ -1,0 +1,202 @@
+{
+  "nav": "Demi-tons",
+  "time": "5 min",
+  "kicker": "Fondamentaux · 5 min",
+  "title": "Un demi-ton à la fois",
+  "intro": "Le demi-ton est le plus petit pas du clavier. Sur l’horloge, c’est une heure. Apprends à le compter partout : sur les touches, sur la grille, sur la portée.",
+  "activity": "demi-tons",
+  "legend": [
+    "Départ",
+    "Arrivée"
+  ],
+  "takeaway": "Un pas d’une case = un demi-ton. Deux pas = un ton.",
+  "steps": [
+    {
+      "title": "Douze cases par octave",
+      "text": "De do à do, le clavier compte 12 touches : 7 blanches et 5 noires. Sur l’horloge, chacune occupe une heure. Écoute la montée : chaque note est un demi-ton plus haut que la précédente.",
+      "notes": [
+        [
+          "C4",
+          0,
+          0,
+          0.5
+        ],
+        [
+          "C#4",
+          1,
+          0.5,
+          0.5
+        ],
+        [
+          "D4",
+          1,
+          1,
+          0.5
+        ],
+        [
+          "D#4",
+          1,
+          1.5,
+          0.5
+        ],
+        [
+          "E4",
+          1,
+          2,
+          0.5
+        ],
+        [
+          "F4",
+          1,
+          2.5,
+          0.5
+        ],
+        [
+          "F#4",
+          1,
+          3,
+          0.5
+        ],
+        [
+          "G4",
+          1,
+          3.5,
+          0.5
+        ],
+        [
+          "G#4",
+          1,
+          4,
+          0.5
+        ],
+        [
+          "A4",
+          1,
+          4.5,
+          0.5
+        ],
+        [
+          "A#4",
+          1,
+          5,
+          0.5
+        ],
+        [
+          "B4",
+          1,
+          5.5,
+          0.5
+        ],
+        [
+          "C5",
+          0,
+          6,
+          0.5
+        ]
+      ],
+      "caption": {
+        "main": "La gamme chromatique",
+        "sub": "12 demi-tons pour faire le tour de l’horloge"
+      }
+    },
+    {
+      "title": "Un pas : le demi-ton",
+      "text": "Pars de mi et avance d’une seule heure : tu arrives sur fa. Entre mi et fa, pas de touche noire. Ces deux touches blanches voisines sont déjà à un demi-ton.",
+      "notes": [
+        [
+          "E4",
+          0,
+          0,
+          2
+        ],
+        [
+          "F4",
+          1,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Deux pas : le ton",
+      "text": "Depuis mi, avance de deux heures : mi → fa → fa♯. Deux demi-tons font un ton. Compte les petites pastilles numérotées sur l’horloge.",
+      "notes": [
+        [
+          "E4",
+          0,
+          0,
+          2
+        ],
+        [
+          "F#4",
+          1,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "title": "L’autre paire sans touche noire",
+      "text": "Si → do fonctionne exactement comme mi → fa. Ce sont les deux seuls endroits où deux touches blanches voisines sont séparées par un demi-ton. Partout ailleurs, une touche noire s’intercale.",
+      "notes": [
+        [
+          "B4",
+          0,
+          0,
+          2
+        ],
+        [
+          "C5",
+          1,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Un son, deux noms",
+      "text": "Un dièse ♯ monte d’un demi-ton, un bémol ♭ descend d’un demi-ton. Do♯ et ré♭ tombent sur la même touche et la même heure. Sur la portée, pourtant, ils ne s’écrivent pas au même endroit.",
+      "notes": [
+        [
+          "C4",
+          0,
+          0,
+          1.5
+        ],
+        [
+          "C#4",
+          1,
+          1.5,
+          1.5
+        ],
+        [
+          "Db4",
+          1,
+          3,
+          1.5
+        ]
+      ],
+      "caption": {
+        "main": "do♯ = ré♭",
+        "sub": "Même touche, même heure, deux écritures"
+      }
+    }
+  ],
+  "resources": [
+    [
+      "Ableton Learning Music · Notes et gammes",
+      "https://learningmusic.ableton.com/fr/",
+      "En français, pour placer et déplacer des notes dans une grille."
+    ],
+    [
+      "Open Music Theory · Demi-tons, tons et altérations",
+      "https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_(Gotham_et_al.)/01%3A_Fundamentals/1.05%3A_Half_Steps_Whole_Steps_and_Accidentals",
+      "En anglais, le chapitre source de cette leçon."
+    ],
+    [
+      "Music Theory for the 21st-Century Classroom · Half steps",
+      "https://musictheory.pugetsound.edu/mt21c/HalfStepsAndWholeSteps.html",
+      "En anglais, pour revoir les distances sur le clavier."
+    ]
+  ]
+}

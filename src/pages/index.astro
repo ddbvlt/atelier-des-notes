@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import Curriculum from '../components/Curriculum';
+import path from '../data/curriculum.json';
+
+const lessons = await getCollection('lessons');
+const items = path.map(item => {
+  const lesson = lessons.find(entry => entry.id === item.slug);
+  return {...item, available:item.available && Boolean(lesson), time:lesson?.data.time, stepCount:lesson?.data.steps.length, description:lesson?.data.intro};
+});
+---
+<Site>
+  <script is:inline>
+    function redirectPreviousLesson() {
+      const previous = ['demi-tons','intervalles','triades'];
+      const slug = location.hash.slice(1);
+      if (previous.includes(slug)) location.replace(`/lecons/${slug}/`);
+    }
+    redirectPreviousLesson();
+    addEventListener('hashchange', redirectPreviousLesson);
+  </script>
+  <main class="home shell">
+    <div class="home-intro">
+      <div>
+        <h1>La théorie musicale à voir et à entendre</h1>
+        <p>Les mêmes notes sur une horloge, une portée, un clavier et un piano roll. Écoute un exemple, change un détail et observe ce que ça change.</p>
+        <a class="btn primary" href="/lecons/demi-tons/">Commencer par les demi-tons</a>
+      </div>
+      <svg viewBox="0 0 250 250" class="home-glyph" aria-hidden="true">
+        <circle cx="125" cy="125" r="92" fill="none" stroke="var(--line-2)" />
+        {Array.from({length:12},(_,hour)=>{
+          const angle = (hour*30-90)*Math.PI/180;
+          return <circle cx={125+92*Math.cos(angle)} cy={125+92*Math.sin(angle)} r="5" fill="var(--line-2)"/>;
+        })}
+        <polygon points="125,33 205,171 79,205" fill="var(--r1-soft)" stroke="var(--r1)" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="125" cy="33" r="17" fill="var(--r0)"/><text x="125" y="33" fill="white">do</text>
+        <circle cx="205" cy="171" r="17" fill="var(--r1)"/><text x="205" y="171" fill="white">mi</text>
+        <circle cx="79" cy="205" r="17" fill="var(--r2)"/><text x="79" y="205" fill="white">sol</text>
+      </svg>
+    </div>
+    <div id="parcours"><Curriculum items={items} client:visible /></div>
+  </main>
+</Site>

@@ -1,0 +1,285 @@
+{
+  "nav": "Triades",
+  "time": "7 min",
+  "kicker": "Harmonie · 7 min",
+  "title": "Trois notes, un triangle",
+  "intro": "Une triade empile deux tierces. Sur l’horloge, ses trois notes dessinent un triangle : sa forme révèle sa qualité, quelle que soit la note de départ.",
+  "activity": "triades",
+  "legend": [
+    "Fondamentale",
+    "Tierce",
+    "Quinte"
+  ],
+  "takeaway": "Majeur 4 + 3, mineur 3 + 4, diminué 3 + 3, augmenté 4 + 4. Le triangle ne change pas quand on transpose ou qu’on renverse.",
+  "steps": [
+    {
+      "title": "Deux tierces empilées",
+      "text": "Do – mi – sol : une tierce majeure (4) puis une tierce mineure (3). Sur l’horloge, l’accord dessine un triangle. Les nombres sur ses côtés comptent les demi-tons.",
+      "notes": [
+        [
+          "C4",
+          0,
+          0,
+          1
+        ],
+        [
+          "E4",
+          1,
+          1,
+          1
+        ],
+        [
+          "G4",
+          2,
+          2,
+          1
+        ],
+        [
+          "C4",
+          0,
+          3,
+          2
+        ],
+        [
+          "E4",
+          1,
+          3,
+          2
+        ],
+        [
+          "G4",
+          2,
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Le reflet mineur",
+      "text": "Abaisse la tierce : do – mi♭ – sol, soit 3 + 4. Le triangle se retourne comme dans un miroir. Même contour, couleur sonore plus sombre.",
+      "notes": [
+        [
+          "C4",
+          0,
+          0,
+          1
+        ],
+        [
+          "Eb4",
+          1,
+          1,
+          1
+        ],
+        [
+          "G4",
+          2,
+          2,
+          1
+        ],
+        [
+          "C4",
+          0,
+          3,
+          2
+        ],
+        [
+          "Eb4",
+          1,
+          3,
+          2
+        ],
+        [
+          "G4",
+          2,
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Le diminué",
+      "text": "Abaisse aussi la quinte : do – mi♭ – sol♭, soit 3 + 3. Le triangle se resserre et laisse un grand vide de 6 demi-tons. Le son est tendu, instable.",
+      "notes": [
+        [
+          "C4",
+          0,
+          0,
+          1
+        ],
+        [
+          "Eb4",
+          1,
+          1,
+          1
+        ],
+        [
+          "Gb4",
+          2,
+          2,
+          1
+        ],
+        [
+          "C4",
+          0,
+          3,
+          2
+        ],
+        [
+          "Eb4",
+          1,
+          3,
+          2
+        ],
+        [
+          "Gb4",
+          2,
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "title": "L’augmenté",
+      "text": "Repars du majeur et hausse la quinte : do – mi – sol♯, soit 4 + 4. Le triangle devient parfaitement régulier : l’accord coupe l’octave en trois parts égales.",
+      "notes": [
+        [
+          "C4",
+          0,
+          0,
+          1
+        ],
+        [
+          "E4",
+          1,
+          1,
+          1
+        ],
+        [
+          "G#4",
+          2,
+          2,
+          1
+        ],
+        [
+          "C4",
+          0,
+          3,
+          2
+        ],
+        [
+          "E4",
+          1,
+          3,
+          2
+        ],
+        [
+          "G#4",
+          2,
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Transposer : le triangle tourne",
+      "text": "Fa majeur : fa – la – do. Les notes changent, mais le triangle est le même que celui de do majeur, simplement tourné. C’est pour ça qu’on reconnaît un accord majeur à l’oreille, quelle que soit sa hauteur.",
+      "notes": [
+        [
+          "F4",
+          0,
+          0,
+          1
+        ],
+        [
+          "A4",
+          1,
+          1,
+          1
+        ],
+        [
+          "C5",
+          2,
+          2,
+          1
+        ],
+        [
+          "F4",
+          0,
+          3,
+          2
+        ],
+        [
+          "A4",
+          1,
+          3,
+          2
+        ],
+        [
+          "C5",
+          2,
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Renverser : le triangle ne bouge pas",
+      "text": "Mi – sol – do : la basse devient mi, mais sur l’horloge rien ne bouge. Ce sont les mêmes trois heures. C’est un renversement de do majeur, et do reste la fondamentale.",
+      "notes": [
+        [
+          "E4",
+          1,
+          0,
+          1
+        ],
+        [
+          "G4",
+          2,
+          1,
+          1
+        ],
+        [
+          "C5",
+          0,
+          2,
+          1
+        ],
+        [
+          "E4",
+          1,
+          3,
+          2
+        ],
+        [
+          "G4",
+          2,
+          3,
+          2
+        ],
+        [
+          "C5",
+          0,
+          3,
+          2
+        ]
+      ]
+    }
+  ],
+  "resources": [
+    [
+      "Ableton Learning Music · Triades majeures",
+      "https://learningmusic.ableton.com/fr/chords/major-triads.html",
+      "En français, pour poser les notes d’un accord puis créer une progression."
+    ],
+    [
+      "teoria · Exercices sur les accords",
+      "https://www.teoria.com/en/exercises/index.php",
+      "En anglais, pour entraîner la reconnaissance des triades."
+    ],
+    [
+      "Open Music Theory · Triads",
+      "https://viva.pressbooks.pub/openmusictheory/chapter/triads/",
+      "En anglais, le chapitre source de cette leçon."
+    ]
+  ]
+}

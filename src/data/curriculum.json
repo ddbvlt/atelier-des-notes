@@ -1,0 +1,16 @@
+[
+  { "slug": "demi-tons", "title": "Demi-tons", "available": true },
+  { "slug": "intervalles", "title": "Entendre les tierces", "available": true },
+  { "slug": "triades", "title": "Trois notes, un triangle", "available": true },
+  { "slug": "portee-et-cles", "title": "Portée et clés" },
+  { "slug": "clavier-et-octaves", "title": "Clavier et octaves" },
+  { "slug": "durees-et-mesures-simples", "title": "Durées et mesures simples" },
+  { "slug": "mesures-composees", "title": "Mesures composées" },
+  { "slug": "gammes-majeures", "title": "Gammes majeures et degrés" },
+  { "slug": "armures", "title": "Armures" },
+  { "slug": "gammes-mineures", "title": "Gammes mineures" },
+  { "slug": "intervalles-complets", "title": "Les intervalles en détail" },
+  { "slug": "triades-completes", "title": "Construire et identifier les triades" },
+  { "slug": "accords-de-septieme", "title": "Accords de septième" },
+  { "slug": "renversements-et-chiffrage", "title": "Renversements et chiffrage" }
+]

@@ -1,0 +1,176 @@
+{
+  "nav": "Intervalles",
+  "time": "6 min",
+  "kicker": "Fondamentaux · 6 min",
+  "title": "Entendre les tierces",
+  "intro": "Un intervalle se nomme en deux gestes : compte les noms de notes pour trouver son numéro, puis compte les demi-tons pour trouver sa qualité.",
+  "activity": "intervalles",
+  "legend": [
+    "Note grave",
+    "Note aiguë"
+  ],
+  "takeaway": "Le numéro vient des noms, la qualité vient des demi-tons. Tierce majeure = 4, tierce mineure = 3.",
+  "steps": [
+    {
+      "title": "D’abord, compte les noms",
+      "text": "Do, ré, mi : trois noms de notes, départ compris. L’intervalle do → mi est donc une tierce. Sur la portée, une tierce relie deux lignes voisines (ou deux interlignes voisins).",
+      "notes": [
+        [
+          "C4",
+          0,
+          0,
+          2
+        ],
+        [
+          "E4",
+          1,
+          2,
+          2
+        ]
+      ],
+      "caption": {
+        "main": "do, ré, mi : 3 noms",
+        "sub": "Le numéro de l’intervalle : une tierce"
+      },
+      "namePath": [
+        "do",
+        "ré",
+        "mi"
+      ]
+    },
+    {
+      "title": "Puis mesure la distance",
+      "text": "Sur l’horloge, compte les cases entre do et mi : 4 demi-tons. Une tierce de 4 demi-tons est une tierce majeure.",
+      "notes": [
+        [
+          "C4",
+          0,
+          0,
+          2
+        ],
+        [
+          "E4",
+          1,
+          2,
+          2
+        ]
+      ],
+      "namePath": [
+        "do",
+        "ré",
+        "mi"
+      ]
+    },
+    {
+      "title": "Raccourcis d’une case",
+      "text": "Baisse mi d’un demi-ton. Les noms restent do, ré, mi♭ : c’est toujours une tierce. Mais elle ne mesure plus que 3 demi-tons : tierce mineure. Écoute comme la couleur s’assombrit.",
+      "notes": [
+        [
+          "C4",
+          0,
+          0,
+          2
+        ],
+        [
+          "Eb4",
+          1,
+          2,
+          2
+        ]
+      ],
+      "namePath": [
+        "do",
+        "ré",
+        "mi♭"
+      ]
+    },
+    {
+      "title": "Depuis une autre note",
+      "text": "Ré → fa : trois noms, 3 demi-tons. Une tierce mineure, sans aucune altération. La qualité dépend de la place des demi-tons naturels (mi–fa, si–do).",
+      "notes": [
+        [
+          "D4",
+          0,
+          0,
+          2
+        ],
+        [
+          "F4",
+          1,
+          2,
+          2
+        ]
+      ],
+      "namePath": [
+        "ré",
+        "mi",
+        "fa"
+      ]
+    },
+    {
+      "title": "L’une après l’autre, ou ensemble",
+      "text": "Jouées successivement, les deux notes forment un intervalle mélodique. Jouées ensemble, un intervalle harmonique : sur la portée, elles s’empilent sur la même verticale.",
+      "notes": [
+        [
+          "C4",
+          0,
+          0,
+          1
+        ],
+        [
+          "E4",
+          1,
+          1,
+          1
+        ],
+        [
+          "C4",
+          0,
+          2,
+          2
+        ],
+        [
+          "E4",
+          1,
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "title": "Même touche, autre nom",
+      "text": "Do → ré♯ sonne exactement comme do → mi♭ : même touche, même distance. Mais do et ré ne font que deux noms : c’est une seconde augmentée. L’horloge montre le son, la portée montre l’écriture.",
+      "notes": [
+        [
+          "C4",
+          0,
+          0,
+          2
+        ],
+        [
+          "D#4",
+          1,
+          2,
+          2
+        ]
+      ]
+    }
+  ],
+  "resources": [
+    [
+      "musictheory.net · Exercices",
+      "https://www.musictheory.net/exercises/",
+      "En anglais, pour identifier les intervalles sur portée ou à l’oreille."
+    ],
+    [
+      "teoria · Interval Ear Training",
+      "https://www.teoria.com/en/exercises/ie.php",
+      "En anglais. Commence en limitant les choix aux deux tierces."
+    ],
+    [
+      "Open Music Theory · Intervals",
+      "https://viva.pressbooks.pub/openmusictheory/chapter/intervals/",
+      "En anglais, le chapitre source de cette leçon."
+    ]
+  ]
+}
