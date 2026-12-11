@@ -8,7 +8,7 @@ kicker: "Le nom d’un intervalle"
 intro: "Un intervalle est la distance entre deux notes. Son nom a deux parties : un nombre, comme « tierce », et une qualité, comme « majeure »."
 takeaway: "Pour le nombre, on compte les noms de notes. Pour la qualité, on compte les demi-tons. Une tierce majeure fait 4 demi-tons, une tierce mineure en fait 3."
 legend: [Note grave, Note aiguë]
-steps: 6
+steps: 7
 mainView: staff                # vue montrée d’abord sur mobile
 resources:
   - title: Ableton Learning Music — Triades majeures
@@ -76,11 +76,18 @@ Quand on les joue en même temps, on parle d’intervalle **harmonique**. Sur la
     notes: puisEnsemble('C4', 'E4'),
   },
   {
+    titre: 'Les secondes',
+    texte: `Quand deux notes se suivent dans l’ordre des noms, comme do et ré, on ne compte que deux noms. Cet intervalle s’appelle une **seconde**.
+
+Tu connais déjà ses deux tailles habituelles grâce à la leçon sur les demi-tons. De do à ré, il y a un ton (2 demi-tons) : c’est une **seconde majeure**. De mi à fa, il n’y a qu’un demi-ton : c’est une **seconde mineure**.`,
+    notes: puisEnsemble('C4', 'D4'),
+  },
+  {
     titre: 'Même son, autre intervalle',
     vue: 'staff',
-    texte: `Ré♯ se joue sur la même touche que mi♭ : de do à ré♯, il y a donc aussi 3 demi-tons, et le son est le même.
+    texte: `Remplace ré par ré♯. Il y a toujours deux noms de notes, do et ré : c’est toujours une seconde. Mais elle mesure maintenant 3 demi-tons, un de plus que la seconde majeure do–ré. Une seconde agrandie d’un demi-ton s’appelle une **seconde augmentée**.
 
-Pourtant, de do à ré♯, il n’y a que deux noms de notes (do, ré). Ce n’est donc pas une tierce mais une seconde. Comme elle a un demi-ton de plus qu’une seconde majeure, on l’appelle **seconde augmentée**. L’horloge montre le son, la portée montre l’écriture.`,
+Écoute : do–ré♯ sonne exactement comme do–mi♭, la tierce mineure de tout à l’heure, car ré♯ et mi♭ sont la même touche. L’horloge montre le même son. Seule la portée montre la différence : ré♯ s’écrit à la place de ré, mi♭ à la place de mi.`,
     notes: puisEnsemble('C4', 'D#4'),
   },
 ];
