@@ -1,0 +1,129 @@
+---
+title: Entendre les tierces
+slug: intervalles
+order: 2
+part: Fondamentaux
+duration: 6 min
+kicker: Numéro et qualité
+intro: Un intervalle a deux noms à la fois. Son numéro se compte avec les lettres ; sa qualité se mesure en demi-tons.
+takeaway: Le numéro vient des noms, la qualité vient des demi-tons. Tierce majeure = 4, tierce mineure = 3.
+legend: [Note grave, Note aiguë]
+steps: 6
+resources:
+  - title: Ableton Learning Music — Triades majeures
+    url: https://learningmusic.ableton.com/fr/chords/major-triads.html
+    note: entendre les tierces à l’intérieur d’un accord
+  - title: musictheory.net — Specific Intervals
+    url: https://www.musictheory.net/lessons/31
+    note: numéro et qualité, pas à pas (anglais)
+  - title: teoria — Intervalles
+    url: https://www.teoria.com/fr/tutorials/intervals/
+    note: tutoriel et exercices en français
+  - title: Puget Sound MT21C — Intervals
+    url: https://musictheory.pugetsound.edu/mt21c/IntervalsIntroduction.html
+    note: la distinction numéro / qualité (anglais)
+source:
+  title: Intervals
+  url: https://viva.pressbooks.pub/openmusictheory/chapter/intervals/
+---
+{/*
+  Notes : [note, rôle, début, durée]. Rôle 0 = note grave (corail), 1 = note aiguë (violet).
+  deuxNotes('C4', 'E4') joue do puis mi ; puisEnsemble('C4', 'E4') ajoute les deux notes ensemble.
+*/}
+import Stepper from '../../components/Stepper.tsx';
+import LabIntervalles from '../../components/LabIntervalles.tsx';
+import Quiz from '../../components/Quiz.tsx';
+import { deuxNotes, puisEnsemble } from '../../lib/ecriture';
+
+export const etapes = [
+  {
+    titre: 'Compte les noms',
+    texte: `De do à mi, compte les noms de notes, en comptant les deux bouts : **do, ré, mi**. Trois noms.
+
+C’est le **numéro** de l’intervalle : une tierce. Sur la portée, la note saute une ligne.`,
+    notes: deuxNotes('C4', 'E4'),
+    lecture: { titre: 'do, ré, mi : 3 noms', sous: 'Numéro 3 : une tierce' },
+  },
+  {
+    titre: 'Mesure la distance',
+    texte: `Maintenant compte les demi-tons sur l’horloge : de do à mi, **4 pas**.
+
+Une tierce de 4 demi-tons est une **tierce majeure**. C’est la qualité.`,
+    notes: deuxNotes('C4', 'E4'),
+  },
+  {
+    titre: 'Raccourcis d’une case',
+    texte: `Descends mi d’un demi-ton : **mi♭**. Toujours trois noms (do, ré, mi♭), donc toujours une tierce.
+
+Mais il n’y a plus que 3 demi-tons : c’est une **tierce mineure**. Écoute : le son devient plus sombre.`,
+    notes: deuxNotes('C4', 'Eb4'),
+  },
+  {
+    titre: 'Depuis une autre note',
+    texte: `De ré à fa : trois noms (ré, mi, fa), et 3 demi-tons, sans aucune touche noire.
+
+Une tierce mineure aussi. La qualité ne dépend pas des touches noires : elle se compte.`,
+    notes: deuxNotes('D4', 'F4'),
+  },
+  {
+    titre: 'Mélodique, puis harmonique',
+    texte: `Joue les deux notes l’une après l’autre : c’est un intervalle **mélodique**.
+
+Puis ensemble : un intervalle **harmonique**. Sur la portée, les têtes s’empilent ; sur le piano roll, les barres se superposent.`,
+    notes: puisEnsemble('C4', 'E4'),
+  },
+  {
+    titre: 'Même touche, autre nom',
+    texte: `Écris la touche de mi♭ autrement : **ré♯**. Le son et l’horloge ne changent pas : 3 demi-tons.
+
+Mais do, ré♯ : deux noms seulement. C’est une **seconde augmentée**. L’horloge montre le son ; la portée montre l’écriture.`,
+    notes: puisEnsemble('C4', 'D#4'),
+  },
+];
+
+export const oreille = [
+  ['C4', 'E4', 'Tierce majeure'],
+  ['C4', 'Eb4', 'Tierce mineure'],
+  ['D4', 'F4', 'Tierce mineure'],
+  ['D4', 'F#4', 'Tierce majeure'],
+  ['F4', 'A4', 'Tierce majeure'],
+  ['E4', 'G4', 'Tierce mineure'],
+  ['G4', 'B4', 'Tierce majeure'],
+  ['A4', 'C5', 'Tierce mineure'],
+].map(([a, b, r]) => ({
+  notes: puisEnsemble(a, b),
+  question: 'Écoute : tierce majeure ou tierce mineure ?',
+  choix: ['Tierce majeure', 'Tierce mineure'],
+  reponse: r,
+  explication: r === 'Tierce majeure' ? '4 demi-tons : plus lumineuse.' : '3 demi-tons : plus sombre.',
+}));
+
+export const oeil = [
+  ['C4', 'E4', 'Tierce majeure'],
+  ['F4', 'Ab4', 'Tierce mineure'],
+  ['F4', 'G#4', 'Seconde augmentée'],
+  ['C4', 'D#4', 'Seconde augmentée'],
+  ['D4', 'F4', 'Tierce mineure'],
+  ['Eb4', 'G4', 'Tierce majeure'],
+  ['A4', 'C5', 'Tierce mineure'],
+  ['Bb4', 'C#5', 'Seconde augmentée'],
+].map(([a, b, r]) => ({
+  notes: deuxNotes(a, b),
+  question: 'Lis la portée : quel est cet intervalle ?',
+  choix: ['Tierce majeure', 'Tierce mineure', 'Seconde augmentée'],
+  reponse: r,
+  montrer: ['staff'],
+  explication: 'Compte d’abord les lettres (le numéro), puis les demi-tons (la qualité).',
+}));
+
+<Decouvrir>
+  <Stepper client:load lesson="intervalles" etapes={etapes} />
+</Decouvrir>
+
+<Experimenter>
+  <LabIntervalles client:visible />
+</Experimenter>
+
+<AToi>
+  <Quiz client:visible lesson="intervalles" oreille={oreille} oeil={oeil} />
+</AToi>

@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Un cours visuel et interactif de théorie musicale, en français.' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const fullTitle = title === 'L’Atelier des notes' ? title : `${title} · L’Atelier des notes`;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#FBF8F3" />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <a class="brand" href={base}>
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="#1F1B2E" stroke-width="2" />
+          <polygon points="16,3 27.3,22.5 4.7,22.5" fill="#E6E3FB" stroke="#6E62D8" stroke-width="2" stroke-linejoin="round" />
+          <circle cx="16" cy="3" r="3.2" fill="#E0603A" />
+          <circle cx="27.3" cy="22.5" r="3.2" fill="#6E62D8" />
+          <circle cx="4.7" cy="22.5" r="3.2" fill="#17977A" />
+        </svg>
+        <span>L’Atelier des notes</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href={`${base}#cursus`}>Cursus</a>
+        <a href={`${base}a-propos/`}>À propos</a>
+      </nav>
+    </header>
+    <main id="contenu">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        Adapté d’<a href="https://viva.pressbooks.pub/openmusictheory/"><cite>Open Music Theory</cite>, 2e édition</a>{' '}
+        (Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood, John Peterson),
+        sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>.
+        L’adaptation française est publiée sous la même licence.
+      </p>
+      <p>
+        Son : échantillons de piano <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano</a>{' '}
+        (Alexander Holm, CC BY 3.0) joués avec <a href="https://tonejs.github.io/">Tone.js</a>.
+        Clé de sol : police <a href="https://github.com/steinbergmedia/bravura">Bravura</a> (SIL OFL 1.1).{' '}
+        <a href={`${base}a-propos/`}>Sources et licences</a>
+      </p>
+    </footer>
+  </body>
+</html>

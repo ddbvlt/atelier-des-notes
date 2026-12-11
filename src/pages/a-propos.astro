@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="À propos">
+  <article class="prose">
+    <h1>À propos</h1>
+    <p>
+      L’Atelier des notes est un cours visuel et interactif de théorie musicale en français. Il s’adresse aux personnes qui
+      débutent, notamment à celles qui composent déjà avec un piano roll et veulent comprendre ce qu’elles voient et entendent.
+    </p>
+    <h2>Le principe</h2>
+    <p>
+      Chaque leçon montre les mêmes notes sur quatre vues reliées : l’horloge chromatique, la portée, le clavier et le piano roll.
+      Les couleurs désignent toujours le même rôle. On découvre une idée en quelques étapes, on la manipule dans un atelier,
+      puis on vérifie à l’oreille et à l’œil.
+    </p>
+    <h2>Sources</h2>
+    <ul>
+      <li>
+        <a href="https://viva.pressbooks.pub/openmusictheory/"><cite>Open Music Theory</cite>, 2e édition</a>
+        (aussi sur <a href="https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29">LibreTexts</a>),
+        par Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood et John Peterson, avec Erin K. Maher à l’édition.
+        Licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>. Le cursus suit son ordre ; chaque leçon cite son chapitre source.
+      </li>
+      <li>
+        Le découpage court des leçons s’inspire de <a href="https://www.musictheory.net/lessons">musictheory.net</a>,
+        et l’esprit « on touche d’abord » d’<a href="https://learningmusic.ableton.com/fr/">Ableton Learning Music</a>.
+        Aucun contenu de ces sites n’est repris : les schémas, exemples et textes sont faits pour ce projet.
+      </li>
+      <li>
+        Robert Hutchinson, <a href="https://musictheory.pugetsound.edu/mt21c/">Music Theory for the 21st-Century Classroom</a> :
+        la distinction entre numéro et qualité d’un intervalle.
+      </li>
+    </ul>
+    <h2>Licences</h2>
+    <ul>
+      <li>Textes, exemples et schémas de L’Atelier des notes : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>.</li>
+      <li>Échantillons de piano : <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano V3</a>, Alexander Holm, CC BY 3.0, servis par <a href="https://tonejs.github.io/">Tone.js</a> (licence MIT).</li>
+      <li>Clé de sol : glyphe de la police <a href="https://github.com/steinbergmedia/bravura">Bravura</a>, Steinberg Media Technologies, SIL Open Font License 1.1.</li>
+      <li>Code du site : construit avec <a href="https://astro.build/">Astro</a> et <a href="https://react.dev/">React</a>.</li>
+    </ul>
+    <h2>Ta progression</h2>
+    <p>
+      Les étapes vues, les défis réussis et ton meilleur score au quiz sont enregistrés uniquement dans ton navigateur
+      (<code>localStorage</code>). Rien n’est envoyé à un serveur.
+    </p>
+  </article>
+</Base>

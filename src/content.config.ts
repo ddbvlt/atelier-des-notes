@@ -1,0 +1,25 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const lessons = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/lessons' }),
+  schema: z.object({
+    title: z.string(),
+    slug: z.string(),
+    order: z.number(),
+    part: z.string(),
+    duration: z.string(),
+    kicker: z.string(),
+    intro: z.string(),
+    takeaway: z.string(),
+    /** Noms des rôles de couleur : [corail, violet, vert]. */
+    legend: z.array(z.string()),
+    /** Nombre d'étapes de l'onglet Découvrir (sert au calcul de la progression). */
+    steps: z.number(),
+    resources: z.array(z.object({ title: z.string(), url: z.string().url(), note: z.string().optional() })),
+    source: z.object({ title: z.string(), url: z.string().url() }),
+  }),
+});
+
+export const collections = { lessons };

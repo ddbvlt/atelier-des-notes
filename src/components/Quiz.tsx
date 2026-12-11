@@ -1,0 +1,190 @@
+import { useEffect, useState } from 'react';
+import { useStore } from '@nanostores/react';
+import { $activeTab, $scene } from '../lib/store';
+import { sceneFromSpec, type NoteSpec, type Scene, type ViewName } from '../lib/scene';
+import { QUIZ_PASS, recordQuiz } from '../lib/progress';
+import { useProgress } from './useProgress';
+import { playScene, stopAll } from './audio';
+import RichText from './RichText';
+
+export interface Question {
+  /** [note, rôle, début en temps, durée en temps] */
+  notes: NoteSpec[];
+  question: string;
+  choix: string[];
+  reponse: string;
+  /** Vues laissées visibles (questions « à l'œil »). Absent = tout est voilé : on écoute. */
+  montrer?: ViewName[];
+  /** Vues dévoilées par le bouton « Indice ». */
+  indice?: ViewName[];
+  /** Explication affichée après la réponse. */
+  explication?: string;
+}
+
+interface Props {
+  lesson: string;
+  /** Questions à l'oreille (on en tire `nbOreille`). */
+  oreille: Question[];
+  /** Questions à l'œil (on en tire `nbOeil`). */
+  oeil: Question[];
+  nbOreille?: number;
+  nbOeil?: number;
+}
+
+const ALL: ViewName[] = ['clock', 'staff', 'keyboard', 'roll', 'reading'];
+const VIEW_FR: Record<ViewName, string> = { clock: 'horloge', staff: 'portée', keyboard: 'clavier', roll: 'piano roll', reading: 'lecture' };
+
+function shuffle<T>(a: T[]): T[] {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+type Phase = 'intro' | 'question' | 'fin';
+
+/** Onglet « À toi de jouer » : 5 questions mélangées, à l'oreille et à l'œil. */
+export default function Quiz({ lesson, oreille, oeil, nbOreille = 3, nbOeil = 2 }: Props) {
+  const tab = useStore($activeTab);
+  const progress = useProgress();
+  const [phase, setPhase] = useState<Phase>('intro');
+  const [list, setList] = useState<(Question & { ear: boolean })[]>([]);
+  const [i, setI] = useState(0);
+  const [answer, setAnswer] = useState<string | null>(null);
+  const [hint, setHint] = useState(false);
+  const [score, setScore] = useState(0);
+  const best = progress[lesson]?.quizBest ?? 0;
+  const total = nbOreille + nbOeil;
+  const q = list[i];
+
+  const sceneFor = (qq: Question & { ear: boolean }, k: number, answered: boolean, withHint: boolean): Scene => {
+    const visible = new Set<ViewName>(answered ? ALL : [...(qq.montrer ?? []), ...(withHint ? qq.indice ?? [] : [])]);
+    const veil = Object.fromEntries(ALL.map((v) => [v, !visible.has(v)]));
+    return sceneFromSpec(`${lesson}-quiz-${k}-${answered}-${withHint}`, qq.notes, { veil });
+  };
+
+  useEffect(() => {
+    if (tab !== 'jouer') return;
+    if (phase === 'question' && q) $scene.set(sceneFor(q, i, answer !== null, hint));
+    else $scene.set({ id: `${lesson}-quiz-${phase}`, notes: [], caption: { title: phase === 'fin' ? `Score : ${score}/${total}` : 'Prêt pour le quiz ?', sub: phase === 'fin' ? undefined : `${nbOreille} questions à l’oreille, ${nbOeil} à l’œil` } });
+  }, [tab, phase, i, answer, hint]);
+
+  const showQuestion = (qs: typeof list, k: number) => {
+    const qq = qs[k];
+    const sc = sceneFor(qq, k, false, false);
+    $scene.set(sc);
+    if (qq.ear) setTimeout(() => playScene(sc), 60);
+  };
+
+  const start = () => {
+    const qs = shuffle([
+      ...shuffle(oreille).slice(0, nbOreille).map((x) => ({ ...x, ear: true })),
+      ...shuffle(oeil).slice(0, nbOeil).map((x) => ({ ...x, ear: false })),
+    ]);
+    setList(qs);
+    setI(0);
+    setAnswer(null);
+    setHint(false);
+    setScore(0);
+    setPhase('question');
+    showQuestion(qs, 0);
+  };
+
+  const choose = (c: string) => {
+    if (answer !== null) return;
+    setAnswer(c);
+    if (c === q.reponse) setScore((s) => s + 1);
+  };
+
+  const next = () => {
+    stopAll();
+    if (i + 1 >= list.length) {
+      const final = score;
+      recordQuiz(lesson, final);
+      setPhase('fin');
+      return;
+    }
+    setI(i + 1);
+    setAnswer(null);
+    setHint(false);
+    showQuestion(list, i + 1);
+  };
+
+  if (phase === 'intro') {
+    return (
+      <div className="quiz">
+        <p>
+          {total} questions mélangées : {nbOreille} à l’oreille (les vues sont voilées, écoute d’abord), {nbOeil} à l’œil (une seule vue reste visible).
+        </p>
+        <p className="muted">
+          Il faut {QUIZ_PASS}/{total} pour valider la leçon.{best > 0 && ` Ton meilleur score : ${best}/${total}.`}
+        </p>
+        <button type="button" className="btn btn-primary" onClick={start}>
+          Commencer le quiz
+        </button>
+      </div>
+    );
+  }
+
+  if (phase === 'fin') {
+    const ok = score >= QUIZ_PASS;
+    return (
+      <div className="quiz">
+        <p className={ok ? 'quiz-result ok' : 'quiz-result'} role="status">
+          {score}/{total} — {ok ? 'Bravo, quiz validé !' : `Encore un essai : il faut ${QUIZ_PASS}/${total}.`}
+        </p>
+        <p className="muted">Meilleur score : {Math.max(best, score)}/{total}</p>
+        <button type="button" className="btn btn-primary" onClick={start}>
+          Recommencer
+        </button>
+      </div>
+    );
+  }
+
+  const correct = answer !== null && answer === q.reponse;
+  return (
+    <div className="quiz">
+      <p className="step-count">
+        Question {i + 1} sur {list.length} · {q.ear ? 'à l’oreille' : `à l’œil (${(q.montrer ?? []).map((v) => VIEW_FR[v]).join(', ')})`}
+      </p>
+      <h3 className="quiz-question">{q.question}</h3>
+      <div className="quiz-tools">
+        {q.ear && (
+          <button type="button" className="btn" onClick={() => playScene($scene.get())}>
+            ▶ Réécouter
+          </button>
+        )}
+        {q.indice && answer === null && !hint && (
+          <button type="button" className="btn btn-ghost" onClick={() => setHint(true)}>
+            Indice : voir {q.indice.map((v) => VIEW_FR[v]).join(' et ')}
+          </button>
+        )}
+      </div>
+      <div className="quiz-choices" role="group" aria-label="Réponses possibles">
+        {q.choix.map((c) => {
+          let cls = 'choice';
+          if (answer !== null && c === q.reponse) cls += ' right';
+          else if (answer === c) cls += ' wrong';
+          return (
+            <button key={c} type="button" className={cls} onClick={() => choose(c)} disabled={answer !== null}>
+              {c}
+            </button>
+          );
+        })}
+      </div>
+      {answer !== null && (
+        <div className={correct ? 'feedback ok' : 'feedback'} role="status">
+          <p>
+            <strong>{correct ? 'Juste !' : `Pas tout à fait : c’était « ${q.reponse} ».`}</strong>
+          </p>
+          {q.explication && <RichText text={q.explication} />}
+          <button type="button" className="btn btn-primary" onClick={next}>
+            {i + 1 >= list.length ? 'Voir le score' : 'Question suivante →'}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

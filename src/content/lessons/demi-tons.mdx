@@ -1,0 +1,123 @@
+---
+title: Un demi-ton à la fois
+slug: demi-tons
+order: 1
+part: Fondamentaux
+duration: 5 min
+kicker: La plus petite distance
+intro: Entre deux touches voisines du clavier, il y a toujours la même distance — un demi-ton. Douze demi-tons, et tu as fait le tour.
+takeaway: Un pas d’une case = un demi-ton. Deux pas = un ton.
+legend: [Départ, Arrivée]
+steps: 5
+resources:
+  - title: Ableton Learning Music — Notes et gammes
+    url: https://learningmusic.ableton.com/fr/notes-and-scales/notes-and-scales.html
+    note: jouer des notes sur une grille, sans théorie
+  - title: musictheory.net — Steps and Accidentals
+    url: https://www.musictheory.net/lessons/21
+    note: la même idée, en une page animée (anglais)
+  - title: teoria — Intervalles
+    url: https://www.teoria.com/fr/tutorials/intervals/
+    note: tutoriel et exercices en français
+  - title: Puget Sound MT21C — Half steps and whole steps
+    url: https://musictheory.pugetsound.edu/mt21c/HalfStepsAndWholeSteps.html
+    note: manuel ouvert, exemples sonores (anglais)
+source:
+  title: Half Steps, Whole Steps, and Accidentals
+  url: https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/01%3A_Fundamentals/1.05%3A_Half_Steps_Whole_Steps_and_Accidentals
+---
+{/*
+  Une leçon = trois panneaux : Découvrir (étapes), Expérimenter (atelier), À toi de jouer (quiz).
+  Les notes s'écrivent [note, rôle, début, durée] : ["Eb4", 1, 1, 1] = mi♭4, violet, au temps 1, pendant 1 temps.
+  Rôles : 0 = corail (départ), 1 = violet (arrivée), 2 = vert, 3 = gris neutre.
+*/}
+import Stepper from '../../components/Stepper.tsx';
+import LabDemiTons from '../../components/LabDemiTons.tsx';
+import Quiz from '../../components/Quiz.tsx';
+import { deuxNotes } from '../../lib/ecriture';
+
+export const etapes = [
+  {
+    titre: 'Douze cases par octave',
+    texte: `Écoute la gamme chromatique : on monte de do à do en jouant **toutes** les touches, blanches et noires.
+
+Sur l’horloge, chaque note avance d’une heure. Douze pas, et on retombe sur do, une octave plus haut.`,
+    notes: [
+      ['C4', 0, 0, 0.5], ['C#4', 3, 0.5, 0.5], ['D4', 3, 1, 0.5], ['D#4', 3, 1.5, 0.5], ['E4', 3, 2, 0.5],
+      ['F4', 3, 2.5, 0.5], ['F#4', 3, 3, 0.5], ['G4', 3, 3.5, 0.5], ['G#4', 3, 4, 0.5], ['A4', 3, 4.5, 0.5],
+      ['A#4', 3, 5, 0.5], ['B4', 3, 5.5, 0.5], ['C5', 1, 6, 0.5],
+    ],
+    lecture: { titre: 'La gamme chromatique', sous: '12 demi-tons pour faire le tour de l’horloge' },
+  },
+  {
+    titre: 'Un pas : le demi-ton',
+    texte: `De mi à fa, il n’y a pas de touche noire entre les deux : ce sont deux touches **voisines**.
+
+Sur l’horloge, c’est une seule heure. Cette distance s’appelle un **demi-ton**.`,
+    notes: deuxNotes('E4', 'F4'),
+  },
+  {
+    titre: 'Deux pas : le ton',
+    texte: `Maintenant de mi à fa♯ : on saute fa pour atterrir sur la touche noire.
+
+Deux heures sur l’horloge, deux demi-tons. Deux demi-tons font un **ton**.`,
+    notes: deuxNotes('E4', 'F#4'),
+  },
+  {
+    titre: 'L’autre paire sans touche noire',
+    texte: `Regarde le clavier : entre si et do non plus, pas de touche noire.
+
+Si → do, c’est donc aussi un demi-ton. Mi–fa et si–do sont les deux seules paires de touches blanches à un demi-ton.`,
+    notes: deuxNotes('B4', 'C5'),
+  },
+  {
+    titre: 'Un son, deux noms',
+    texte: `La touche noire entre do et ré peut s’écrire **do♯** (do monté d’un demi-ton) ou **ré♭** (ré descendu d’un demi-ton).
+
+Même touche, même heure, même son. Seule la portée montre la différence : la note n’est pas posée sur la même ligne.`,
+    notes: [['C4', 0, 0, 1], ['C#4', 1, 1, 1], ['Db4', 1, 2, 1]],
+    lecture: { titre: 'do♯ = ré♭', sous: 'même touche, même heure, deux écritures' },
+  },
+];
+
+export const oreille = [
+  { notes: deuxNotes('E4', 'F4'), reponse: 'Demi-ton', explication: 'Mi → fa : deux touches voisines, une heure sur l’horloge.' },
+  { notes: deuxNotes('C4', 'D4'), reponse: 'Ton', explication: 'Do → ré : on saute la touche noire do♯. Deux demi-tons.' },
+  { notes: deuxNotes('B4', 'C5'), reponse: 'Demi-ton', explication: 'Si → do : pas de touche noire entre les deux.' },
+  { notes: deuxNotes('G4', 'A4'), reponse: 'Ton', explication: 'Sol → la : on saute sol♯.' },
+  { notes: deuxNotes('A4', 'Bb4'), reponse: 'Demi-ton', explication: 'La → si♭ : la touche noire juste à côté.' },
+  { notes: deuxNotes('F4', 'G4'), reponse: 'Ton', explication: 'Fa → sol : on saute fa♯.' },
+  { notes: deuxNotes('D4', 'Eb4'), reponse: 'Demi-ton', explication: 'Ré → mi♭ : touches voisines.' },
+  { notes: deuxNotes('Bb4', 'C5'), reponse: 'Ton', explication: 'Si♭ → do : on passe par si.' },
+].map((q) => ({
+  ...q,
+  question: 'Écoute : demi-ton ou ton ?',
+  choix: ['Demi-ton', 'Ton'],
+  indice: ['clock', 'keyboard'],
+}));
+
+export const oeil = [
+  { notes: deuxNotes('E4', 'G4'), question: 'Combien de demi-tons entre mi et sol ?', reponse: '3' },
+  { notes: deuxNotes('C4', 'F4'), question: 'Combien de demi-tons entre do et fa ?', reponse: '5' },
+  { notes: deuxNotes('F4', 'A4'), question: 'Combien de demi-tons entre fa et la ?', reponse: '4' },
+  { notes: deuxNotes('D4', 'E4'), question: 'Combien de demi-tons entre ré et mi ?', reponse: '2' },
+  { notes: deuxNotes('B4', 'C5'), question: 'Combien de demi-tons entre si et do ?', reponse: '1' },
+  { notes: deuxNotes('C#4', 'E4'), question: 'Combien de demi-tons entre do♯ et mi ?', reponse: '3' },
+].map((q) => ({
+  ...q,
+  choix: ['1', '2', '3', '4', '5'],
+  montrer: ['keyboard'],
+  explication: 'Compte chaque touche, blanche ou noire, à partir de la note de départ (sans la compter).',
+}));
+
+<Decouvrir>
+  <Stepper client:load lesson="demi-tons" etapes={etapes} />
+</Decouvrir>
+
+<Experimenter>
+  <LabDemiTons client:visible />
+</Experimenter>
+
+<AToi>
+  <Quiz client:visible lesson="demi-tons" oreille={oreille} oeil={oeil} />
+</AToi>

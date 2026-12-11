@@ -1,0 +1,132 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Scene from '../../components/Scene';
+import LessonProgress from '../../components/LessonProgress';
+import Decouvrir from '../../components/lesson/Decouvrir.astro';
+import Experimenter from '../../components/lesson/Experimenter.astro';
+import AToi from '../../components/lesson/AToi.astro';
+
+export async function getStaticPaths() {
+  const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+  return lessons.map((entry, i) => ({
+    params: { slug: entry.data.slug },
+    props: { entry, prev: lessons[i - 1], next: lessons[i + 1] },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const base = import.meta.env.BASE_URL;
+const tabs = [
+  { id: 'decouvrir', label: 'Découvrir' },
+  { id: 'experimenter', label: 'Expérimenter' },
+  { id: 'jouer', label: 'À toi de jouer' },
+];
+---
+<Base title={d.title} description={d.intro}>
+  <div class="lesson">
+    <div class="lesson-text">
+      <p class="kicker">{d.part} · {d.duration} · {d.kicker}</p>
+      <h1>{d.title}</h1>
+      <p class="intro">{d.intro}</p>
+      <LessonProgress client:load lesson={d.slug} steps={d.steps} />
+
+      <div class="tabs" role="tablist" aria-label="Parties de la leçon">
+        {tabs.map((t, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${t.id}`}
+            aria-controls={`panel-${t.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-tab-button={t.id}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <div class="panel">
+        <Content components={{ Decouvrir, Experimenter, AToi }} />
+      </div>
+
+      <aside class="takeaway">
+        <h2>À retenir</h2>
+        <p>{d.takeaway}</p>
+      </aside>
+
+      <section class="resources">
+        <h2>Pour aller plus loin</h2>
+        <ul>
+          {d.resources.map((r) => (
+            <li>
+              <a href={r.url}>{r.title}</a>
+              {r.note && <span> — {r.note}</span>}
+            </li>
+          ))}
+        </ul>
+        <p class="source">
+          Source : <a href={d.source.url}>{d.source.title}</a>, <cite>Open Music Theory</cite> 2e (CC BY-SA 4.0).
+        </p>
+      </section>
+
+      <nav class="prev-next" aria-label="Leçons voisines">
+        {prev ? (
+          <a href={`${base}lecons/${prev.data.slug}/`} rel="prev"><span>← Précédente</span>{prev.data.title}</a>
+        ) : <span />}
+        {next ? (
+          <a href={`${base}lecons/${next.data.slug}/`} rel="next" class="next"><span>Suivante →</span>{next.data.title}</a>
+        ) : (
+          <a href={`${base}#cursus`} class="next"><span>Fin du parcours actuel</span>Retour au cursus</a>
+        )}
+      </nav>
+    </div>
+
+    <div class="lesson-scene">
+      <Scene client:load slug={d.slug} legend={d.legend} />
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { $activeTab, type Tab } from '../../lib/store';
+
+  const ids: Tab[] = ['decouvrir', 'experimenter', 'jouer'];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-tab-button]')];
+
+  function select(id: Tab, focus = false) {
+    for (const b of buttons) {
+      const on = b.dataset.tabButton === id;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    }
+    for (const p of document.querySelectorAll<HTMLElement>('.tab-panel')) p.hidden = p.dataset.tab !== id;
+    $activeTab.set(id);
+    if (location.hash.slice(1) !== id) history.replaceState(null, '', id === 'decouvrir' ? location.pathname : `#${id}`);
+  }
+
+  buttons.forEach((b, i) => {
+    b.addEventListener('click', () => select(b.dataset.tabButton as Tab));
+    b.addEventListener('keydown', (e) => {
+      const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      select(ids[(i + dir + ids.length) % ids.length], true);
+    });
+  });
+
+  // Liens internes vers un onglet (ex. « Passe à Expérimenter »).
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-tab-link]');
+    if (!a) return;
+    e.preventDefault();
+    select(a.dataset.tabLink as Tab);
+    document.querySelector('.tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  const fromHash = location.hash.slice(1) as Tab;
+  if (ids.includes(fromHash)) select(fromHash);
+</script>

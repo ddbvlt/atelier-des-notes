@@ -1,0 +1,131 @@
+---
+title: Trois notes, un triangle
+slug: triades
+order: 3
+part: Harmonie
+duration: 7 min
+kicker: Les quatre triades
+intro: Empile deux tierces et tu obtiens un accord de trois notes. Sur l’horloge, il dessine un triangle — et chaque qualité a le sien.
+takeaway: Majeur 4 + 3, mineur 3 + 4, diminué 3 + 3, augmenté 4 + 4. Le triangle ne change pas quand on transpose ou qu’on renverse.
+legend: [Fondamentale, Tierce, Quinte]
+steps: 6
+resources:
+  - title: Ableton Learning Music — Triades majeures
+    url: https://learningmusic.ableton.com/fr/chords/major-triads.html
+    note: construire un accord sur une grille
+  - title: musictheory.net — Introduction to Chords
+    url: https://www.musictheory.net/lessons/40
+    note: les triades et leurs qualités (anglais)
+  - title: teoria — Accords
+    url: https://www.teoria.com/fr/tutorials/chords/
+    note: tutoriel en français
+  - title: Puget Sound MT21C — Triads
+    url: https://musictheory.pugetsound.edu/mt21c/MajorAndMinorTriads.html
+    note: manuel ouvert (anglais)
+source:
+  title: Triads
+  url: https://viva.pressbooks.pub/openmusictheory/chapter/triads/
+---
+{/*
+  arpegePuisAccord(['C4', 'E4', 'G4']) joue les trois notes l'une après l'autre, puis ensemble.
+  Rôles : 0 = fondamentale (corail), 1 = tierce (violet), 2 = quinte (vert).
+  Pour un accord renversé, donne les rôles dans l'ordre des notes : [1, 2, 0] = tierce en bas.
+*/}
+import Stepper from '../../components/Stepper.tsx';
+import LabTriades from '../../components/LabTriades.tsx';
+import Quiz from '../../components/Quiz.tsx';
+import { arpegePuisAccord } from '../../lib/ecriture';
+
+export const etapes = [
+  {
+    titre: 'Do majeur',
+    texte: `Do, mi, sol : une tierce majeure (4) puis une tierce mineure (3).
+
+Sur l’horloge, les trois notes dessinent un **triangle**. Ses côtés valent 4, 3 et 5 : le 5 referme le tour jusqu’à do.`,
+    notes: arpegePuisAccord(['C4', 'E4', 'G4']),
+  },
+  {
+    titre: 'Do mineur',
+    texte: `Baisse la tierce d’un demi-ton : **mi♭**. On a maintenant 3 puis 4.
+
+Le triangle se retourne **en miroir**. Même forme, autre sens — et un son plus sombre.`,
+    notes: arpegePuisAccord(['C4', 'Eb4', 'G4']),
+  },
+  {
+    titre: 'Do diminué',
+    texte: `Baisse aussi la quinte : **sol♭**. Deux tierces mineures : 3 + 3.
+
+Le triangle se resserre et laisse un grand **vide de 6** pour revenir à do. Le son est tendu.`,
+    notes: arpegePuisAccord(['C4', 'Eb4', 'Gb4']),
+  },
+  {
+    titre: 'Do augmenté',
+    texte: `Repars de do majeur et monte la quinte : **sol♯**. Deux tierces majeures : 4 + 4.
+
+Le triangle devient **régulier** : 4, 4, 4. Il coupe l’octave en trois parts égales.`,
+    notes: arpegePuisAccord(['C4', 'E4', 'G#4']),
+  },
+  {
+    titre: 'Fa majeur : transposer',
+    texte: `Fa, la, do : encore 4 + 3. C’est un accord majeur, construit sur fa.
+
+Sur l’horloge, c’est **le même triangle**, simplement tourné. Transposer, c’est faire tourner la forme.`,
+    notes: arpegePuisAccord(['F4', 'A4', 'C5']),
+  },
+  {
+    titre: 'Do majeur, 1er renversement',
+    texte: `Passe do au-dessus : mi, sol, do. La tierce (violet) est maintenant en bas : c’est le **1er renversement**.
+
+Le clavier et la portée changent. L’horloge, elle, ne bouge pas : ce sont les mêmes notes, donc le même triangle.`,
+    notes: arpegePuisAccord(['E4', 'G4', 'C5'], [1, 2, 0]),
+  },
+];
+
+export const majMin = [
+  [['C4', 'E4', 'G4'], 'Majeur'],
+  [['C4', 'Eb4', 'G4'], 'Mineur'],
+  [['D4', 'F4', 'A4'], 'Mineur'],
+  [['F4', 'A4', 'C5'], 'Majeur'],
+  [['G4', 'B4', 'D5'], 'Majeur'],
+  [['A4', 'C5', 'E5'], 'Mineur'],
+  [['E4', 'G4', 'B4'], 'Mineur'],
+  [['D4', 'F#4', 'A4'], 'Majeur'],
+];
+
+export const oreille = majMin.map(([notes, r]) => ({
+  notes: arpegePuisAccord(notes),
+  question: 'Écoute : accord majeur ou mineur ?',
+  choix: ['Majeur', 'Mineur'],
+  reponse: r,
+  explication: r === 'Majeur' ? 'Majeur : 4 + 3, la grande tierce en bas.' : 'Mineur : 3 + 4, la petite tierce en bas.',
+}));
+
+export const oeil = [
+  [['D4', 'F#4', 'A4'], 'Majeur'],
+  [['E4', 'G4', 'B4'], 'Mineur'],
+  [['B4', 'D5', 'F5'], 'Diminué'],
+  [['Ab4', 'C5', 'E5'], 'Augmenté'],
+  [['F#4', 'A4', 'C#5'], 'Mineur'],
+  [['G4', 'B4', 'D#5'], 'Augmenté'],
+  [['C#4', 'E4', 'G4'], 'Diminué'],
+  [['Bb4', 'D5', 'F5'], 'Majeur'],
+].map(([notes, r]) => ({
+  notes: arpegePuisAccord(notes),
+  question: 'Regarde le triangle : quelle est la qualité de cet accord ?',
+  choix: ['Majeur', 'Mineur', 'Diminué', 'Augmenté'],
+  reponse: r,
+  montrer: ['clock'],
+  explication: 'Lis les côtés à partir de la fondamentale (corail) : 4 + 3 majeur, 3 + 4 mineur, 3 + 3 diminué, 4 + 4 augmenté.',
+}));
+
+<Decouvrir>
+  <Stepper client:load lesson="triades" etapes={etapes} />
+</Decouvrir>
+
+<Experimenter>
+  <LabTriades client:visible />
+</Experimenter>
+
+<AToi>
+  <Quiz client:visible lesson="triades" oreille={oreille} oeil={oeil} />
+</AToi>

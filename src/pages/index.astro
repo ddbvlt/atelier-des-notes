@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CursusMap from '../components/CursusMap';
+import { upcoming } from '../data/cursus';
+
+const lessons = (await getCollection('lessons'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ data }) => ({
+    slug: data.slug,
+    title: data.title,
+    part: data.part,
+    duration: data.duration,
+    kicker: data.kicker,
+    intro: data.intro,
+    steps: data.steps,
+  }));
+const base = import.meta.env.BASE_URL;
+---
+<Base title="L’Atelier des notes">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker">Théorie musicale · en français · gratuit</p>
+      <h1>Voir, entendre et toucher les notes.</h1>
+      <p class="intro">
+        Des leçons de quelques minutes où les mêmes notes s’affichent en même temps sur quatre vues reliées :
+        l’horloge des douze notes, la portée, le clavier et le piano roll. Tu écoutes, tu manipules, tu comprends.
+      </p>
+      <a class="btn btn-primary btn-lg" href={`${base}lecons/${lessons[0].slug}/`}>Commencer par « {lessons[0].title} »</a>
+    </div>
+    <ul class="hero-views" aria-label="Les quatre vues">
+      <li><strong>Horloge</strong> 12 demi-tons, un tour complet. Les distances se comptent d’un coup d’œil.</li>
+      <li><strong>Portée</strong> l’écriture : la lettre de la note et son altération.</li>
+      <li><strong>Clavier</strong> où poser les doigts, touches blanches et noires.</li>
+      <li><strong>Piano roll</strong> la hauteur et le temps, comme dans ton logiciel de musique.</li>
+    </ul>
+  </section>
+  <section class="roles-explainer" aria-label="Le code couleur">
+    <p>Les couleurs gardent toujours le même sens :</p>
+    <ul class="legend">
+      <li><span class="dot" style="background:#E0603A"></span>fondamentale, départ ou note grave</li>
+      <li><span class="dot" style="background:#6E62D8"></span>tierce, arrivée ou note aiguë</li>
+      <li><span class="dot" style="background:#17977A"></span>quinte</li>
+    </ul>
+  </section>
+  <section id="cursus" class="cursus-section">
+    <h2>Le cursus</h2>
+    <p class="muted">Ta progression est enregistrée dans ce navigateur. Une leçon est terminée quand tu as vu toutes les étapes, réussi les trois défis et obtenu au moins 4/5 au quiz.</p>
+    <CursusMap client:load lessons={lessons} upcoming={upcoming} base={base} />
+  </section>
+</Base>

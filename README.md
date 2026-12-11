@@ -1,42 +1,161 @@
 # L’Atelier des notes
 
-L’Atelier des notes est un cours visuel et interactif de théorie musicale en français. Il s’adresse aux personnes qui débutent, notamment celles qui composent ou produisent déjà avec un piano roll et veulent comprendre ce qu’elles voient et entendent. Le projet adapte des notions d’*Open Music Theory*, version 2, en leçons de quelques minutes où chaque notion se joue, s’écoute et se compare. [Ouvrir le cours](https://atelier-des-notes.pages.dev/)
+Un cours visuel et interactif de théorie musicale, en français. Chaque leçon montre **les mêmes notes en même temps sur quatre vues reliées** : l’horloge chromatique des 12 notes, la portée en clé de sol, un clavier de deux octaves et un piano roll. Les couleurs gardent toujours le même sens : corail pour la fondamentale (ou la note de départ, ou la note grave), violet pour la tierce (ou l’arrivée, ou la note aiguë), vert pour la quinte.
 
-## Le parcours actuel
+Chaque leçon a trois onglets :
 
-| Leçon | Ce que la démonstration fait comprendre |
+- **Découvrir** : quelques étapes courtes, chacune avec ses notes à écouter et à regarder ;
+- **Expérimenter** : un atelier à manipuler, avec trois défis ;
+- **À toi de jouer** : un quiz de 5 questions, à l’oreille (vues voilées) et à l’œil (une seule vue visible).
+
+La progression (étapes vues, défis réussis, meilleur score) est enregistrée dans le navigateur. Une leçon est terminée quand toutes les étapes ont été vues, les 3 défis réussis et le quiz obtenu avec au moins 4/5.
+
+Le site est construit avec [Astro](https://astro.build/) (pages statiques) et des îlots [React](https://react.dev/) pour tout ce qui est interactif.
+
+## Lancer le site en local
+
+Il faut [Node.js](https://nodejs.org/) 22 (voir `.node-version`).
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Le site s’ouvre sur http://localhost:4321. Les autres commandes :
+
+| Commande | Effet |
 | --- | --- |
-| [Demi-tons](https://atelier-des-notes.pages.dev/#demi-tons) | Chaque passage à la touche voisine vaut un demi-ton. Comparer mi–fa et do–ré montre pourquoi les touches blanches peuvent être séparées par des distances différentes. |
-| [Intervalles](https://atelier-des-notes.pages.dev/#intervalles) | Le nombre de noms écrits et le nombre de demi-tons répondent à deux questions différentes. Do–mi♭ et do–ré♯ sonnent pareil sur le clavier, mais se nomment différemment. On peut écouter les notes successivement ou ensemble. |
-| [Triades](https://atelier-des-notes.pages.dev/#triades) | Les qualités majeure, mineure, diminuée et augmentée se lisent dans les deux tierces empilées. Les exemples se jouent en accord ou en arpège. |
+| `npm run build` | construit le site statique dans `dist/` |
+| `npm run preview` | sert le contenu de `dist/` pour vérifier le build |
+| `npm test` | lance les tests de la logique musicale (vitest) |
 
-Le piano roll montre la hauteur et le temps. Les schémas ajoutent les informations qui se lisent moins bien sur cette grille, comme les noms de notes, le comptage des demi-tons et le rôle de chaque note dans l’accord. Les cases jouables font entendre la hauteur correspondante et la signalent sur la grille. Les exemples peuvent être téléchargés en MIDI pour être repris dans un logiciel de musique.
+## Où se trouve quoi
 
-## Ligne éditoriale
+```
+src/
+  content/lessons/*.mdx   ← les leçons (texte, étapes, quiz)
+  data/cursus.ts          ← les leçons « bientôt » de la carte du cursus
+  lib/music.ts            ← logique musicale pure : notes, intervalles, triades (testée)
+  lib/scene.ts            ← la « scène » : notes affichées et lecture du contenu (testée)
+  lib/ecriture.ts         ← raccourcis pour écrire les notes d’une leçon
+  lib/store.ts            ← état partagé entre îlots (nanostores)
+  lib/progress.ts         ← progression dans localStorage
+  components/
+    Scene.tsx             ← les 4 vues + Écouter / Arrêter / MIDI + lecture du contenu
+    Clock.tsx Staff.tsx Keyboard.tsx PianoRoll.tsx
+    Stepper.tsx           ← onglet Découvrir
+    LabDemiTons.tsx LabIntervalles.tsx LabTriades.tsx  ← ateliers et défis
+    Quiz.tsx              ← onglet À toi de jouer
+    audio.ts midi.ts      ← son (Tone.js + synthé de secours) et export MIDI
+  pages/                  ← accueil, /lecons/[slug]/, /a-propos/
+```
 
-- **Un objectif observable par leçon.** Formuler ce que la personne pourra distinguer, expliquer ou refaire après avoir manipulé les exemples. Garder les précisions secondaires dans un court encadré repliable.
-- **Montrer la relation avant de l’expliquer.** Mettre les exemples et le schéma au premier plan. Quand une note descend, la grille se déplace avec elle, le trajet se raccourcit et le son change. Le texte attire l’attention sur ce qu’il faut regarder ou écouter.
-- **Comparer avec une intention.** Faire varier une note à la fois pour isoler l’effet, puis donner un exemple sur un autre point de départ pour retrouver la même relation. Dans la leçon sur les tierces, do–mi♭ et ré–fa permettent ce deuxième geste.
-- **Faire manipuler directement la notion.** Les interactions servent à déplacer, écouter, comparer ou reconstruire un exemple. Le parcours actuel privilégie ces démonstrations et réserve les exercices à des gestes qui apporteraient une pratique nouvelle.
-- **Écrire pour la lecture à l’écran.** Des titres qui nomment l’idée, des consignes brèves, des noms de notes en français et des couleurs associées à des rôles visibles. Les libellés, les positions et les nombres portent aussi l’information. L’interface se lit sur téléphone et les commandes principales sont accessibles au clavier.
-- **Garder une navigation libre.** Chaque leçon a son propre lien et se lit à son rythme. Storylingua est une référence pour le rythme de lecture, la hiérarchie visuelle et l’usage des couleurs. Ici, le format est celui d’un atelier consultable par notion.
+## Ajouter une leçon
 
-## Sources et usage
+1. Crée un fichier `src/content/lessons/mon-sujet.mdx`. Le nom de fichier n’a pas d’importance : l’adresse vient du champ `slug` (`/lecons/mon-sujet/`).
+2. Remplis l’en-tête (entre les `---`), puis écris les trois onglets.
+3. Si la leçon était annoncée dans `src/data/cursus.ts`, retire-la de la liste `upcoming`.
+4. Lance `npm run dev` et vérifie la leçon dans le navigateur.
 
-| Source | Apport au projet |
+Les notes s’écrivent en notation anglaise : `C4` = do4 (do central), `Eb4` = mi♭4, `F#4` = fa♯4, `Bbb4` = si♭♭4, `Fx4` = fa double dièse. Chaque note d’une scène est une liste `[note, rôle, début, durée]`, avec le début et la durée en temps (1 temps = 0,5 s). Rôles : `0` corail, `1` violet, `2` vert, `3` gris neutre.
+
+Exemple commenté :
+
+```mdx
+---
+title: Les quintes                # titre affiché
+slug: quintes                     # adresse : /lecons/quintes/
+order: 4                          # place dans le cursus (et précédente / suivante)
+part: Fondamentaux                # partie du cursus
+duration: 5 min
+kicker: Sept demi-tons            # petite ligne au-dessus du titre
+intro: Une phrase qui donne envie.
+takeaway: Ce qu’il faut retenir, en une ou deux phrases.
+legend: [Note grave, Note aiguë]  # noms des couleurs : corail, violet, vert
+steps: 2                          # nombre d’étapes de « Découvrir »
+resources:
+  - title: Un lien utile
+    url: https://example.org/
+    note: pourquoi il est utile
+source:                           # chapitre d’Open Music Theory adapté
+  title: Intervals
+  url: https://viva.pressbooks.pub/openmusictheory/chapter/intervals/
+---
+import Stepper from '../../components/Stepper.tsx';
+import Quiz from '../../components/Quiz.tsx';
+import { deuxNotes, puisEnsemble } from '../../lib/ecriture';
+
+{/* Onglet Découvrir : une liste d'étapes. */}
+export const etapes = [
+  {
+    titre: 'Do et sol',
+    texte: `Compte les noms : do, ré, mi, fa, sol. **Cinq** noms, c’est une quinte.`,
+    notes: deuxNotes('C4', 'G4'),          // do puis sol
+  },
+  {
+    titre: 'Ensemble',
+    texte: `Les deux notes ensemble sonnent « vide » et stable.`,
+    notes: [['C4', 0, 0, 2], ['G4', 1, 0, 2]],   // écrit à la main : ensemble, pendant 2 temps
+    lecture: { titre: 'La quinte juste', sous: '7 demi-tons' },  // texte imposé (facultatif)
+  },
+];
+
+{/* Onglet À toi de jouer : on tire 3 questions « oreille » et 2 questions « œil ». */}
+export const oreille = [
+  { notes: puisEnsemble('C4', 'G4'), question: 'Quinte ou quarte ?', choix: ['Quinte', 'Quarte'], reponse: 'Quinte' },
+  { notes: puisEnsemble('C4', 'F4'), question: 'Quinte ou quarte ?', choix: ['Quinte', 'Quarte'], reponse: 'Quarte' },
+  // … au moins 3 questions
+];
+export const oeil = [
+  {
+    notes: deuxNotes('D4', 'A4'),
+    question: 'Combien de demi-tons ?',
+    choix: ['5', '6', '7'],
+    reponse: '7',
+    montrer: ['clock'],        // vues visibles : clock, staff, keyboard, roll, reading
+    explication: 'Compte les heures sur l’horloge.',
+  },
+  // … au moins 2 questions
+];
+
+<Decouvrir>
+  <Stepper client:load lesson="quintes" etapes={etapes} />
+</Decouvrir>
+
+<Experimenter>
+  {/* Un atelier est un composant React (voir LabIntervalles.tsx pour un modèle). */}
+</Experimenter>
+
+<AToi>
+  <Quiz client:visible lesson="quintes" oreille={oreille} oeil={oeil} />
+</AToi>
+```
+
+`Decouvrir`, `Experimenter` et `AToi` n’ont pas besoin d’être importés : la page de leçon les fournit. Dans les textes, `**gras**` et `*italique*` sont reconnus ; une ligne vide fait un nouveau paragraphe.
+
+Un atelier (onglet Expérimenter) demande un peu de code : copie `src/components/LabIntervalles.tsx`, adapte la scène et les trois défis (chaque défi a un identifiant, un texte et une condition de réussite).
+
+## Déploiement sur Cloudflare Pages
+
+Le projet Pages est déjà relié au dépôt GitHub : chaque push sur `main` publie le site, et chaque branche ou pull request reçoit une adresse d’aperçu. Avec ce passage à Astro, les réglages de build du projet doivent être :
+
+| Réglage | Valeur |
 | --- | --- |
-| [*Open Music Theory*, version 2 · Pressbooks](https://viva.pressbooks.pub/openmusictheory/) et [édition LibreTexts](https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29) | Manuel de référence pour la progression et le vocabulaire. Le pilote adapte les chapitres sur les [demi-tons, tons et altérations](https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/01%3A_Fundamentals/1.05%3A_Half_Steps_Whole_Steps_and_Accidentals), les [intervalles](https://viva.pressbooks.pub/openmusictheory/chapter/intervals/) et les [triades](https://viva.pressbooks.pub/openmusictheory/chapter/triads/). |
-| [Robert Hutchinson · *Music Theory for the 21st-Century Classroom*](https://musictheory.pugetsound.edu/mt21c/IntervalsIntroduction.html) | La distinction entre le nombre et la qualité d’un intervalle prend la forme de deux schémas synchronisés. La distinction mélodique et harmonique se manipule directement sur le piano roll. |
-| [Ableton Learning Music · Triades majeures](https://learningmusic.ableton.com/fr/chords/major-triads.html) | La construction d’un accord par manipulation sur une grille inspire les comparaisons entre triades. Les schémas, les exemples MIDI et le son du site sont réalisés pour le projet. |
+| Framework preset | **Astro** |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | *(vide)* |
+| Variable d’environnement | `NODE_VERSION` = `22` *(seulement si le build ne lit pas `.node-version`)* |
 
-Une source complémentaire entre dans le cours quand elle apporte une meilleure manière de montrer une notion, un exemple qui éclaire une difficulté ou une manipulation utile. Son apport prend forme dans la leçon et sa référence figure dans les crédits.
+Astro 7 demande Node 22.23.4 ou plus récent. Cloudflare lit normalement `.node-version` ; si le build échoue sur la version de Node, ajoute la variable `NODE_VERSION` (par exemple `22.23.5`) dans *Settings → Variables and Secrets* du projet Pages. Aucun adaptateur serveur n’est nécessaire : le site est entièrement statique.
 
-L’adaptation pédagogique en français et ses exemples sont publiés sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Le manuel de référence est signé Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood et John Peterson, avec Erin K. Maher à l’édition. Chaque leçon crédite son chapitre source. Les médias externes peuvent avoir leurs propres licences, à vérifier avant toute réutilisation.
+## Sources et licences
 
-## Faire évoluer le site
-
-Le prototype tient dans [`index.html`](index.html). Les leçons et leurs exemples sont décrits dans `const lessons`. Le piano roll et les schémas sont générés en JavaScript, l’écoute utilise Web Audio et les fichiers MIDI sont produits dans le navigateur. Ouvrir `index.html` suffit pour essayer le site en local.
-
-Pour préparer une leçon, choisir d’abord la relation à faire observer, puis les exemples qui la rendent évidente. Vérifier que les étiquettes, les hauteurs, le schéma, la lecture et le MIDI décrivent le même exemple. Sur téléphone, vérifier que les boutons et les noms de notes restent lisibles. Un bon test pédagogique est de pouvoir retrouver la relation sur une autre note de départ après avoir observé la démonstration.
-
-Cloudflare Pages publie automatiquement les changements de la branche `main`. Le site est statique, avec `index.html` à la racine du dépôt et aucune commande de compilation.
+- Contenu adapté d’[*Open Music Theory*, 2e édition](https://viva.pressbooks.pub/openmusictheory/) (Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood, John Peterson ; édition Erin K. Maher), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Le cursus suit son ordre ; chaque leçon cite son chapitre source.
+- L’adaptation française, les exemples et les schémas sont publiés sous la même licence, CC BY-SA 4.0.
+- Son : échantillons [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) (Alexander Holm, CC BY 3.0), servis par [Tone.js](https://tonejs.github.io/) (MIT). Si les échantillons ne se chargent pas, un petit synthé intégré prend le relais.
+- Clé de sol : contour du glyphe de la police [Bravura](https://github.com/steinbergmedia/bravura) (Steinberg, SIL Open Font License 1.1).
+- Inspirations pédagogiques : le découpage court de [musictheory.net](https://www.musictheory.net/), l’esprit « on manipule d’abord » d’[Ableton Learning Music](https://learningmusic.ableton.com/fr/), et la distinction numéro / qualité de [Music Theory for the 21st-Century Classroom](https://musictheory.pugetsound.edu/mt21c/). Aucun contenu de ces sites n’est repris.
