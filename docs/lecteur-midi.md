@@ -41,7 +41,7 @@ Le nom de la note et son degré (ou son rôle) sont écrits sur la note quand el
 
 ## Pédagogie
 
-- **Voir la mélodie par rapport aux deux à la fois.** Les couleurs des notes répondent à une question (gamme ou accord), et le surlignage répond à l’autre : une note de la mélodie sur une ligne surlignée est une note de l’accord (stable) ; sur une ligne claire, elle reste dans la gamme mais crée une tension ; sur une ligne grisée, elle sort de la gamme. La ligne de tension, en bas, le confirme. Les bandes changent quand l’accord change : on voit la même note passer d’une bande jaune à une bande beige.
+- **Voir la mélodie par rapport aux deux à la fois.** Les couleurs des notes répondent à une question (gamme ou accord), et le surlignage répond à l’autre : une note de la mélodie sur une ligne surlignée est une note de l’accord (stable) ; sur une ligne claire, elle reste dans la gamme mais crée une tension ; sur une ligne grisée, elle sort de la gamme. La ligne de tension, en bas, le confirme. Les bandes changent quand l’accord change : on voit la même note passer d’une ligne surlignée à une ligne claire.
 - **Une question à la fois.** Le mode de couleur pose une seule question : « où est cette note dans la gamme ? » ou « quel rôle joue-t-elle dans l’accord ? ». Passer de l’un à l’autre sur le même passage montre qu’une même note change de rôle quand l’accord change.
 - **Les degrés avant les noms.** Le chiffre romain est en grand, le nom de l’accord en petit : c’est ce qui permet de reconnaître la même suite dans une autre tonalité.
 - **Une phrase plutôt qu’un code.** Le panneau dit en mots ce que les couleurs montrent. À la pause, la phrase est lue par les lecteurs d’écran.
