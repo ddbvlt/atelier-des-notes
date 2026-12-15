@@ -23,7 +23,7 @@ import { parseMidi, type Song } from '../../lib/smf';
 import { mod } from '../../lib/music';
 import { ROLE } from '../theme';
 import { Engine } from './engine';
-import { FONCTION_COLOR, FONCTION_LABEL, NEUTRAL, OUTSIDE, SEVENTH, type Mode, CHORD_LANE, SCALE_LANE } from './couleurs';
+import { FONCTION_COLOR, FONCTION_LABEL, NEUTRAL, OUTSIDE, SEVENTH, type Mode, CHORD_LANE, OFF_SCALE_LANE } from './couleurs';
 import MiniClock from './MiniClock';
 import Roll from './Roll';
 
@@ -439,14 +439,13 @@ function Legend({ mode, lanes, keyLabel }: { mode: Mode; lanes: boolean; keyLabe
           [ROLE[2], '5', 'quinte'],
           [SEVENTH, '7', 'septième'],
           [NEUTRAL, '·', 'hors de l’accord'],
-          [OUTSIDE, '·', 'hors de la gamme aussi'],
         ]
       : [
           [ROLE[0], '1', 'tonique'],
           [ROLE[1], '3', '3e degré'],
           [ROLE[2], '5', '5e degré'],
           [NEUTRAL, '2', 'autres degrés'],
-          [OUTSIDE, '♭7', 'hors de la gamme'],
+          [NEUTRAL, '♭7', 'hors de la gamme'],
         ];
   return (
     <div className="lecteur-legend">
@@ -465,15 +464,19 @@ function Legend({ mode, lanes, keyLabel }: { mode: Mode; lanes: boolean; keyLabe
         <ul className="lanes-legend">
           <li>
             <span className="lane-swatch" style={{ background: CHORD_LANE }} />
-            lignes des notes de l’accord
+            surligné : notes de l’accord
           </li>
           <li>
-            <span className="lane-swatch" style={{ background: SCALE_LANE }} />
-            lignes des notes de la gamme
+            <span className="lane-swatch" style={{ background: '#FBF8F3' }} />
+            clair : autres notes de la gamme
+          </li>
+          <li>
+            <span className="lane-swatch" style={{ background: OFF_SCALE_LANE }} />
+            grisé : hors de la gamme
           </li>
         </ul>
       )}
-      <p className="hint">Une note de la mélodie posée hors de la bande jaune crée une tension : la barre du bas monte. </p>
+      <p className="hint">Une note de la mélodie posée hors du surlignage crée une tension : la barre du bas monte.</p>
       <p className="hint">Mélodie en couleur pleine, accompagnement en clair. Espace : lecture ou pause ; flèches : mesure précédente ou suivante.</p>
     </div>
   );

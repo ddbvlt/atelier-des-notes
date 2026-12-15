@@ -14,9 +14,12 @@ export const OUTSIDE = '#C98712';
 export const OUTSIDE_LIGHT = '#F8EBD2';
 export const NEUTRAL = '#7E7896';
 export const NEUTRAL_LIGHT = '#ECEAF1';
-/** Fonds du piano roll : lignes de la gamme, lignes de l'accord du moment. */
-export const SCALE_LANE = '#EEE9DF';
-export const CHORD_LANE = '#FAEBB8';
+/**
+ * Fonds du piano roll : les lignes de l'accord du moment sont surlignées,
+ * celles hors de la gamme sont grisées, celles de la gamme restent claires.
+ */
+export const CHORD_LANE = '#F7DB7E';
+export const OFF_SCALE_LANE = '#E4DFD5';
 
 export interface NoteStyle {
   fill: string;
@@ -34,7 +37,7 @@ export function styleOf(midi: number, t: number, mode: Mode, an: Analysis): Note
   const pc = mod(midi, 12);
   const deg = degreeOf(pc, an.key);
   if (mode === 'gamme') {
-    if (!deg.inScale) return { fill: OUTSIDE, light: OUTSIDE_LIGHT, label: deg.label, dashed: true, title: `degré ${deg.label}, hors de la gamme` };
+    if (!deg.inScale) return { fill: NEUTRAL, light: '#FFFFFF', label: deg.label, dashed: true, title: `${deg.label} : hors de la gamme` };
     const i = ['1', '3', '5'].indexOf(deg.label);
     if (i >= 0) return { fill: ROLE[i], light: ROLE_LIGHT[i], label: deg.label, dashed: false, title: `degré ${deg.label}` };
     return { fill: NEUTRAL, light: NEUTRAL_LIGHT, label: deg.label, dashed: false, title: `degré ${deg.label}` };
@@ -43,10 +46,7 @@ export function styleOf(midi: number, t: number, mode: Mode, an: Analysis): Note
   const role = roleIn(pc, span?.chord ?? null);
   const idx = { fondamentale: 0, tierce: 1, quarte: 1, quinte: 2 } as Partial<Record<NoteRole, number>>;
   if (role === 'septième') return { fill: SEVENTH, light: SEVENTH_LIGHT, label: '7', dashed: false, title: 'septième de l’accord' };
-  if (role === 'étrangère') {
-    if (!deg.inScale) return { fill: OUTSIDE, light: '#FFFFFF', label: ROLE_SHORT[role], dashed: true, title: 'hors de l’accord et hors de la gamme' };
-    return { fill: NEUTRAL, light: '#FFFFFF', label: ROLE_SHORT[role], dashed: true, title: 'hors de l’accord, dans la gamme' };
-  }
+  if (role === 'étrangère') return { fill: NEUTRAL, light: '#FFFFFF', label: ROLE_SHORT[role], dashed: true, title: 'hors de l’accord' };
   const i = idx[role]!;
   return { fill: ROLE[i], light: ROLE_LIGHT[i], label: ROLE_SHORT[role], dashed: false, title: `${role} de l’accord` };
 }

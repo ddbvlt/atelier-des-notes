@@ -7,7 +7,7 @@ import { chordName, chordPcs, fonctionOf, readMelodyNote, romanOf, scaleOf, type
 import { isBlackKey, mod } from '../../lib/music';
 import type { Song } from '../../lib/smf';
 import { INK, LINE, MUTED, PAPER } from '../theme';
-import { CHORD_LANE, FONCTION_COLOR, OUTSIDE, SCALE_LANE, styleOf, type Mode } from './couleurs';
+import { CHORD_LANE, FONCTION_COLOR, OFF_SCALE_LANE, OUTSIDE, styleOf, type Mode } from './couleurs';
 
 interface Props {
   song: Song;
@@ -102,9 +102,9 @@ export default function Roll({ song, an, mode, pos, width, height, zoom, hidden,
       <rect x={0} y={0} width={width} height={height} fill={PAPER} />
       {lanes ? (
         <g>
-          {/* Lignes de la gamme sur toute la largeur, puis celles de l'accord, accord par accord */}
+          {/* Lignes hors de la gamme grisées, puis celles de l'accord surlignées, accord par accord */}
           {Array.from({ length: rows }, (_, k) => hi - k).map((m) =>
-            scale.has(mod(m, 12)) ? <rect key={`s${m}`} x={KEYS_W} y={y(m)} width={rollW} height={rowH} fill={SCALE_LANE} /> : null,
+            scale.has(mod(m, 12)) ? null : <rect key={`s${m}`} x={KEYS_W} y={y(m)} width={rollW} height={rowH} fill={OFF_SCALE_LANE} />,
           )}
           {an.chords.map((s, i) => {
             if (s.end < t0 || s.start > t1 || !s.chord) return null;
@@ -115,7 +115,7 @@ export default function Roll({ song, an, mode, pos, width, height, zoom, hidden,
             return (
               <g key={`l${i}`}>
                 {Array.from({ length: rows }, (_, k) => hi - k).map((m) =>
-                  pcs.has(mod(m, 12)) ? <rect key={m} x={xa} y={y(m)} width={w} height={rowH} fill={CHORD_LANE} /> : null,
+                  pcs.has(mod(m, 12)) ? <rect key={m} x={xa} y={y(m)} width={w} height={rowH} fill={CHORD_LANE} opacity={0.75} /> : null,
                 )}
               </g>
             );

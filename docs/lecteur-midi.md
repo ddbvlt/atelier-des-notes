@@ -12,7 +12,7 @@ De haut en bas :
 2. **En-tête du morceau** : titre, tonalité (modifiable), mesure, tempo, durée.
 3. **Les options d’affichage** :
    - la couleur des notes : « Selon la gamme » ou « Selon l’accord » ;
-   - « Surligner l’accord et la gamme » (activé par défaut) : dans le piano roll, les lignes des notes de l’accord du moment sont surlignées en jaune clair, celles des autres notes de la gamme en beige. Les lignes laissées blanches sont hors de la gamme.
+   - « Surligner l’accord et la gamme » (activé par défaut) : dans le piano roll, les lignes des notes de l’accord du moment sont surlignées en jaune, comme au surligneur ; celles des autres notes de la gamme restent claires ; celles hors de la gamme sont grisées.
 4. **Le piano roll qui défile**, la tête de lecture fixe à un peu plus d’un quart de la largeur : on voit ce qui vient d’être joué et ce qui arrive.
    - En haut, le **ruban d’accords** : chiffre romain, nom de l’accord, et un trait de couleur qui donne sa fonction (repos, préparation, tension). L’accord qui sonne est encadré.
    - À gauche, un **clavier vertical** dont les touches s’allument quand elles sonnent.
@@ -32,14 +32,16 @@ Elles gardent le sens qu’elles ont dans tout le site.
 
 | Mode | Corail | Violet | Vert | Autres |
 | --- | --- | --- | --- | --- |
-| Selon la gamme | degré 1 | degré 3 | degré 5 | autres degrés en gris ; notes hors de la gamme en ocre, contour en pointillés |
-| Selon l’accord | fondamentale | tierce | quinte | septième en bleu ; notes hors de l’accord en blanc, contour gris en pointillés, ocre si elles sont aussi hors de la gamme |
+| Selon la gamme | degré 1 | degré 3 | degré 5 | autres degrés en gris ; notes hors de la gamme en blanc, contour gris en pointillés |
+| Selon l’accord | fondamentale | tierce | quinte | septième en bleu ; notes hors de l’accord en blanc, contour gris en pointillés |
+
+Une seule règle pour les notes : **le pointillé veut dire « en dehors »** (de la gamme ou de l’accord, selon le mode). Le reste est dit par le fond.
 
 Le nom de la note et son degré (ou son rôle) sont écrits sur la note quand elle est assez grande : la couleur n’est jamais la seule information.
 
 ## Pédagogie
 
-- **Voir la mélodie par rapport aux deux à la fois.** Les couleurs des notes répondent à une question (gamme ou accord), et le surlignage répond à l’autre : une note de la mélodie sur une bande jaune est une note de l’accord (stable) ; sur une bande beige, elle reste dans la gamme mais crée une tension ; sur une ligne blanche, elle sort de la gamme. La ligne de tension, en bas, le confirme. Les bandes changent quand l’accord change : on voit la même note passer d’une bande jaune à une bande beige.
+- **Voir la mélodie par rapport aux deux à la fois.** Les couleurs des notes répondent à une question (gamme ou accord), et le surlignage répond à l’autre : une note de la mélodie sur une ligne surlignée est une note de l’accord (stable) ; sur une ligne claire, elle reste dans la gamme mais crée une tension ; sur une ligne grisée, elle sort de la gamme. La ligne de tension, en bas, le confirme. Les bandes changent quand l’accord change : on voit la même note passer d’une bande jaune à une bande beige.
 - **Une question à la fois.** Le mode de couleur pose une seule question : « où est cette note dans la gamme ? » ou « quel rôle joue-t-elle dans l’accord ? ». Passer de l’un à l’autre sur le même passage montre qu’une même note change de rôle quand l’accord change.
 - **Les degrés avant les noms.** Le chiffre romain est en grand, le nom de l’accord en petit : c’est ce qui permet de reconnaître la même suite dans une autre tonalité.
 - **Une phrase plutôt qu’un code.** Le panneau dit en mots ce que les couleurs montrent. À la pause, la phrase est lue par les lecteurs d’écran.
