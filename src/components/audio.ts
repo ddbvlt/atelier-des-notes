@@ -135,7 +135,8 @@ function synthNote(midi: number, when: number, dur: number) {
   oscs[0].onended = () => voices.delete(voice);
 }
 
-function triggerAt(midi: number, when: number, dur: number) {
+/** Joue une note à un instant précis du contexte audio (secondes). */
+export function triggerAt(midi: number, when: number, dur: number) {
   if (sampler && toFreqName) {
     try {
       sampler.triggerAttackRelease(toFreqName(midi), dur, when, 0.8);

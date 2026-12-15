@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Lecteur from '../components/lecteur/Lecteur';
+---
+<Base title="Lecteur MIDI" description="Écoute un morceau et vois ses accords, et le rôle de chaque note dans la gamme ou dans l’accord.">
+  <div class="lecteur-page">
+    <h1>Lecteur MIDI</h1>
+    <p class="lecteur-intro">
+      Ouvre un morceau et écoute-le. Le lecteur montre les accords en chiffres romains, et colore chaque note
+      selon sa place dans la gamme ou son rôle dans l’accord qui sonne.
+    </p>
+    <Lecteur client:only="react" />
+    <noscript><p>Le lecteur a besoin de JavaScript.</p></noscript>
+  </div>
+</Base>

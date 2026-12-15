@@ -107,6 +107,7 @@ export const plan: PlanPart[] = [
       { title: 'Accords de septième', note: 'Une tierce de plus au-dessus de l’accord.', omt: ['1.17'] },
       { title: 'Le ii–V–I', note: 'L’enchaînement de base du jazz.', omt: ['6.04'] },
       { title: 'Disposer un accord', note: 'Voicings serrés, ouverts, à la jazz.', omt: ['6.03'] },
+      { title: 'Improviser sur une grille', note: 'Choisir ses notes accord par accord, puis s’en échapper.', omt: ['6.07'] },
       { title: 'Accords enrichis et substitutions', note: 'Neuvièmes, treizièmes, substitut tritonique.', omt: ['5.13', '6.05', '6.06'] },
     ],
   },

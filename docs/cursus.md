@@ -1,6 +1,6 @@
 # Le plan du cursus
 
-Le plan est dans [`src/data/cursus.ts`](../src/data/cursus.ts) : 72 leçons en 13 parties. C’est lui qui décide de l’ordre des leçons, de leur numéro, de la partie affichée et des liens « précédente / suivante ». Ce document explique comment il a été construit.
+Le plan est dans [`src/data/cursus.ts`](../src/data/cursus.ts) : 73 leçons en 13 parties. C’est lui qui décide de l’ordre des leçons, de leur numéro, de la partie affichée et des liens « précédente / suivante ». Ce document explique comment il a été construit.
 
 ## Les sources comparées
 
@@ -10,6 +10,7 @@ Le plan est dans [`src/data/cursus.ts`](../src/data/cursus.ts) : 72 leçons en 1
 | [*Music Theory for the 21st-Century Classroom*](https://musictheory.pugetsound.edu/mt21c/MusicTheory.html) (MT21C, Robert Hutchinson) | Un ordre différent : la forme des chansons pop arrive tôt (chapitre 12), avant la basse chiffrée (16) ; l’écriture à quatre voix et le contrepoint arrivent tard (26 à 30). Il traite aussi l’impressionnisme et le minimalisme. |
 | [Ableton Learning Music](https://learningmusic.ableton.com/fr/) | On commence par le rythme (les « beats »), puis notes et gammes, accords, lignes de basse, mélodies, structure. On apprend en fabriquant, sur des morceaux connus. |
 | [musictheory.net](https://www.musictheory.net/lessons) | Des leçons très courtes, une notion à la fois. |
+| [Learn Music Theory](https://thinkspace.ac.uk/courses/learn-music-theory/) (ThinkSpace Education, Guy Michelmore ; cours vidéo payant) | Une théorie tournée vers la pratique : on improvise et on compose dès la deuxième partie, les accords empruntés et les modes viennent après. Beaucoup d’exercices : oreille par niveaux, questions tirées au hasard, clavier où l’on construit gammes et accords, une piste guitare en parallèle. Analyse ci-dessous. |
 | *Hooktheory I* (Miyakawa, Carlton, Anderson, 2016 ; livre commercial) | Penser en degrés et en chiffres romains, le rôle de chaque accord dans une chanson, la mélodie lue par rapport à l’accord du moment. Analyse détaillée dans [`analyse-hooktheory.md`](analyse-hooktheory.md). |
 
 Seuls l’ordre et les idées générales de ces sources sont repris : les textes, exemples et schémas sont écrits pour ce projet.
@@ -49,6 +50,21 @@ Plusieurs sections d’OMT forment une seule leçon quand elles traitent la mêm
 - les accords du 6e et du 3e degré (4.11 à 4.13) sont vus en pop, dans « Le vi, la couleur mineure » et « Préparer la cadence : ii et iii », et ne forment plus une leçon classique à part ;
 - « Tonique, dominante, sous-dominante » rejoint « Les cadences classiques » : les fonctions ont déjà été vues en pop (partie 4), la partie 9 leur donne leurs noms classiques.
 
+## Ce que l’on retient de Learn Music Theory
+
+Le cours de ThinkSpace suit un ordre classique pour les fondamentaux (hauteurs, gammes, accords, rythme, puis l’écriture), mais il met tout de suite la théorie au service du jeu : une partie entière s’appelle « la théorie en action » et commence par improviser. Seule la page de présentation a été lue ; les vidéos sont payantes.
+
+| Idée du cours | Ce qu’on en fait ici |
+| --- | --- |
+| La notation arrive après le rythme et les accords | Déjà le cas pour l’essentiel : la portée est vue tôt, mais seulement en clé de sol ; les autres clés et la notation détaillée restent optionnelles. |
+| Improviser sur ce qu’on vient d’apprendre | Nouvelle leçon « Improviser sur une grille » dans la partie Blues et jazz, et des défis d’improvisation dans les ateliers de la partie « Composer une chanson » (pentatonique sur une boucle). |
+| Exercices d’oreille par niveaux (intervalles, rythmes, accords) | Les quiz des leçons ont déjà une partie à l’oreille. À ajouter plus tard : un entraînement libre, par niveaux, qui reprend les notions des leçons terminées. |
+| Des questions tirées au hasard à chaque fois | Les quiz tirent déjà leurs questions ; à étendre aux défis. |
+| Construire une gamme ou un accord sur un clavier cliquable | C’est le geste des ateliers (clavier et horloge cliquables). À garder pour chaque leçon d’accords. |
+| Des vidéos sur les idées reçues, dont la réponse décide de la suite | Une question « vrai ou faux ? » en tête de certaines leçons, avec une explication selon la réponse. |
+| Une piste guitare en parallèle | Une vue « manche de guitare » pour les accords et les gammes, à côté du clavier (voir [`representations.md`](representations.md)). |
+| Badges et certificat | Laissé de côté : la progression enregistrée suffit. |
+
 ## Ce qui est ajouté
 
 | Leçon | Source |
@@ -59,6 +75,7 @@ Plusieurs sections d’OMT forment une seule leçon quand elles traitent la mêm
 | Notes stables, notes instables · Tension et résolution · Répéter, varier, décaler · Le rythme des paroles · Harmoniser une mélodie | Hooktheory I ch. 3, OMT 7.03, MT21C 11, Ableton (Mélodies) |
 | Partie « Composer une chanson » (9 leçons) | Hooktheory I, Ableton (Accords, Lignes de basse, Structure), MT21C 12 et 15, OMT 7.04 à 7.06 |
 | La musique répétitive | MT21C 35 |
+| Improviser sur une grille | OMT 6.07, Learn Music Theory (ThinkSpace) module 6 |
 
 ## Ce qui est laissé de côté
 

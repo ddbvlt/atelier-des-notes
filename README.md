@@ -14,7 +14,9 @@ Le site est construit avec [Astro](https://astro.build/) (pages statiques) et de
 
 ## Ligne éditoriale
 
-Le plan du cursus (13 parties, 72 leçons, la chanson d’abord) et les raisons de ses choix sont dans [`docs/cursus.md`](docs/cursus.md) ; l’analyse de Hooktheory, qui a inspiré la partie « Composer une chanson », est dans [`docs/analyse-hooktheory.md`](docs/analyse-hooktheory.md).
+Le plan du cursus (13 parties, 73 leçons, la chanson d’abord) et les raisons de ses choix sont dans [`docs/cursus.md`](docs/cursus.md) ; l’analyse de Hooktheory, qui a inspiré la partie « Composer une chanson », est dans [`docs/analyse-hooktheory.md`](docs/analyse-hooktheory.md).
+
+Le lecteur MIDI (`/lecteur/`) est décrit dans [`docs/lecteur-midi.md`](docs/lecteur-midi.md).
 
 Les représentations (les quatre vues, les figures, et les idées pour les leçons à venir) sont décrites dans [`docs/representations.md`](docs/representations.md).
 
@@ -66,7 +68,11 @@ src/
     LabDemiTons.tsx LabIntervalles.tsx LabTriades.tsx  ← ateliers et défis
     Quiz.tsx              ← onglet À toi de jouer
     audio.ts midi.ts      ← son (Tone.js + synthé de secours) et export MIDI
-  pages/                  ← accueil, /lecons/[slug]/, /a-propos/
+    lecteur/              ← le lecteur MIDI (Lecteur, Roll, MiniClock, engine, couleurs)
+  lib/smf.ts              ← lire et écrire un fichier MIDI (testé)
+  lib/harmonie.ts         ← tonalité, accords, chiffres romains, rôle des notes (testé)
+  lib/exemples-midi.ts    ← les morceaux d’exemple du lecteur
+  pages/                  ← accueil, /lecons/[slug]/, /lecteur/, /a-propos/
 ```
 
 ## Ajouter une leçon

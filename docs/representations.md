@@ -105,7 +105,11 @@ Un outil à part, accessible depuis toutes les leçons à partir de la partie 3.
 - **Choisir les pistes** : afficher la mélodie seule, la basse seule ou tout ensemble, et couper le son d'une piste.
 - **Résumer** le morceau : les accords les plus fréquents, les enchaînements, la part de notes stables dans la mélodie.
 
-Le calcul (lecture du fichier, tonalité, accords, rôles) va dans `src/lib`, avec des tests, comme le reste. Pour lire les fichiers, la bibliothèque `@tonejs/midi` fait partie de la même famille que Tone.js, déjà utilisé.
+Une première version est en ligne à l’adresse `/lecteur/`. Ce qu’elle fait, ses choix d’interface et ses limites sont décrits dans [`lecteur-midi.md`](lecteur-midi.md).
+
+### Le manche de guitare
+
+Une vue à ajouter à côté du clavier pour les leçons d’accords et de gammes : six cordes, les cases, les notes colorées selon leur rôle. Idée reprise du cours Learn Music Theory de ThinkSpace, qui double chaque module d’une piste guitare.
 
 ## Règles pour une nouvelle représentation
 
