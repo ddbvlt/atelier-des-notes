@@ -1407,6 +1407,32 @@ main {
   font-size: 0.72rem;
   font-weight: 700;
 }
+.lecteur-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.lecteur-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.lecteur-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink, #1f1b2e);
+}
+.lane-swatch {
+  display: inline-block;
+  width: 26px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid #e0d8c8;
+}
 .chip-dot.dashed {
   border-style: dashed;
 }

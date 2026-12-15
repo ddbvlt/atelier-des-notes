@@ -3,11 +3,11 @@
  * courbe de tension de la mélodie en bas. La tête de lecture reste fixe, la musique défile.
  */
 import { useMemo } from 'react';
-import { chordName, fonctionOf, readMelodyNote, romanOf, type Analysis } from '../../lib/harmonie';
+import { chordName, chordPcs, fonctionOf, readMelodyNote, romanOf, scaleOf, type Analysis } from '../../lib/harmonie';
 import { isBlackKey, mod } from '../../lib/music';
 import type { Song } from '../../lib/smf';
 import { INK, LINE, MUTED, PAPER } from '../theme';
-import { FONCTION_COLOR, OUTSIDE, styleOf, type Mode } from './couleurs';
+import { CHORD_LANE, FONCTION_COLOR, OUTSIDE, SCALE_LANE, styleOf, type Mode } from './couleurs';
 
 interface Props {
   song: Song;
@@ -19,6 +19,8 @@ interface Props {
   /** Pixels par seconde. */
   zoom: number;
   hidden: Set<number>;
+  /** Surligne les lignes des notes de la gamme et, plus fort, celles de l'accord du moment. */
+  lanes: boolean;
   onSeek: (t: number) => void;
 }
 
@@ -27,9 +29,9 @@ const RIBBON_H = 46;
 const TENSION_H = 34;
 const HEAD = 0.28; // position de la tête de lecture, en fraction de la largeur
 
-export default function Roll({ song, an, mode, pos, width, height, zoom, hidden, onSeek }: Props) {
+export default function Roll({ song, an, mode, pos, width, height, zoom, hidden, lanes, onSeek }: Props) {
   const rollW = Math.max(100, width - KEYS_W);
-  const notesH = Math.max(80, height - RIBBON_H - (mode === 'accord' ? TENSION_H : 0));
+  const notesH = Math.max(80, height - RIBBON_H - TENSION_H);
   const t0 = pos - (HEAD * rollW) / zoom;
   const t1 = t0 + rollW / zoom;
   const x = (t: number) => KEYS_W + (t - t0) * zoom;
@@ -47,6 +49,7 @@ export default function Roll({ song, an, mode, pos, width, height, zoom, hidden,
     return [a - pad, b + pad];
   }, [song, hidden]); // eslint-disable-line react-hooks/exhaustive-deps
   const rows = hi - lo + 1;
+  const scale = useMemo(() => new Set(scaleOf(an.key)), [an.key]);
   const rowH = notesH / rows;
   const y = (m: number) => RIBBON_H + (hi - m) * rowH;
 
@@ -97,9 +100,32 @@ export default function Roll({ song, an, mode, pos, width, height, zoom, hidden,
       aria-label="Piano roll du morceau. Touche ou clique pour aller à un endroit."
     >
       <rect x={0} y={0} width={width} height={height} fill={PAPER} />
-      {/* Lignes des touches noires */}
-      {Array.from({ length: rows }, (_, k) => hi - k).map((m) =>
-        isBlackKey(m) ? <rect key={`r${m}`} x={KEYS_W} y={y(m)} width={rollW} height={rowH} fill="#F3EFE7" /> : null,
+      {lanes ? (
+        <g>
+          {/* Lignes de la gamme sur toute la largeur, puis celles de l'accord, accord par accord */}
+          {Array.from({ length: rows }, (_, k) => hi - k).map((m) =>
+            scale.has(mod(m, 12)) ? <rect key={`s${m}`} x={KEYS_W} y={y(m)} width={rollW} height={rowH} fill={SCALE_LANE} /> : null,
+          )}
+          {an.chords.map((s, i) => {
+            if (s.end < t0 || s.start > t1 || !s.chord) return null;
+            const pcs = new Set(chordPcs(s.chord));
+            const xa = Math.max(KEYS_W, x(s.start));
+            const w = Math.min(width, x(s.end)) - xa;
+            if (w <= 0) return null;
+            return (
+              <g key={`l${i}`}>
+                {Array.from({ length: rows }, (_, k) => hi - k).map((m) =>
+                  pcs.has(mod(m, 12)) ? <rect key={m} x={xa} y={y(m)} width={w} height={rowH} fill={CHORD_LANE} /> : null,
+                )}
+              </g>
+            );
+          })}
+        </g>
+      ) : (
+        /* Lignes des touches noires */
+        Array.from({ length: rows }, (_, k) => hi - k).map((m) =>
+          isBlackKey(m) ? <rect key={`r${m}`} x={KEYS_W} y={y(m)} width={rollW} height={rowH} fill="#F3EFE7" /> : null,
+        )
       )}
       {beatEls}
 
@@ -169,7 +195,7 @@ export default function Roll({ song, an, mode, pos, width, height, zoom, hidden,
       )}
 
       {/* Courbe de tension : instable sur temps fort = haut, instable ailleurs = moyen, stable = bas */}
-      {mode === 'accord' && (
+      {(
         <g>
           <line x1={KEYS_W} x2={width} y1={height - TENSION_H} y2={height - TENSION_H} stroke={LINE} />
           {readings.map((r) => {
@@ -209,7 +235,7 @@ export default function Roll({ song, an, mode, pos, width, height, zoom, hidden,
         );
       })}
 
-      {mode === 'accord' && (
+      {(
         <g>
           <rect x={0} y={height - TENSION_H} width={KEYS_W} height={TENSION_H} fill="#FFFFFF" />
           <text x={KEYS_W / 2} y={height - TENSION_H / 2 + 3} fontSize={8} textAnchor="middle" fill={MUTED}>

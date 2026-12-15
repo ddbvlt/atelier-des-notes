@@ -23,7 +23,7 @@ import { parseMidi, type Song } from '../../lib/smf';
 import { mod } from '../../lib/music';
 import { ROLE } from '../theme';
 import { Engine } from './engine';
-import { FONCTION_COLOR, FONCTION_LABEL, NEUTRAL, OUTSIDE, SEVENTH, type Mode } from './couleurs';
+import { FONCTION_COLOR, FONCTION_LABEL, NEUTRAL, OUTSIDE, SEVENTH, type Mode, CHORD_LANE, SCALE_LANE } from './couleurs';
 import MiniClock from './MiniClock';
 import Roll from './Roll';
 
@@ -50,6 +50,7 @@ export default function Lecteur() {
   const [keyOverride, setKeyOverride] = useState<Key | null>(null);
   const [melodyTrack, setMelodyTrack] = useState<number | null>(null);
   const [mode, setMode] = useState<Mode>('accord');
+  const [lanes, setLanes] = useState(true);
   const [pos, setPos] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1);
@@ -260,7 +261,8 @@ export default function Lecteur() {
         </div>
       </header>
 
-      <div className="segmented" role="group" aria-label="Colorer les notes">
+      <div className="lecteur-options">
+      <div className="segmented" role="group" aria-label="Couleur des notes">
         <button type="button" aria-pressed={mode === 'gamme'} onClick={() => setMode('gamme')}>
           Selon la gamme
         </button>
@@ -268,10 +270,15 @@ export default function Lecteur() {
           Selon l’accord
         </button>
       </div>
+      <label className="lecteur-check">
+        <input type="checkbox" checked={lanes} onChange={(e) => setLanes(e.target.checked)} />
+        Surligner l’accord et la gamme
+      </label>
+      </div>
 
       <div className="lecteur-main">
         <div className="lecteur-stage" ref={stageRef}>
-          {stageW > 0 && <Roll song={song} an={an} mode={mode} pos={pos} width={stageW} height={height} zoom={zoom} hidden={hidden} onSeek={seek} />}
+          {stageW > 0 && <Roll song={song} an={an} mode={mode} pos={pos} width={stageW} height={height} zoom={zoom} hidden={hidden} lanes={lanes} onSeek={seek} />}
         </div>
 
         <aside className="lecteur-now" aria-label="Ce qui sonne maintenant">
@@ -302,7 +309,7 @@ export default function Lecteur() {
           <p className="now-sentence" aria-live={playing ? 'off' : 'polite'}>
             {sentence}
           </p>
-          <Legend mode={mode} keyLabel={keyName(an.key)} />
+          <Legend mode={mode} lanes={lanes} keyLabel={keyName(an.key)} />
         </aside>
       </div>
 
@@ -423,7 +430,7 @@ function toggleIn(set: Set<number>, i: number, on: boolean) {
   return s;
 }
 
-function Legend({ mode, keyLabel }: { mode: Mode; keyLabel: string }) {
+function Legend({ mode, lanes, keyLabel }: { mode: Mode; lanes: boolean; keyLabel: string }) {
   const items =
     mode === 'accord'
       ? [
@@ -432,6 +439,7 @@ function Legend({ mode, keyLabel }: { mode: Mode; keyLabel: string }) {
           [ROLE[2], '5', 'quinte'],
           [SEVENTH, '7', 'septième'],
           [NEUTRAL, '·', 'hors de l’accord'],
+          [OUTSIDE, '·', 'hors de la gamme aussi'],
         ]
       : [
           [ROLE[0], '1', 'tonique'],
@@ -453,6 +461,19 @@ function Legend({ mode, keyLabel }: { mode: Mode; keyLabel: string }) {
           </li>
         ))}
       </ul>
+      {lanes && (
+        <ul className="lanes-legend">
+          <li>
+            <span className="lane-swatch" style={{ background: CHORD_LANE }} />
+            lignes des notes de l’accord
+          </li>
+          <li>
+            <span className="lane-swatch" style={{ background: SCALE_LANE }} />
+            lignes des notes de la gamme
+          </li>
+        </ul>
+      )}
+      <p className="hint">Une note de la mélodie posée hors de la bande jaune crée une tension : la barre du bas monte. </p>
       <p className="hint">Mélodie en couleur pleine, accompagnement en clair. Espace : lecture ou pause ; flèches : mesure précédente ou suivante.</p>
     </div>
   );
