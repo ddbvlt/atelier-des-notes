@@ -349,16 +349,13 @@ main {
 .cursus-item.soon {
   background: transparent;
   border-style: dashed;
-  opacity: 0.6;
+}
+.cursus-item.soon .title {
+  color: var(--muted);
 }
 .cursus-item.soon .num {
   background: var(--line);
   color: var(--muted);
-}
-.soon-title {
-  font-size: 1.1rem;
-  color: var(--muted);
-  margin-top: 2em;
 }
 
 /* Leçon : colonne texte (en-tête + onglets) à gauche, scène collante à droite */
@@ -1149,4 +1146,42 @@ main {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Carte du cursus par parties */
+.cursus-part {
+  margin-top: 34px;
+}
+.part-head {
+  margin-bottom: 12px;
+}
+.part-head .part-num {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--r0);
+}
+.part-head h3 {
+  margin: 2px 0 4px;
+  font-size: 1.45rem;
+}
+.part-head .part-goal {
+  margin: 0;
+  color: var(--muted);
+}
+.part-head .part-count {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.part-details summary {
+  cursor: pointer;
+  color: var(--r1);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.cursus-item.soon .meta {
+  color: var(--muted);
 }

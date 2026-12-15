@@ -6,9 +6,11 @@ import LessonProgress from '../../components/LessonProgress';
 import Decouvrir from '../../components/lesson/Decouvrir.astro';
 import Experimenter from '../../components/lesson/Experimenter.astro';
 import AToi from '../../components/lesson/AToi.astro';
+import { placeOf } from '../../data/cursus';
 
 export async function getStaticPaths() {
-  const lessons = (await getCollection('lessons')).sort((a, b) => a.data.order - b.data.order);
+  // L'ordre vient du plan du cursus (src/data/cursus.ts) ; « précédente / suivante » relient les leçons publiées.
+  const lessons = (await getCollection('lessons')).sort((a, b) => placeOf(a.data.slug).number - placeOf(b.data.slug).number);
   return lessons.map((entry, i) => ({
     params: { slug: entry.data.slug },
     props: { entry, prev: lessons[i - 1], next: lessons[i + 1] },
@@ -18,6 +20,7 @@ export async function getStaticPaths() {
 const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
+const place = placeOf(d.slug);
 const base = import.meta.env.BASE_URL;
 const tabs = [
   { id: 'decouvrir', label: 'Découvrir' },
@@ -28,7 +31,7 @@ const tabs = [
 <Base title={d.title} description={d.intro}>
   <div class="lesson">
     <div class="lesson-head">
-      <p class="kicker">{d.part} · {d.duration} · {d.kicker}</p>
+      <p class="kicker">{place.part} · {d.duration} · {d.kicker}</p>
       <h1>{d.title}</h1>
       <p class="intro">{d.intro}</p>
       <LessonProgress client:load lesson={d.slug} steps={d.steps} />

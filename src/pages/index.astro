@@ -2,14 +2,12 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CursusMap from '../components/CursusMap';
-import { upcoming } from '../data/cursus';
+import { plan } from '../data/cursus';
 
 const lessons = (await getCollection('lessons'))
-  .sort((a, b) => a.data.order - b.data.order)
   .map(({ data }) => ({
     slug: data.slug,
     title: data.title,
-    part: data.part,
     duration: data.duration,
     kicker: data.kicker,
     intro: data.intro,
@@ -46,6 +44,6 @@ const base = import.meta.env.BASE_URL;
   <section id="cursus" class="cursus-section">
     <h2>Le cursus</h2>
     <p class="muted">Ta progression est enregistrée dans ce navigateur. Une leçon est terminée quand tu as vu toutes les étapes, réussi les trois défis et obtenu au moins 4/5 au quiz.</p>
-    <CursusMap client:load lessons={lessons} upcoming={upcoming} base={base} />
+    <CursusMap client:load lessons={lessons} plan={plan} base={base} />
   </section>
 </Base>

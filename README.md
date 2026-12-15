@@ -14,6 +14,8 @@ Le site est construit avec [Astro](https://astro.build/) (pages statiques) et de
 
 ## Ligne éditoriale
 
+Le plan du cursus (10 parties, 63 leçons) et les raisons de ses choix sont dans [`docs/cursus.md`](docs/cursus.md).
+
 Les représentations (les quatre vues, les figures, et les idées pour les leçons à venir) sont décrites dans [`docs/representations.md`](docs/representations.md).
 
 La version complète, avec les règles d’écriture, la liste des notions déjà expliquées, la liste de vérification avant publication et le journal des corrections, est dans [`docs/ligne-editoriale.md`](docs/ligne-editoriale.md). En résumé :
@@ -50,7 +52,7 @@ Le site s’ouvre sur http://localhost:4321. Les autres commandes :
 ```
 src/
   content/lessons/*.mdx   ← les leçons (texte, étapes, quiz)
-  data/cursus.ts          ← les leçons « bientôt » de la carte du cursus
+  data/cursus.ts          ← le plan du cursus : parties, ordre des leçons, leçons « bientôt » (testé)
   lib/music.ts            ← logique musicale pure : notes, intervalles, triades (testée)
   lib/scene.ts            ← la « scène » : notes affichées et lecture du contenu (testée)
   lib/portee.ts           ← lire une note sur la portée : lignes, interlignes, explications (testée)
@@ -71,7 +73,7 @@ src/
 
 1. Crée un fichier `src/content/lessons/mon-sujet.mdx`. Le nom de fichier n’a pas d’importance : l’adresse vient du champ `slug` (`/lecons/mon-sujet/`).
 2. Remplis l’en-tête (entre les `---`), puis écris les trois onglets.
-3. Si la leçon était annoncée dans `src/data/cursus.ts`, retire-la de la liste `upcoming`.
+3. Dans `src/data/cursus.ts`, ajoute `slug: 'mon-sujet'` à la ligne de la leçon (ou ajoute la ligne dans la bonne partie). Le plan décide du numéro, de la partie et des liens précédente / suivante : voir [`docs/cursus.md`](docs/cursus.md).
 4. Lance `npm run dev` et vérifie la leçon dans le navigateur.
 5. Relis la [liste de vérification](docs/ligne-editoriale.md#avant-de-publier-une-leçon) de la ligne éditoriale, puis ajoute les notions de la leçon au tableau des notions déjà expliquées.
 
@@ -83,8 +85,6 @@ Exemple commenté :
 ---
 title: Les quintes                # titre affiché
 slug: quintes                     # adresse : /lecons/quintes/
-order: 4                          # place dans le cursus (et précédente / suivante)
-part: Fondamentaux                # partie du cursus
 duration: 5 min
 kicker: Sept demi-tons            # petite ligne au-dessus du titre
 intro: "Une phrase qui présente la leçon."   # entre guillemets si le texte contient « : »
@@ -179,7 +179,7 @@ Astro 7 demande Node 22.23.4 ou plus récent. Cloudflare lit normalement `.node-
 
 ## Sources et licences
 
-- Contenu adapté d’[*Open Music Theory*, 2e édition](https://viva.pressbooks.pub/openmusictheory/) (Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood, John Peterson ; édition Erin K. Maher), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Le cursus suit son ordre ; chaque leçon cite son chapitre source.
+- Contenu adapté d’[*Open Music Theory*, 2e édition](https://viva.pressbooks.pub/openmusictheory/) (Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood, John Peterson ; édition Erin K. Maher), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Le cursus s’en inspire sans suivre son ordre (voir [`docs/cursus.md`](docs/cursus.md)) ; chaque leçon cite son chapitre source.
 - L’adaptation française, les exemples et les schémas sont publiés sous la même licence, CC BY-SA 4.0.
 - Son : échantillons [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) (Alexander Holm, CC BY 3.0), servis par [Tone.js](https://tonejs.github.io/) (MIT). Si les échantillons ne se chargent pas, un petit synthé intégré prend le relais.
 - Clé de sol : contour du glyphe de la police [Bravura](https://github.com/steinbergmedia/bravura) (Steinberg, SIL Open Font License 1.1).
