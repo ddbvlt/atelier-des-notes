@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { sceneToMidi } from './midi';
+import { keyboardRange } from './Keyboard';
 import { sceneFromSpec } from '../lib/scene';
 
 describe('export MIDI', () => {
@@ -16,4 +17,10 @@ describe('export MIDI', () => {
     expect(hex).toContain('903c58'); // do4 enfoncé
     expect(hex.endsWith('ff2f00')).toBe(true);
   });
+});
+
+describe('keyboardRange', () => {
+  it('garde do4–si5 par défaut', () => expect(keyboardRange([60, 64, 67])).toEqual([60, 83]));
+  it('descend pour la clé de fa', () => expect(keyboardRange([43, 53, 57])).toEqual([36, 59]));
+  it('couvre la grande portée', () => expect(keyboardRange([43, 77])).toEqual([36, 83]));
 });

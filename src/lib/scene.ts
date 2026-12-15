@@ -29,7 +29,14 @@ export interface SceneNote {
   start: number;
   /** Durée, en temps. */
   dur: number;
+  /** Sur la grande portée : portée imposée (sinon do central et au-dessus en clé de sol, le reste en clé de fa). */
+  staff?: StaffName;
 }
+
+/** Les deux portées de la grande portée. */
+export type StaffName = 'sol' | 'fa';
+/** Clé de la vue Portée : clé de sol, clé de fa, ou grande portée (les deux). */
+export type Clef = StaffName | 'deux';
 
 export type ViewName = 'clock' | 'staff' | 'keyboard' | 'roll' | 'reading';
 
@@ -48,17 +55,27 @@ export interface Scene {
    * 'main' = la vue principale de la leçon. Absent = on garde la vue choisie.
    */
   focus?: Exclude<ViewName, 'reading'> | 'main';
+  /** Clé de la vue Portée (clé de sol par défaut). */
+  clef?: Clef;
+  /** false = la portée n'écrit pas le nom des notes sous les têtes (questions de lecture). */
+  labels?: boolean;
 }
 
-/** Format auteur : [note, rôle, début, durée], par exemple ["Eb4", 1, 1, 1]. */
-export type NoteSpec = [string, number, number, number];
+/**
+ * Format auteur : [note, rôle, début, durée], par exemple ["Eb4", 1, 1, 1].
+ * Un cinquième élément facultatif impose la portée sur la grande portée : ["C4", 0, 1, 1, "fa"].
+ */
+export type NoteSpec = [string, number, number, number] | [string, number, number, number, StaffName];
 
 export function makeSceneNote(note: Note, role: number, start: number, dur: number): SceneNote {
   return { note, midi: midiOf(note), role: (role as Role) ?? 0, start, dur };
 }
 
 export function sceneFromSpec(id: string, specs: NoteSpec[], extra: Partial<Scene> = {}): Scene {
-  const notes = specs.map(([n, role, start, dur]) => makeSceneNote(parseNote(n), role, start, dur));
+  const notes = specs.map(([n, role, start, dur, staff]) => {
+    const sn = makeSceneNote(parseNote(n), role, start, dur);
+    return staff ? { ...sn, staff } : sn;
+  });
   return { id, notes, ...extra };
 }
 

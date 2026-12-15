@@ -19,8 +19,8 @@ Une représentation n’est utile que si le texte s’en sert : l’étape doit 
 | Vue | Ce qu’elle montre | Ce qu’elle ne montre pas |
 | --- | --- | --- |
 | **Horloge** | Les douze notes de l’octave placées comme les heures d’un cadran, do en haut, en montant dans le sens des aiguilles d’une montre. Un demi-ton = une heure. Les accords y dessinent des polygones. | L’octave (un do grave et un do aigu tombent sur la même heure) et l’écriture (ré♯ et mi♭ sont la même heure). |
-| **Portée** | L’écriture : nom de note, altérations, empilement des notes jouées ensemble. | Le nombre de demi-tons. |
-| **Clavier** | Les touches, blanches et noires, et donc les demi-tons. | L’écriture (ré♯ ou mi♭ ?). |
+| **Portée** | L’écriture : nom de note, altérations, empilement des notes jouées ensemble. En clé de sol par défaut, en clé de fa ou en grande portée selon la scène (`cle`). | Le nombre de demi-tons. |
+| **Clavier** | Les touches, blanches et noires, et donc les demi-tons. Deux octaves (do4 à si5) par défaut ; il s’étend vers le grave ou l’aigu quand les notes de la scène en sortent. | L’écriture (ré♯ ou mi♭ ?). |
 | **Piano roll** | Le temps : quand chaque note commence et combien elle dure. | L’écriture. |
 
 **Sur le mot « horloge ».** Ce n’est pas un terme officiel en français : on dit aussi *cercle chromatique*. L’image vient des manuels anglophones, où l’on parle de *clock face*. Open Music Theory l’utilise ainsi dans son chapitre 8 (*Pitch and Pitch Class*, *Intervals in Integer Notation*) et compare le calcul des intervalles au calcul des heures : de 9 h à 5 h, il y a 8 heures, jamais 4. Le site garde « horloge » et le définit dans la leçon 1. Le mot « cercle » est réservé au **cercle des quintes**, pour ne pas confondre les deux.
@@ -29,6 +29,8 @@ Une représentation n’est utile que si le texte s’en sert : l’étape doit 
 
 | Représentation | Leçon | Où | Ce qu’elle apporte |
 | --- | --- | --- | --- |
+| **Clé de fa et grande portée** (vue Portée, `cle: 'fa'` ou `cle: 'deux'`) | 4. Lire la portée | Dans la scène, à la place de la clé de sol | La même vue, avec une autre clé : rien de nouveau à apprendre à l’écran. Sur la grande portée, le do central va en clé de sol, sauf si la note impose sa portée. |
+| **Atelier de lecture** (`LabPortee.tsx`) | 4. Lire la portée | Atelier | Une note sur la portée, les autres vues voilées ; après la réponse, la note repère de la clé s’affiche à côté et l’explication nomme la ligne ou l’interligne. |
 | **Les deux comptes** (`DeuxComptes.tsx`) | 2. Entendre les tierces | Figure sous le texte des étapes (champ `comptes`), et atelier | En haut, les noms de notes comptés (ils donnent le nombre : tierce, seconde…). En bas, les demi-tons comptés touche par touche (ils donnent la qualité). Les deux lignes partagent la même échelle, une colonne par demi-ton : on voit que mi–fa est serré, et que do–ré♯ et do–mi♭ ont les mêmes demi-tons mais pas les mêmes noms. |
 
 Pour ajouter la figure à une étape :
@@ -56,8 +58,7 @@ Dans l’ordre du cursus (`src/data/cursus.ts`).
 
 | Leçon à venir | Représentation | Où | Pourquoi |
 | --- | --- | --- | --- |
-| Portée et clés | **Grande portée** reliant clé de sol et clé de fa par le do central | Figure, puis atelier | Montre que les deux clés sont une seule échelle coupée en deux. |
-| Clavier et octaves | **Clavier entier numéroté** (do1 à do7), avec l’étendue de la scène encadrée | Figure | Situe le do4 utilisé partout ailleurs. |
+| Clavier et octaves | **Clavier entier numéroté** (do1 à do7), avec l’étendue de la scène encadrée | Figure | Situe le do4 utilisé partout ailleurs. Attention : en France, le do central est souvent appelé do3 ; la leçon doit expliquer les deux numérotations. |
 | Durées et mesures simples | **Arbre des durées** : une ronde = 2 blanches = 4 noires = 8 croches | Figure, fiche mémo | Les quatre vues montrent mal le rythme : c’est le plus gros manque actuel. |
 | Durées et mesures simples | **Grille de pulsations** : une case par temps, les notes posées dessus, temps fort marqué | Atelier | Permet de construire un rythme et de l’entendre. Proche du piano roll, mais centré sur les temps plutôt que sur les hauteurs. |
 | Mesures composées | **Grille 2 × 3 contre 3 × 2** : 6/8 et 3/4 avec les mêmes six croches groupées autrement | Figure, atelier | La différence se voit tout de suite et s’entend en accentuant les groupes. |

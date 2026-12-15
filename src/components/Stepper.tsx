@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { $activeTab, $scene } from '../lib/store';
-import { sceneFromSpec, type NoteSpec } from '../lib/scene';
+import { sceneFromSpec, type Clef, type NoteSpec } from '../lib/scene';
 import { initProgress, markStep } from '../lib/progress';
 import { playScene } from './audio';
 import RichText from './RichText';
@@ -18,6 +18,8 @@ export interface Etape {
   vue?: 'clock' | 'staff' | 'keyboard' | 'roll';
   /** Figures « les deux comptes » sous le texte : [note grave, note aiguë] (facultatif). */
   comptes?: [string, string][];
+  /** Clé de la portée : 'sol' (par défaut), 'fa' ou 'deux' (grande portée). */
+  cle?: Clef;
 }
 
 interface Props {
@@ -39,6 +41,7 @@ export default function Stepper({ lesson, etapes }: Props) {
       sceneFromSpec(`${lesson}-etape-${i}`, step.notes, {
         caption: step.lecture ? { title: step.lecture.titre, sub: step.lecture.sous } : undefined,
         focus: step.vue ?? 'main',
+        clef: step.cle,
       }),
     );
     markStep(lesson, i, etapes.length);

@@ -6,8 +6,8 @@ import type { SceneNote } from '../lib/scene';
 import { isBlackKey, noteName } from '../lib/music';
 import { INK, LINE, MUTED, ROLE } from './theme';
 
-const LOW = 60; // do4
-const HIGH = 83; // si5
+const LOW = 60; // do4 : début par défaut
+const HIGH = 83; // si5 : fin par défaut
 const W = 40;
 const TOP = 30;
 const WH = 104;
@@ -20,24 +20,37 @@ interface Key {
   x: number;
 }
 
-const KEYS: Key[] = (() => {
+/**
+ * Étendue du clavier : deux octaves, de do4 à si5, tant que les notes y tiennent.
+ * Sinon on ajoute des octaves entières (de do à si) vers le grave ou l'aigu.
+ */
+export function keyboardRange(midis: number[]): [number, number] {
+  if (!midis.length) return [LOW, HIGH];
+  const lo = Math.min(LOW, 12 * Math.floor(Math.min(...midis) / 12));
+  const hi = Math.max(12 * Math.floor(Math.max(...midis) / 12) + 11, lo + 23);
+  return [lo, hi];
+}
+
+function keysFor(low: number, high: number): Key[] {
   const keys: Key[] = [];
   let white = 0;
-  for (let m = LOW; m <= HIGH; m++) {
+  for (let m = low; m <= high; m++) {
     if (isBlackKey(m)) keys.push({ midi: m, black: true, x: white * W - BW / 2 });
     else keys.push({ midi: m, black: false, x: white++ * W });
   }
   return keys;
-})();
-const WIDTH = KEYS.filter((k) => !k.black).length * W;
+}
 
 interface Props {
   onPlay: (midi: number) => void;
 }
 
-/** Clavier de deux octaves (do4 → si5). */
+/** Clavier : deux octaves (do4 → si5), étendu si les notes de la scène en sortent. */
 export default function Keyboard({ onPlay }: Props) {
   const scene = useScene();
+  const [low, high] = keyboardRange(scene.notes.map((n) => n.midi));
+  const KEYS = keysFor(low, high);
+  const WIDTH = KEYS.filter((k) => !k.black).length * W;
   const sounding = useStore($sounding);
   const active = new Map<number, SceneNote[]>();
   for (const n of scene.notes) {
@@ -50,7 +63,7 @@ export default function Keyboard({ onPlay }: Props) {
   const keyProps = (k: Key) => ({
     role: 'button' as const,
     tabIndex: 0,
-    'aria-label': `Jouer ${active.has(k.midi) ? label(k.midi) : ''} touche ${k.midi - LOW + 1}`.replace('  ', ' '),
+    'aria-label': `Jouer ${active.has(k.midi) ? label(k.midi) : ''} touche ${k.midi - low + 1}`.replace('  ', ' '),
     onClick: () => onPlay(k.midi),
     onKeyDown: (e: React.KeyboardEvent) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -63,7 +76,7 @@ export default function Keyboard({ onPlay }: Props) {
   });
 
   return (
-    <svg viewBox={`0 0 ${WIDTH} ${TOP + WH + 4}`} className="view-svg keyboard" role="group" aria-label="Clavier de do4 à si5">
+    <svg viewBox={`0 0 ${WIDTH} ${TOP + WH + 4}`} className="view-svg keyboard" role="group" aria-label={`Clavier de do${low / 12 - 1} à si${Math.floor(high / 12) - 1}`}>
       {KEYS.filter((k) => !k.black).map((k) => {
         const a = active.get(k.midi);
         const role = a?.[0].role ?? 0;

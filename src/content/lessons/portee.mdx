@@ -1,0 +1,163 @@
+---
+title: Lire la portée
+slug: portee
+order: 4
+part: Fondamentaux
+duration: 7 min
+kicker: "Portée et clés"
+intro: "Les notes s’écrivent sur cinq lignes. Une clé, au début de ces lignes, dit quelle note est sur quelle ligne. À partir d’elle, on peut lire toutes les autres."
+takeaway: "En clé de sol, le sol est sur la deuxième ligne en partant du bas ; en clé de fa, le fa est sur la quatrième. À partir de cette note repère, chaque position plus haut ou plus bas donne le nom suivant ou précédent."
+legend: [Note repère, Note lue]
+steps: 8
+mainView: staff                # vue montrée d’abord sur mobile
+resources:
+  - title: musictheory.net — The Staff, Clefs, and Ledger Lines
+    url: https://www.musictheory.net/lessons/10
+    note: la même leçon, en une page animée (anglais)
+  - title: teoria — Exercices
+    url: https://www.teoria.com/fr/exercices/index.php
+    note: exercices de lecture de notes, en français
+  - title: teoria — Reading Music
+    url: https://www.teoria.com/en/tutorials/reading/
+    note: tutoriel illustré (anglais)
+  - title: Puget Sound MT21C — Notation
+    url: https://musictheory.pugetsound.edu/mt21c/Notation.html
+    note: manuel ouvert (anglais)
+source:
+  title: Reading Clefs
+  url: https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/01%3A_Fundamentals/1.03%3A_Reading_Clefs
+---
+{/*
+  Notes : [note, rôle, début, durée]. Rôle 0 = note repère (corail), 1 = note lue (violet), 3 = gris.
+  `cle` choisit la portée : 'sol' (par défaut), 'fa' ou 'deux' (grande portée).
+  Sur la grande portée, un cinquième élément impose la portée : ['C4', 1, 0, 1, 'fa'].
+*/}
+import Stepper from '../../components/Stepper.tsx';
+import LabPortee from '../../components/LabPortee.tsx';
+import { expliquer } from '../../lib/portee';
+import Quiz from '../../components/Quiz.tsx';
+import { capitalize, diaOf, LETTERS_FR, parseNote } from '../../lib/music';
+import { deuxNotes } from '../../lib/ecriture';
+
+export const etapes = [
+  {
+    titre: 'Cinq lignes',
+    texte: `Les notes s’écrivent sur une **portée** : cinq lignes horizontales, séparées par quatre interlignes. Chaque note se place sur une ligne ou dans un interligne.
+
+Écoute cette mélodie en suivant la portée de gauche à droite. Plus une note est placée haut, plus elle est aiguë. Le signe écrit au début de la portée est une clé : on y vient à l’étape 3.`,
+    notes: [['C4', 3, 0, 1], ['E4', 3, 1, 1], ['G4', 3, 2, 1], ['C5', 3, 3, 2]],
+    lecture: { titre: 'Plus haut, plus aigu', sous: 'on lit de gauche à droite' },
+  },
+  {
+    titre: 'Une position à la fois',
+    texte: `Écoute maintenant do, ré, mi, fa, sol, la, si, do. Chaque note est écrite juste au-dessus de la précédente : d’une ligne à l’interligne qui la suit, puis de cet interligne à la ligne suivante.
+
+Passer au nom de note suivant, c’est donc monter d’une position sur la portée. Après si, les noms recommencent à do, une octave plus haut.`,
+    notes: ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5'].map((n, i) => [n, 3, i * 0.5, 0.5]),
+    lecture: { titre: 'Do, ré, mi, fa, sol, la, si, do', sous: 'une position de plus à chaque note' },
+  },
+  {
+    titre: 'La clé de sol',
+    texte: `Pour savoir quelle note est sur quelle ligne, il faut une **clé**, le signe écrit au début de la portée.
+
+La **clé de sol** s’enroule autour de la deuxième ligne en partant du bas. La note écrite sur cette ligne est un sol : c’est la note repère de cette clé.`,
+    notes: [['G4', 0, 0, 2]],
+    lecture: { titre: 'Sol', sous: 'sur la deuxième ligne, celle de la clé' },
+  },
+  {
+    titre: 'Lire à partir du sol',
+    texte: `Une fois le sol trouvé, on lit les autres notes en comptant les positions. Au-dessus du sol : la dans l’interligne, puis si sur la ligne du milieu. En dessous : fa dans l’interligne, puis mi sur la ligne du bas.
+
+En clé de sol, les cinq lignes portent donc, de bas en haut, mi, sol, si, ré, fa. Les quatre interlignes portent fa, la, do, mi.`,
+    notes: [['E4', 1, 0, 1], ['G4', 0, 1, 1], ['B4', 1, 2, 1], ['D5', 1, 3, 1], ['F5', 1, 4, 2]],
+    lecture: { titre: 'Mi, sol, si, ré, fa', sous: 'les cinq lignes en clé de sol' },
+  },
+  {
+    titre: 'Les lignes supplémentaires',
+    texte: `Une note trop grave ou trop aiguë pour la portée s’écrit sur de petits traits ajoutés juste pour elle : les **lignes supplémentaires**. On compte comme si la portée continuait.
+
+Sous la clé de sol, en descendant depuis le sol (sol, fa, mi, ré, do), on arrive à un do écrit sur une ligne supplémentaire. C’est le do placé au milieu d’un piano, qu’on appelle le **do central**. Au-dessus de la portée, la première ligne supplémentaire porte un la.`,
+    notes: [['G4', 0, 0, 1], ['C4', 1, 1, 1], ['A5', 1, 2, 2]],
+    lecture: { titre: 'Do central et la aigu', sous: 'deux notes sur des lignes supplémentaires' },
+  },
+  {
+    titre: 'La clé de fa',
+    cle: 'fa',
+    texte: `Pour les notes graves, comme celles de la main gauche au piano, on utilise une autre clé. La **clé de fa** commence sur la quatrième ligne en partant du bas, et ses deux points entourent cette ligne. La note écrite dessus est un fa : c’est la note repère de cette clé.
+
+Ce fa est le premier fa sous le do central. Écoute : il est nettement plus grave que le sol de la clé de sol.`,
+    notes: [['F3', 0, 0, 2]],
+    lecture: { titre: 'Fa', sous: 'sur la quatrième ligne, entre les deux points de la clé' },
+  },
+  {
+    titre: 'Lire en clé de fa',
+    cle: 'fa',
+    texte: `On lit comme en clé de sol, en comptant à partir de la note repère. En clé de fa, les cinq lignes portent, de bas en haut, sol, si, ré, fa, la. Les quatre interlignes portent la, do, mi, sol.
+
+Une même position ne donne donc pas le même nom selon la clé : la ligne du bas est un mi en clé de sol, mais un sol en clé de fa. Avant de lire une note, regarde toujours la clé.`,
+    notes: [['G2', 1, 0, 1], ['B2', 1, 1, 1], ['D3', 1, 2, 1], ['F3', 0, 3, 1], ['A3', 1, 4, 2]],
+    lecture: { titre: 'Sol, si, ré, fa, la', sous: 'les cinq lignes en clé de fa' },
+  },
+  {
+    titre: 'La grande portée',
+    cle: 'deux',
+    texte: `Le piano utilise les deux clés à la fois : une portée en clé de sol au-dessus, une portée en clé de fa en dessous, reliées par un trait. C’est la **grande portée**.
+
+Le do central se trouve entre les deux. On peut l’écrire sur une ligne supplémentaire au-dessus de la clé de fa, ou sur une ligne supplémentaire sous la clé de sol : c’est exactement la même note. Pour finir, écoute les deux notes repères ensemble, le fa de la clé de fa et le sol de la clé de sol.`,
+    notes: [['C4', 1, 0, 1, 'fa'], ['C4', 1, 1, 1, 'sol'], ['F3', 0, 2, 2], ['G4', 0, 2, 2]],
+    lecture: { titre: 'Do central', sous: 'la même note, écrite dans l’une ou l’autre clé' },
+  },
+];
+
+export const oreille = [
+  ['C4', 'G4', 'sol'],
+  ['A4', 'E4', 'sol'],
+  ['D5', 'B4', 'sol'],
+  ['E4', 'D4', 'sol'],
+  ['F3', 'C4', 'fa'],
+  ['G3', 'B3', 'fa'],
+  ['D3', 'A2', 'fa'],
+].map(([a, b, cle]) => {
+  const monte = diaOf(parseNote(b)) > diaOf(parseNote(a));
+  return {
+    notes: deuxNotes(a, b),
+    cle,
+    question: 'Écoute ces deux notes. Sur la portée, la deuxième est-elle écrite plus haut ou plus bas que la première ?',
+    choix: ['Plus haut', 'Plus bas'],
+    reponse: monte ? 'Plus haut' : 'Plus bas',
+    explication: monte ? 'La deuxième note est plus aiguë : elle s’écrit plus haut.' : 'La deuxième note est plus grave : elle s’écrit plus bas.',
+  };
+});
+
+export const lire = (n, cle) => {
+  const note = parseNote(n);
+  // La bonne réponse et ses voisines (une et deux positions plus haut ou plus bas), dans l’ordre do, ré, mi…
+  const options = [...new Set([note.letter, ...[-1, 1, 2].map((d) => (note.letter + d + 7) % 7)])].sort((x, y) => x - y);
+  return {
+    notes: [[n, 1, 0, 2]],
+    cle,
+    cacherNoms: true,
+    montrer: ['staff'],
+    question: `En clé de ${cle}, quelle est cette note ?`,
+    choix: options.map((l) => capitalize(LETTERS_FR[l])),
+    reponse: capitalize(LETTERS_FR[note.letter]),
+    explication: expliquer(cle, note),
+  };
+};
+
+export const oeil = [
+  ['B4', 'sol'], ['D5', 'sol'], ['F4', 'sol'], ['E5', 'sol'], ['C4', 'sol'], ['A5', 'sol'],
+  ['A3', 'fa'], ['D3', 'fa'], ['B2', 'fa'], ['G2', 'fa'], ['C4', 'fa'], ['E2', 'fa'],
+].map(([n, cle]) => lire(n, cle));
+
+<Decouvrir>
+  <Stepper client:load lesson="portee" etapes={etapes} />
+</Decouvrir>
+
+<Experimenter>
+  <LabPortee client:visible />
+</Experimenter>
+
+<AToi>
+  <Quiz client:visible lesson="portee" oreille={oreille} oeil={oeil} nbOreille={2} nbOeil={3} />
+</AToi>

@@ -95,8 +95,9 @@ Chaque phrase qui décrit une écriture, un nombre de demi-tons ou un nom de not
 | 1. Un demi-ton à la fois | horloge (cercle chromatique), gamme chromatique, octave, demi-ton, ton, portée (en une phrase), dièse, bémol, notes enharmoniques |
 | 2. Entendre les tierces | intervalle, nombre d’un intervalle, qualité, tierce, tierce majeure, tierce mineure, interligne, intervalle mélodique, intervalle harmonique, seconde, seconde majeure, seconde mineure, seconde augmentée |
 | 3. Trois notes, un triangle | triade (accord de trois notes), fondamentale, tierce et quinte d’un accord, position fondamentale, accords majeur, mineur, diminué et augmenté, transposer, premier et deuxième renversement |
+| 4. Lire la portée | portée (définition complète : cinq lignes, quatre interlignes), plus haut = plus aigu, clé, clé de sol, clé de fa, note repère d’une clé, lignes supplémentaires, do central, grande portée |
 
-Pas encore expliqués : la lecture des notes sur la portée et les clés, la numérotation des octaves (do4), la quarte, la quinte en tant qu’intervalle, la qualité « juste », les intervalles diminués, les gammes, les degrés, les armures, le rythme et les mesures.
+Pas encore expliqués : la clé d’ut (alto et ténor), la numérotation des octaves (do4), la quarte, la quinte en tant qu’intervalle, la qualité « juste », les intervalles diminués, les gammes, les degrés, les armures, le rythme et les mesures.
 
 ## Avant de publier une leçon
 
@@ -131,3 +132,5 @@ Les corrections faites depuis la v2 (décembre 2026), et la règle qu’elles on
 | Liens « Pour aller plus loin » vérifiés un par un : musictheory.net pointait sur « La gamme majeure » au lieu de « Steps and Accidentals » ; les tutoriels teoria n’existent qu’en anglais (les liens `/fr/` renvoyaient une erreur) ; la page Puget Sound sur les triades avait changé d’adresse. | Avant de publier une leçon |
 | Le mot « horloge » est défini dans la leçon 1 : un cadran de douze notes, do en haut ; un terme d’usage, pas officiel (on dit aussi cercle chromatique). « Cercle » est réservé au cercle des quintes. | 1. Jamais une notion avant sa définition |
 | Figure « les deux comptes » ajoutée à la leçon sur les intervalles (étapes et atelier) : noms de notes et demi-tons sur la même échelle. | Les visuels et le texte |
+| Leçon 4 « Lire la portée » : le do central est présenté comme « le do placé au milieu d’un piano », sans numéro d’octave. En France on l’appelle souvent do3, ailleurs C4 (le site affiche do4) : la leçon « Clavier et octaves » devra expliquer les deux usages avant d’employer un numéro. | 1. Jamais une notion avant sa définition |
+| Dans l’atelier et le quiz de lecture, l’explication d’une erreur nomme la ligne ou l’interligne (« les lignes portent mi, sol, si, ré, fa ») au lieu de compter une longue suite de notes depuis la clé. | 3. Des phrases complètes et naturelles |

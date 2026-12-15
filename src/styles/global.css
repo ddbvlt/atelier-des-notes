@@ -191,6 +191,24 @@ main {
   border-color: var(--ink);
   color: #fff;
 }
+.chip:disabled {
+  cursor: default;
+}
+.chip:disabled:hover {
+  border-color: var(--line);
+}
+.chip.correct,
+.chip.correct:disabled:hover {
+  background: var(--r2);
+  border-color: var(--r2);
+  color: #fff;
+}
+.chip.wrong,
+.chip.wrong:disabled:hover {
+  background: var(--r0);
+  border-color: var(--r0);
+  color: #fff;
+}
 
 /* Accueil */
 .hero {
@@ -857,6 +875,9 @@ main {
 .view-staff .view-svg {
   height: 190px;
 }
+.view-staff .view-svg.grand {
+  height: 270px;
+}
 .view-svg text {
   font-family: var(--sans);
   pointer-events: none;
@@ -1055,6 +1076,9 @@ main {
   }
   .view-staff .view-svg {
     height: min(24vh, 170px);
+  }
+  .view-staff .view-svg.grand {
+    height: min(34vh, 250px);
   }
   .view-roll .view-svg {
     max-height: min(30vh, 260px);

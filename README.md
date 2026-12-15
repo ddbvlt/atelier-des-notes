@@ -53,6 +53,7 @@ src/
   data/cursus.ts          ← les leçons « bientôt » de la carte du cursus
   lib/music.ts            ← logique musicale pure : notes, intervalles, triades (testée)
   lib/scene.ts            ← la « scène » : notes affichées et lecture du contenu (testée)
+  lib/portee.ts           ← lire une note sur la portée : lignes, interlignes, explications (testée)
   lib/ecriture.ts         ← raccourcis pour écrire les notes d’une leçon
   lib/store.ts            ← état partagé entre îlots (nanostores)
   lib/progress.ts         ← progression dans localStorage
@@ -112,11 +113,13 @@ export const etapes = [
     notes: deuxNotes('C4', 'G4'),          // do puis sol
     vue: 'clock',                          // facultatif : vue montrée sur mobile pour cette étape
     comptes: [['C4', 'G4']],               // facultatif : figure « les deux comptes » sous le texte
+    cle: 'sol',                            // facultatif : 'sol' (par défaut), 'fa' ou 'deux' (grande portée)
   },
   {
     titre: 'Ensemble',
     texte: `Les deux notes ensemble sonnent « vide » et stable.`,
     notes: [['C4', 0, 0, 2], ['G4', 1, 0, 2]],   // écrit à la main : ensemble, pendant 2 temps
+    // sur la grande portée, un 5e élément impose la portée : ['C4', 0, 0, 2, 'fa']
     lecture: { titre: 'La quinte juste', sous: '7 demi-tons' },  // texte imposé (facultatif)
   },
 ];
@@ -135,6 +138,8 @@ export const oeil = [
     reponse: '7',
     montrer: ['clock'],        // vues visibles : clock, staff, keyboard, roll, reading
     explication: 'Compte les heures sur l’horloge.',
+    // cle: 'fa',          // facultatif : clé de la portée
+    // cacherNoms: true,   // facultatif : la portée n’écrit pas le nom des notes avant la réponse
   },
   // … au moins 2 questions
 ];
@@ -151,6 +156,8 @@ export const oeil = [
   <Quiz client:visible lesson="quintes" oreille={oreille} oeil={oeil} />
 </AToi>
 ```
+
+Pour changer la répartition du quiz, passe `nbOreille` et `nbOeil` à `Quiz` (par exemple `nbOreille={2} nbOeil={3}` dans la leçon sur la portée, qui est surtout une leçon de lecture).
 
 `Decouvrir`, `Experimenter` et `AToi` n’ont pas besoin d’être importés : la page de leçon les fournit. Dans les textes, `**gras**` et `*italique*` sont reconnus ; une ligne vide fait un nouveau paragraphe.
 

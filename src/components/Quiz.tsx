@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { $activeTab, $scene } from '../lib/store';
-import { sceneFromSpec, type NoteSpec, type Scene, type ViewName } from '../lib/scene';
+import { sceneFromSpec, type Clef, type NoteSpec, type Scene, type ViewName } from '../lib/scene';
 import { QUIZ_PASS, recordQuiz } from '../lib/progress';
 import { useProgress } from './useProgress';
 import { playScene, stopAll } from './audio';
@@ -19,6 +19,10 @@ export interface Question {
   indice?: ViewName[];
   /** Explication affichée après la réponse. */
   explication?: string;
+  /** Clé de la portée : 'sol' (par défaut), 'fa' ou 'deux'. */
+  cle?: Clef;
+  /** true = la portée n'écrit pas le nom des notes avant la réponse (questions de lecture). */
+  cacherNoms?: boolean;
 }
 
 interface Props {
@@ -66,6 +70,8 @@ export default function Quiz({ lesson, oreille, oeil, nbOreille = 3, nbOeil = 2 
     return sceneFromSpec(`${lesson}-quiz-${k}-${answered}-${withHint}`, qq.notes, {
       veil,
       focus: answered ? undefined : (shown as Scene['focus']),
+      clef: qq.cle,
+      labels: answered || !qq.cacherNoms,
     });
   };
 

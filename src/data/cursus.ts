@@ -12,7 +12,6 @@ export interface UpcomingLesson {
 }
 
 export const upcoming: UpcomingLesson[] = [
-  { title: 'Portée et clés', part: 'Fondamentaux', note: 'Lire les notes en clé de sol et en clé de fa.' },
   { title: 'Clavier et octaves', part: 'Fondamentaux', note: 'Se repérer sur le clavier et numéroter les octaves.' },
   { title: 'Durées et mesures simples', part: 'Fondamentaux', note: 'Rondes, blanches, noires, croches ; compter en 2, 3 ou 4.' },
   { title: 'Mesures composées', part: 'Fondamentaux', note: '6/8, 9/8, 12/8 : des temps qui se divisent en trois.' },
