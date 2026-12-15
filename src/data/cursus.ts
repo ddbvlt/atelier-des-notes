@@ -1,7 +1,8 @@
 /**
- * Le plan du cursus : dix parties, dans l'ordre où on les apprend.
- * Il s'inspire d'Open Music Theory 2e mais ne recopie pas son plan : les raisons des choix
- * (ordre, regroupements, sections laissées de côté) sont dans docs/cursus.md.
+ * Le plan du cursus : treize parties, dans l'ordre où on les apprend.
+ * Le chemin principal passe par la chanson (parties 1 à 6) ; le jazz, les modes, l'harmonie
+ * classique, le contrepoint, les grandes formes et l'atonalité viennent ensuite.
+ * Sources et raisons des choix : docs/cursus.md et docs/analyse-hooktheory.md.
  *
  * Une leçon publiée a un `slug` : celui de son fichier src/content/lessons/<slug>.mdx.
  * Une leçon sans `slug` est annoncée « bientôt » sur la carte du cursus.
@@ -12,7 +13,7 @@ export interface PlanLesson {
   note: string;
   /** Sections d'Open Music Theory 2e dont s'inspire la leçon (ex. '1.12'). Vide si elle vient d'ailleurs. */
   omt: string[];
-  /** Autres sources : « Ableton », « MT21C 35 » (Music Theory for the 21st-Century Classroom, chapitre 35)… */
+  /** Autres sources : « Ableton », « MT21C 35 » (Music Theory for the 21st-Century Classroom, chapitre 35), « Hooktheory I, ch. 3 »… */
   autres?: string[];
   /** Fichier de la leçon, quand elle est publiée. */
   slug?: string;
@@ -37,58 +38,100 @@ export const plan: PlanPart[] = [
   },
   {
     title: 'Le rythme',
-    goal: 'Sentir la pulsation, lire les durées, et s’en servir pour repérer les sections d’une chanson.',
+    goal: 'Sentir la pulsation et les temps forts, lire les durées : de quoi poser un groove.',
     lessons: [
-      { title: 'Pulsation et tempo', note: 'Taper la pulsation, sentir les temps forts.', omt: ['1.09'], autres: ['Ableton : Beats'] },
+      { title: 'Pulsation et tempo', note: 'Taper la pulsation, sentir les temps forts.', omt: ['1.09'], autres: ['Ableton : Beats', 'Hooktheory I, ch. 3'] },
       { title: 'Les durées', note: 'Ronde, blanche, noire, croche, et leurs silences.', omt: ['1.08'] },
-      { title: 'Mesures à deux, trois et quatre temps', note: 'Lire 2/4, 3/4, 4/4.', omt: ['1.09'] },
-      { title: 'Mesures composées', note: '6/8 et 12/8 : des temps qui se divisent en trois.', omt: ['1.10'] },
-      { title: 'Points, liaisons, syncopes', note: 'Des notes qui débordent du temps.', omt: ['1.11', '7.01'] },
+      { title: 'Mesures à deux, trois et quatre temps', note: 'Lire 2/4, 3/4, 4/4, et trouver les temps forts.', omt: ['1.09'], autres: ['Hooktheory I, ch. 3'] },
       { title: 'Rythmes de batterie', note: 'Grosse caisse, caisse claire, charleston : le groove.', omt: ['7.02'], autres: ['Ableton : Beats'] },
-      { title: 'Le swing', note: 'Des croches inégales.', omt: ['6.01'] },
-      { title: 'Couplet, refrain, pont', note: 'Compter les mesures d’une chanson et reconnaître ses sections.', omt: ['7.04', '7.05', '7.06'], autres: ['MT21C 12', 'MT21C 15', 'Ableton : Structure'] },
+      { title: 'Mesures composées', note: '6/8 et 12/8 : des temps qui se divisent en trois.', omt: ['1.10'], autres: ['Hooktheory I, ch. 3'] },
+      { title: 'Points, liaisons, syncopes', note: 'Des notes qui débordent du temps.', omt: ['1.11', '7.01'] },
     ],
   },
   {
-    title: 'Gammes et tonalités',
-    goal: 'Savoir de quelles notes est faite une musique, et pourquoi une note sonne « chez elle ».',
+    title: 'Degrés et accords',
+    goal: 'Penser en degrés plutôt qu’en noms de notes : une chanson garde ses numéros dans toutes les tonalités.',
     lessons: [
-      { title: 'La gamme majeure', note: 'Ton, ton, demi-ton… et les degrés.', omt: ['1.12'] },
-      { title: 'Armures et cercle des quintes', note: 'Les dièses et les bémols posés à la clé.', omt: ['1.12'] },
-      { title: 'Les gammes mineures', note: 'Naturelle, harmonique, mélodique.', omt: ['1.13'] },
-      { title: 'Pentatonique et gamme blues', note: 'Cinq notes, puis la « blue note ».', omt: ['6.09', '7.13'] },
-      { title: 'Les modes', note: 'Dorien, mixolydien… la gamme majeure vue depuis une autre note.', omt: ['1.14', '8.08'] },
-    ],
-  },
-  {
-    title: 'Intervalles et accords',
-    goal: 'Nommer ce qu’on entend quand plusieurs notes sonnent ensemble.',
-    lessons: [
+      { title: 'La gamme majeure et ses degrés', note: 'Ton, ton, demi-ton… et les numéros de 1 à 7.', omt: ['1.12'], autres: ['Hooktheory I, ch. 1'] },
+      { title: 'Transposer', note: 'Changer de tonalité sans changer la chanson ; armures et cercle des quintes.', omt: ['1.12'], autres: ['Hooktheory I, ch. 1'] },
       { slug: 'intervalles', title: 'Entendre les tierces', note: 'Nombre et qualité d’un intervalle.', omt: ['1.15'] },
-      { title: 'Tous les intervalles', note: 'De l’unisson à l’octave : justes, majeurs, mineurs…', omt: ['1.15'] },
       { slug: 'triades', title: 'Trois notes, un triangle', note: 'Accords majeur, mineur, diminué, augmenté.', omt: ['1.16'] },
-      { title: 'Les accords de la gamme', note: 'Un accord sur chaque degré, et les chiffres romains.', omt: ['1.16', '1.19'] },
-      { title: 'Accords de septième', note: 'Une tierce de plus au-dessus de l’accord.', omt: ['1.17'] },
-      { title: 'Renversements et basse chiffrée', note: 'Lire 6, 6/4, 7, 6/5… sous la basse.', omt: ['1.18'] },
-      { title: 'Les symboles d’accords', note: 'Lire Cm7, G7, Fmaj7 sur une grille.', omt: ['6.02'] },
+      { title: 'Les accords de la gamme', note: 'Un accord sur chaque degré : I, ii, iii, IV, V, vi.', omt: ['1.16', '1.19'], autres: ['Hooktheory I, ch. 1'] },
+      { title: 'Les symboles d’accords', note: 'Lire C, Am, G7 sur une grille, et passer des chiffres romains aux noms.', omt: ['6.02'] },
     ],
   },
   {
-    title: 'Les enchaînements',
-    goal: 'Comprendre pourquoi un accord en appelle un autre, en pop, en jazz et en classique.',
+    title: 'Les accords d’une chanson',
+    goal: 'Savoir quel accord peut venir après tel autre, et pourquoi.',
     lessons: [
-      { title: 'Tonique, dominante, sous-dominante', note: 'Repos, tension, préparation.', omt: ['4.01'] },
-      { title: 'Les cadences', note: 'Les façons de finir une phrase.', omt: ['4.01', '4.02', '4.03', '4.05', '4.07'] },
-      { title: 'Quatre accords pour mille chansons', note: 'Les grilles qui reviennent dans la pop.', omt: ['7.07', '7.09', '7.10', '7.11'] },
-      { title: 'Lignes de basse', note: 'La basse qui porte les accords et le rythme.', omt: [], autres: ['Ableton : Lignes de basse', 'MT21C 14'] },
-      { title: 'Une mélodie sur des accords', note: 'Notes de l’accord, notes de passage, et le contour.', omt: ['7.03'], autres: ['Ableton : Mélodies', 'MT21C 11'] },
+      { title: 'Le I, la maison', note: 'Reconnaître à l’oreille l’accord de repos.', omt: ['4.01'], autres: ['Hooktheory I, ch. 2'] },
+      { title: 'IV et V, les accords de cadence', note: 'Finir une phrase pour mieux repartir.', omt: ['4.01', '4.02'], autres: ['Hooktheory I, ch. 2'] },
+      { title: 'Le vi, la couleur mineure', note: 'Un accord mineur qui va presque partout.', omt: ['7.07'], autres: ['Hooktheory I, ch. 2'] },
+      { title: 'Quatre accords pour mille chansons', note: 'Les boucles qui reviennent dans la pop, et ce qui les distingue.', omt: ['7.07', '7.09', '7.10', '7.11'], autres: ['Hooktheory I, ch. 2'] },
+      { title: 'Préparer la cadence : ii et iii', note: 'Deux accords plus lointains, et ce qui les suit.', omt: ['4.11', '4.12', '4.13'], autres: ['Hooktheory I, ch. 4'] },
+      { title: 'Lignes de basse', note: 'Renversements, basse qui marche, note pédale.', omt: ['1.18'], autres: ['Hooktheory I, ch. 5', 'Ableton : Lignes de basse', 'MT21C 14'] },
+    ],
+  },
+  {
+    title: 'La mélodie',
+    goal: 'Écrire une mélodie qui tient sur ses accords et qu’on retient.',
+    lessons: [
+      { title: 'Notes stables, notes instables', note: 'Ce que fait chaque note de la mélodie sur l’accord du moment.', omt: ['7.03'], autres: ['Hooktheory I, ch. 3', 'MT21C 11'] },
+      { title: 'Tension et résolution', note: 'Notes de passage, et notes instables sur les temps forts.', omt: ['4.04'], autres: ['Hooktheory I, ch. 3'] },
+      { title: 'Répéter, varier, décaler', note: 'Répétition, répétition modifiée, marche : les motifs qu’on retient.', omt: ['3.01'], autres: ['Hooktheory I, ch. 3', 'Ableton : Mélodies'] },
+      { title: 'Le rythme des paroles', note: 'Poser les syllabes sur les temps ; motifs rythmiques AAAB.', omt: [], autres: ['Hooktheory I, ch. 3'] },
+      { title: 'Harmoniser une mélodie', note: 'Trouver les accords qui vont sous une mélodie donnée.', omt: [], autres: ['Hooktheory I, ch. 3 et 4'] },
+    ],
+  },
+  {
+    title: 'Composer une chanson',
+    goal: 'Assembler boucle, groove, mélodie et sections en une chanson complète.',
+    lessons: [
+      { title: 'Écrire sa boucle', note: 'Choisir, ordonner et varier quatre accords.', omt: ['7.09'], autres: ['Hooktheory I, ch. 2'] },
+      { title: 'Accompagner', note: 'Accords plaqués, arpégés, en contretemps.', omt: [], autres: ['Ableton : Accords'] },
+      { title: 'Basse et batterie', note: 'Le groove : la basse avec la grosse caisse.', omt: ['7.02'], autres: ['Ableton : Lignes de basse'] },
+      { title: 'L’accroche', note: 'La phrase qu’on retient : courte, répétée, au bon endroit.', omt: ['7.03'], autres: ['Hooktheory I, ch. 3'] },
+      { title: 'Couplet, refrain, pont', note: 'Des sections qui se répondent : retenir un accord pour le refrain.', omt: ['7.04', '7.05', '7.06'], autres: ['MT21C 12', 'MT21C 15', 'Ableton : Structure', 'Hooktheory I, ch. 2'] },
+      { title: 'Pré-refrain et montée', note: 'Faire monter la tension avant le refrain.', omt: ['7.05'], autres: ['Hooktheory I, ch. 5'] },
+      { title: 'Arranger en couches', note: 'Ajouter et retirer des instruments d’une section à l’autre.', omt: [], autres: ['Ableton : Structure'] },
+      { title: 'Chansons en mineur', note: 'Quand le vi devient la maison.', omt: ['1.13'], autres: ['Hooktheory I, ch. 5'] },
+      { title: 'Pentatonique et gamme blues', note: 'Cinq notes pour les riffs, puis la « blue note ».', omt: ['6.09', '7.13'] },
+    ],
+  },
+  {
+    title: 'Blues et jazz',
+    goal: 'Les septièmes, la grille de blues et les enchaînements du jazz.',
+    lessons: [
       { title: 'Le blues en douze mesures', note: 'La grille, et ses variantes.', omt: ['6.08', '7.08'] },
+      { title: 'Le swing', note: 'Des croches inégales.', omt: ['6.01'] },
+      { title: 'Accords de septième', note: 'Une tierce de plus au-dessus de l’accord.', omt: ['1.17'] },
       { title: 'Le ii–V–I', note: 'L’enchaînement de base du jazz.', omt: ['6.04'] },
-      { title: 'Les notes étrangères', note: 'Notes de passage, broderies, retards.', omt: ['4.04'] },
-      { title: 'Prolonger la tonique', note: 'Rester sur place en changeant d’accord.', omt: ['4.06', '4.08', '4.09', '4.10'] },
-      { title: 'Sixte et médiante', note: 'Les accords sur le 6e et le 3e degré.', omt: ['4.11', '4.12', '4.13'] },
+      { title: 'Disposer un accord', note: 'Voicings serrés, ouverts, à la jazz.', omt: ['6.03'] },
+      { title: 'Accords enrichis et substitutions', note: 'Neuvièmes, treizièmes, substitut tritonique.', omt: ['5.13', '6.05', '6.06'] },
+    ],
+  },
+  {
+    title: 'Couleurs et modes',
+    goal: 'Sortir de la gamme : modes, emprunts, dominantes secondaires, modulations.',
+    lessons: [
+      { title: 'Les modes', note: 'Dorien, mixolydien… la gamme majeure vue depuis une autre note.', omt: ['1.14', '8.08'] },
+      { title: 'Emprunts au mineur', note: 'Un accord du mode mineur dans une chanson majeure.', omt: ['5.01', '7.12'] },
       { title: 'Dominantes secondaires', note: 'Une dominante pour un autre accord que la tonique.', omt: ['4.14'] },
       { title: 'Moduler', note: 'Changer de tonalité en cours de morceau.', omt: ['4.15'] },
+      { title: 'Médiantes et Tonnetz', note: 'Passer d’un accord à un accord lointain par une seule note.', omt: ['5.14', '5.15', '5.04'] },
+    ],
+  },
+  {
+    title: 'L’harmonie classique',
+    goal: 'Les mêmes fonctions, avec les règles et la notation de la musique écrite.',
+    lessons: [
+      { title: 'Les gammes mineures', note: 'Naturelle, harmonique, mélodique.', omt: ['1.13'] },
+      { title: 'Les cadences classiques', note: 'Tonique, sous-dominante, dominante ; parfaite, demi-cadence, plagale, rompue.', omt: ['4.01', '4.02', '4.03', '4.05', '4.07'] },
+      { title: 'Renversements et basse chiffrée', note: 'Lire 6, 6/4, 7, 6/5… sous la basse.', omt: ['1.18'] },
+      { title: 'Les notes étrangères', note: 'Broderies, appoggiatures, retards.', omt: ['4.04'] },
+      { title: 'Prolonger la tonique', note: 'Rester sur place en changeant d’accord.', omt: ['4.06', '4.08', '4.09', '4.10'] },
+      { title: 'Napolitaine et sixte augmentée', note: 'Deux accords de préparation très colorés.', omt: ['5.02', '5.03'] },
+      { title: 'Moduler par le chromatisme', note: 'Septième diminuée, accord augmenté, note commune.', omt: ['5.06', '5.07', '5.08'] },
     ],
   },
   {
@@ -105,24 +148,12 @@ export const plan: PlanPart[] = [
     ],
   },
   {
-    title: 'La forme',
-    goal: 'Voir comment une mélodie et un morceau classique sont construits, de la phrase aux grandes formes.',
+    title: 'La forme classique',
+    goal: 'De la phrase aux grandes formes : période, binaire, ternaire, rondo, sonate.',
     lessons: [
-      { title: 'Motif et phrase', note: 'Les briques d’une mélodie.', omt: ['3.01', '7.03'] },
-      { title: 'Période et phrase-type', note: 'Question et réponse, présentation et suite.', omt: ['3.02', '3.03', '3.04'] },
+      { title: 'Phrase et période', note: 'Question et réponse, présentation et suite.', omt: ['3.02', '3.03', '3.04'] },
       { title: 'Formes binaire et ternaire', note: 'AB et ABA.', omt: ['3.05', '3.06', '3.07'] },
       { title: 'Rondo et forme sonate', note: 'Les grandes formes classiques.', omt: ['3.08', '3.09'] },
-    ],
-  },
-  {
-    title: 'Couleurs chromatiques',
-    goal: 'Ajouter des notes hors de la gamme, et savoir pourquoi elles sonnent ainsi.',
-    lessons: [
-      { title: 'Emprunts au mineur', note: 'Un accord du mode mineur dans une chanson majeure.', omt: ['5.01', '7.12'] },
-      { title: 'Napolitaine et sixte augmentée', note: 'Deux accords de préparation très colorés.', omt: ['5.02', '5.03'] },
-      { title: 'Accords enrichis et substitutions', note: 'Neuvièmes, treizièmes, substitut tritonique.', omt: ['5.13', '6.05', '6.06'] },
-      { title: 'Médiantes et Tonnetz', note: 'Passer d’un accord à un accord lointain par une seule note.', omt: ['5.14', '5.15', '5.04'] },
-      { title: 'Moduler par le chromatisme', note: 'Septième diminuée, accord augmenté, note commune.', omt: ['5.06', '5.07', '5.08'] },
     ],
   },
   {
@@ -138,10 +169,9 @@ export const plan: PlanPart[] = [
     ],
   },
   {
-    title: 'Arranger',
-    goal: 'Répartir une musique entre plusieurs instruments.',
+    title: 'Orchestrer',
+    goal: 'Répartir une musique entre les instruments de l’orchestre.',
     lessons: [
-      { title: 'Disposer un accord', note: 'Voicings serrés, ouverts, à la jazz.', omt: ['6.03'] },
       { title: 'Principes d’orchestration', note: 'Doubler, mélanger, équilibrer les registres.', omt: ['10.01'] },
       { title: 'Couleurs de l’orchestre', note: 'Faire évoluer le timbre au fil d’une phrase.', omt: ['10.02'] },
       { title: 'Du piano à l’orchestre', note: 'Traduire une pièce pour piano.', omt: ['10.03'] },

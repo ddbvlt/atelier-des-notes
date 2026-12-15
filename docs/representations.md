@@ -78,6 +78,35 @@ Dans l’ordre du cursus (`src/data/cursus.ts`).
 | Écriture à quatre voix | **Lignes de conduite des voix** : chaque voix relie sa note d’un accord à la suivante | Rend visibles les mouvements parallèles, contraires, et les notes communes. |
 | Orchestration (chapitre 10) | **Tessitures des instruments** sur le clavier, et **une couleur par instrument** dans le piano roll | C’est ce que le chapitre décrit avec des mots : comment répartir un accord entre les instruments, et dans quels registres. |
 
+## Inspirées de Hooktheory, et plus loin
+
+L'analyse complète est dans [`analyse-hooktheory.md`](analyse-hooktheory.md). Hooktheory montre tout dans une seule figure : un piano roll en degrés, avec une couleur fixe par degré. Le site va plus loin de quatre façons.
+
+| Représentation | Où | Ce qu'elle apporte |
+| --- | --- | --- |
+| **Couleur selon le rôle dans l'accord du moment** : corail pour la fondamentale, violet pour la tierce, vert pour la quinte, gris hors de l'accord, avec le numéro du degré écrit sur la note | Les quatre vues, à partir de la partie 5 | On voit si une note de mélodie est stable sans faire le calcul. La couleur change quand l'accord change, même si la note reste la même. |
+| **Horloge relative** : la tonique en haut, la gamme toujours de la même forme, les accords de la gamme en triangles à l'intérieur | Vue horloge, réglage « par rapport à la tonique » | Rend visible la notation relative : transposer, c'est faire tourner les noms autour d'une forme fixe. |
+| **Ruban d'accords** sous le piano roll : un bloc par accord, en chiffres romains et avec son nom, coloré selon sa fonction (repos, préparation, cadence) | Piano roll, parties 4 à 6 | Relie la mélodie aux accords qui sont dessous. |
+| **Courbe de tension** sous la mélodie : elle monte quand une note est instable, et plus encore sur un temps fort ; elle redescend à la résolution | Figure et atelier, partie 5 | Montre où une phrase se tend et où elle se résout. |
+| **Carte des enchaînements** : les accords de la gamme en nœuds, une flèche plus épaisse pour un enchaînement plus fréquent dans un corpus ouvert | Atelier, partie 4 | On entend les suites possibles en cliquant ; les fréquences sont des tendances mesurées, pas des règles. |
+| **Motifs reliés** : les passages semblables d'une mélodie encadrés et reliés, avec le décalage indiqué (« même motif, un degré plus bas ») | Figure, partie 5 | Rend visibles la répétition, la répétition modifiée et la marche. |
+| **Plan de chanson** : une frise des sections, une ligne par instrument, une courbe d'énergie | Atelier, partie 6 | Montre l'arrangement en couches et l'effet d'un pré-refrain. |
+
+### Le lecteur MIDI
+
+Un outil à part, accessible depuis toutes les leçons à partir de la partie 3.
+
+- **Ouvrir** un fichier MIDI : les exemples du site, des œuvres du domaine public, ou un fichier de l'élève. Le fichier est lu dans le navigateur et n'est envoyé nulle part.
+- **Jouer** le morceau avec le piano échantillonné. La tête de lecture fait défiler la scène : horloge, portée, clavier et piano roll montrent les notes qui sonnent.
+- **Reconnaître** la tonalité (profil des degrés sur tout le morceau) et les accords (comparaison des notes de chaque temps aux modèles de triades et de septièmes). Ils s'affichent dans le ruban d'accords, en noms et en chiffres romains. L'élève peut corriger la tonalité si la détection se trompe.
+- **Colorer les notes** au choix :
+  - *par rapport à la gamme* : chaque note porte son degré, les notes hors de la gamme sont marquées ;
+  - *par rapport à l'accord* : fondamentale, tierce, quinte, septième, ou note étrangère à l'accord du moment.
+- **Choisir les pistes** : afficher la mélodie seule, la basse seule ou tout ensemble, et couper le son d'une piste.
+- **Résumer** le morceau : les accords les plus fréquents, les enchaînements, la part de notes stables dans la mélodie.
+
+Le calcul (lecture du fichier, tonalité, accords, rôles) va dans `src/lib`, avec des tests, comme le reste. Pour lire les fichiers, la bibliothèque `@tonejs/midi` fait partie de la même famille que Tone.js, déjà utilisé.
+
 ## Règles pour une nouvelle représentation
 
 - Elle garde le **code couleur** du site : corail pour la note de départ ou la fondamentale, violet pour l’arrivée ou la tierce, vert pour la quinte, gris pour le reste.

@@ -14,7 +14,7 @@ Le site est construit avec [Astro](https://astro.build/) (pages statiques) et de
 
 ## Ligne éditoriale
 
-Le plan du cursus (10 parties, 63 leçons) et les raisons de ses choix sont dans [`docs/cursus.md`](docs/cursus.md).
+Le plan du cursus (13 parties, 72 leçons, la chanson d’abord) et les raisons de ses choix sont dans [`docs/cursus.md`](docs/cursus.md) ; l’analyse de Hooktheory, qui a inspiré la partie « Composer une chanson », est dans [`docs/analyse-hooktheory.md`](docs/analyse-hooktheory.md).
 
 Les représentations (les quatre vues, les figures, et les idées pour les leçons à venir) sont décrites dans [`docs/representations.md`](docs/representations.md).
 
