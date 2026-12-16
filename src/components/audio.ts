@@ -166,8 +166,40 @@ export function isPlaying() {
   return $playhead.get() !== null;
 }
 
+/** Autres lecteurs (la frise du rythme) à arrêter avec le reste. */
+const stoppers = new Set<() => void>();
+export function onStopAll(fn: () => void) {
+  stoppers.add(fn);
+}
+
+/** Clic de métronome : plus aigu et plus fort sur un temps fort. */
+export function clickAt(when: number, strong: boolean) {
+  if (!ctx || !master) return;
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  const hp = ctx.createBiquadFilter();
+  hp.type = 'highpass';
+  hp.frequency.value = 600;
+  o.type = 'square';
+  o.frequency.value = strong ? 1568 : 1046;
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(strong ? 0.42 : 0.2, when + 0.002);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + (strong ? 0.07 : 0.05));
+  o.connect(hp).connect(g).connect(master);
+  o.start(when);
+  o.stop(when + 0.09);
+}
+
+/** Retard entre l'instant programmé et le son entendu (secondes), quand le navigateur le donne. */
+export function outputLatency(): number {
+  if (!ctx) return 0;
+  const c = ctx as AudioContext & { outputLatency?: number };
+  return (c.outputLatency ?? 0) || c.baseLatency || 0;
+}
+
 /** Arrête tout : notes en cours, notes programmées, tête de lecture. */
 export function stopAll() {
+  stoppers.forEach((f) => f());
   playToken++;
   timers.forEach((t) => window.clearTimeout(t));
   timers = [];

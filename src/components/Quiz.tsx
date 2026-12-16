@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
-import { $activeTab, $scene } from '../lib/store';
+import { $activeTab, $rhythm, $scene } from '../lib/store';
+import type { RhythmRow } from '../lib/rythme';
+import { playRhythm } from './rythme-audio';
 import { sceneFromSpec, type Clef, type NoteSpec, type Scene, type ViewName } from '../lib/scene';
 import { QUIZ_PASS, recordQuiz } from '../lib/progress';
 import { useProgress } from './useProgress';
@@ -9,7 +11,7 @@ import RichText from './RichText';
 
 export interface Question {
   /** [note, rôle, début en temps, durée en temps] */
-  notes: NoteSpec[];
+  notes?: NoteSpec[];
   question: string;
   choix: string[];
   reponse: string;
@@ -23,6 +25,10 @@ export interface Question {
   cle?: Clef;
   /** true = la portée n'écrit pas le nom des notes avant la réponse (questions de lecture). */
   cacherNoms?: boolean;
+  /** Leçons de rythme : la frise de la question (à la place des notes). */
+  rythme?: RhythmRow[];
+  /** Frise : ne pas écrire le tempo avant la réponse. */
+  cacherTempo?: boolean;
 }
 
 interface Props {
@@ -62,12 +68,13 @@ export default function Quiz({ lesson, oreille, oeil, nbOreille = 3, nbOeil = 2 
   const best = progress[lesson]?.quizBest ?? 0;
   const total = nbOreille + nbOeil;
   const q = list[i];
+  const rythmique = [...oreille, ...oeil].some((x) => x.rythme);
 
   const sceneFor = (qq: Question & { ear: boolean }, k: number, answered: boolean, withHint: boolean): Scene => {
     const visible = new Set<ViewName>(answered ? ALL : [...(qq.montrer ?? []), ...(withHint ? qq.indice ?? [] : [])]);
     const veil = Object.fromEntries(ALL.map((v) => [v, !visible.has(v)]));
     const shown = [...(qq.montrer ?? []), ...(withHint ? qq.indice ?? [] : [])].find((v) => v !== 'reading');
-    return sceneFromSpec(`${lesson}-quiz-${k}-${answered}-${withHint}`, qq.notes, {
+    return sceneFromSpec(`${lesson}-quiz-${k}-${answered}-${withHint}`, qq.notes ?? [], {
       veil,
       focus: answered ? undefined : (shown as Scene['focus']),
       clef: qq.cle,
@@ -75,14 +82,39 @@ export default function Quiz({ lesson, oreille, oeil, nbOreille = 3, nbOeil = 2 
     });
   };
 
+  /** Frise d'une question de rythme : voilée à l'oreille tant qu'on n'a pas répondu. */
+  const rhythmFor = (qq: Question & { ear: boolean }, k: number, answered: boolean) => ({
+    id: `${lesson}-quiz-${k}-${answered}`,
+    rows: qq.rythme!,
+    voile: qq.ear && !answered,
+    cacherTempo: qq.cacherTempo && !answered,
+    caption: answered ? { title: 'Réponse', sub: qq.reponse } : { title: qq.ear ? 'Écoute bien' : 'Regarde la frise' },
+  });
+  const replay = () => {
+    const r = $rhythm.get();
+    if (q?.rythme && r) playRhythm(r);
+    else playScene($scene.get());
+  };
+
   useEffect(() => {
     if (tab !== 'jouer') return;
-    if (phase === 'question' && q) $scene.set(sceneFor(q, i, answer !== null, hint));
-    else $scene.set({ id: `${lesson}-quiz-${phase}`, notes: [], caption: { title: phase === 'fin' ? `Score : ${score}/${total}` : 'Prêt pour le quiz ?', sub: phase === 'fin' ? undefined : `${nbOreille} questions à l’oreille, ${nbOeil} à l’œil` } });
+    if (phase === 'question' && q?.rythme) $rhythm.set(rhythmFor(q, i, answer !== null));
+    else if (phase === 'question' && q) $scene.set(sceneFor(q, i, answer !== null, hint));
+    else {
+      const caption = { title: phase === 'fin' ? `Score : ${score}/${total}` : 'Prêt pour le quiz ?', sub: phase === 'fin' ? undefined : `${nbOreille} questions à l’oreille, ${nbOeil} à l’œil` };
+      if (rythmique) $rhythm.set({ id: `${lesson}-quiz-${phase}`, rows: [], caption });
+      else $scene.set({ id: `${lesson}-quiz-${phase}`, notes: [], caption });
+    }
   }, [tab, phase, i, answer, hint]);
 
   const showQuestion = (qs: typeof list, k: number) => {
     const qq = qs[k];
+    if (qq.rythme) {
+      const r = rhythmFor(qq, k, false);
+      $rhythm.set(r);
+      if (qq.ear) setTimeout(() => playRhythm(r), 60);
+      return;
+    }
     const sc = sceneFor(qq, k, false, false);
     $scene.set(sc);
     if (qq.ear) setTimeout(() => playScene(sc), 60);
@@ -126,7 +158,9 @@ export default function Quiz({ lesson, oreille, oeil, nbOreille = 3, nbOeil = 2 
     return (
       <div className="quiz">
         <p>
-          Le quiz a {total} questions. Pour {nbOreille} d’entre elles, les vues sont cachées et tu réponds à l’oreille. Pour les {nbOeil} autres, tu réponds en lisant une seule vue.
+          {rythmique
+            ? `Le quiz a ${total} questions. Pour ${nbOreille} d’entre elles, la frise est cachée et tu réponds à l’oreille. Pour les ${nbOeil} autres, tu réponds en lisant la frise.`
+            : `Le quiz a ${total} questions. Pour ${nbOreille} d’entre elles, les vues sont cachées et tu réponds à l’oreille. Pour les ${nbOeil} autres, tu réponds en lisant une seule vue.`}
         </p>
         <p className="muted">
           Avec {QUIZ_PASS} bonnes réponses sur {total}, la leçon est validée.{best > 0 && ` Ton meilleur score : ${best}/${total}.`}
@@ -157,12 +191,12 @@ export default function Quiz({ lesson, oreille, oeil, nbOreille = 3, nbOeil = 2 
   return (
     <div className="quiz">
       <p className="step-count">
-        Question {i + 1} sur {list.length} · {q.ear ? 'à l’oreille' : `à l’œil (${(q.montrer ?? []).map((v) => VIEW_FR[v]).join(', ')})`}
+        Question {i + 1} sur {list.length} · {q.ear ? 'à l’oreille' : `à l’œil (${q.rythme ? 'frise' : (q.montrer ?? []).map((v) => VIEW_FR[v]).join(', ')})`}
       </p>
       <h3 className="quiz-question">{q.question}</h3>
       <div className="quiz-tools">
         {q.ear && (
-          <button type="button" className="btn" onClick={() => playScene($scene.get())}>
+          <button type="button" className="btn" onClick={replay}>
             ▶ Réécouter
           </button>
         )}

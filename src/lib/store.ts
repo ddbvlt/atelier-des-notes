@@ -32,3 +32,17 @@ export function setNoteHandler(owner: string, fn: NoteHandler | null) {
   if (fn) $noteHandler.set({ owner, fn });
   else if (cur?.owner === owner) $noteHandler.set(null);
 }
+
+import type { RhythmSpec } from './rythme';
+
+/** Ce que montre la frise du rythme (leçons de rythme). */
+export const $rhythm = atom<RhythmSpec | null>(null);
+
+/** Position de lecture sur la frise : ligne et temps (null = à l'arrêt). */
+export const $rhythmPos = atom<{ row: number; beat: number } | null>(null);
+
+/** Tapes de l'élève posées sur la frise : position en temps, et si elles tombent avec la pulsation. */
+export const $taps = atom<{ beat: number; ok: boolean }[]>([]);
+
+/** Qui reçoit une tape faite sur la frise (un atelier). */
+export const $tapHandler = atom<(() => void) | null>(null);

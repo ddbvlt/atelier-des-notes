@@ -65,10 +65,13 @@ src/
     Scene.tsx             ← les 4 vues + Écouter / Arrêter / MIDI + lecture du contenu
     Clock.tsx Staff.tsx Keyboard.tsx PianoRoll.tsx
     Stepper.tsx           ← onglet Découvrir
-    LabDemiTons.tsx LabIntervalles.tsx LabTriades.tsx  ← ateliers et défis
+    LabDemiTons.tsx LabIntervalles.tsx LabTriades.tsx LabPortee.tsx LabClavier.tsx LabPulsation.tsx  ← ateliers et défis
+    RhythmStage.tsx rythme-audio.ts  ← la frise des leçons de rythme et son lecteur (métronome)
     Quiz.tsx              ← onglet À toi de jouer
     audio.ts midi.ts      ← son (Tone.js + synthé de secours) et export MIDI
     lecteur/              ← le lecteur MIDI (Lecteur, Roll, MiniClock, engine, couleurs)
+  lib/clavier.ts          ← se repérer sur le clavier, numéros d’octave (testé)
+  lib/rythme.ts           ← pulsation, tempo, temps forts, lecture des tapes (testé)
   lib/smf.ts              ← lire et écrire un fichier MIDI (testé)
   lib/harmonie.ts         ← tonalité, accords, chiffres romains, rôle des notes (testé)
   lib/exemples-midi.ts    ← les morceaux d’exemple du lecteur

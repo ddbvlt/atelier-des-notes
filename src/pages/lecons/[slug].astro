@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Scene from '../../components/Scene';
+import RhythmStage from '../../components/RhythmStage';
 import LessonProgress from '../../components/LessonProgress';
 import Decouvrir from '../../components/lesson/Decouvrir.astro';
 import Experimenter from '../../components/lesson/Experimenter.astro';
@@ -38,7 +39,11 @@ const tabs = [
     </div>
 
     <div class="lesson-scene">
-      <Scene client:load slug={d.slug} legend={d.legend} mainView={d.mainView} readingMode={d.readingMode} />
+      {d.stage === 'rythme' ? (
+        <RhythmStage client:load />
+      ) : (
+        <Scene client:load slug={d.slug} legend={d.legend} mainView={d.mainView} readingMode={d.readingMode} />
+      )}
     </div>
 
     <div class="lesson-body">

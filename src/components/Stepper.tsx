@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
-import { $activeTab, $scene } from '../lib/store';
+import { $activeTab, $rhythm, $scene } from '../lib/store';
+import type { RhythmRow } from '../lib/rythme';
+import { playRhythm } from './rythme-audio';
 import { sceneFromSpec, type Clef, type NoteSpec } from '../lib/scene';
 import { initProgress, markStep } from '../lib/progress';
 import { playScene } from './audio';
@@ -11,7 +13,7 @@ export interface Etape {
   titre: string;
   texte: string;
   /** [note, rôle, début en temps, durée en temps] */
-  notes: NoteSpec[];
+  notes?: NoteSpec[];
   /** Texte imposé pour la lecture au-dessus des vues. */
   lecture?: { titre: string; sous?: string };
   /** Vue à montrer sur mobile pour cette étape : clock, staff, keyboard ou roll (facultatif). */
@@ -20,6 +22,8 @@ export interface Etape {
   comptes?: [string, string][];
   /** Clé de la portée : 'sol' (par défaut), 'fa' ou 'deux' (grande portée). */
   cle?: Clef;
+  /** Leçons de rythme : les lignes de la frise (à la place des notes). */
+  rythme?: RhythmRow[];
 }
 
 interface Props {
@@ -37,8 +41,13 @@ export default function Stepper({ lesson, etapes }: Props) {
 
   useEffect(() => {
     if (tab !== 'decouvrir') return;
+    if (step.rythme) {
+      $rhythm.set({ id: `${lesson}-etape-${i}`, rows: step.rythme, caption: step.lecture ? { title: step.lecture.titre, sub: step.lecture.sous } : undefined });
+      markStep(lesson, i, etapes.length);
+      return;
+    }
     $scene.set(
-      sceneFromSpec(`${lesson}-etape-${i}`, step.notes, {
+      sceneFromSpec(`${lesson}-etape-${i}`, step.notes ?? [], {
         caption: step.lecture ? { title: step.lecture.titre, sub: step.lecture.sous } : undefined,
         focus: step.vue ?? 'main',
         clef: step.cle,
@@ -51,7 +60,12 @@ export default function Stepper({ lesson, etapes }: Props) {
     const next = Math.max(0, Math.min(etapes.length - 1, n));
     setI(next);
     // Un geste de l'utilisateur : on peut jouer tout de suite la nouvelle scène.
-    setTimeout(() => playScene($scene.get()), 30);
+    setTimeout(replay, 30);
+  };
+  const replay = () => {
+    const r = $rhythm.get();
+    if (etapes.some((e) => e.rythme) && r) playRhythm(r);
+    else playScene($scene.get());
   };
 
   return (
@@ -89,7 +103,7 @@ export default function Stepper({ lesson, etapes }: Props) {
         <button type="button" className="btn" onClick={() => go(i - 1)} disabled={i === 0}>
           ← Précédente
         </button>
-        <button type="button" className="btn" onClick={() => playScene($scene.get())}>
+        <button type="button" className="btn" onClick={replay}>
           ▶ Réécouter
         </button>
         <button type="button" className="btn btn-primary" onClick={() => go(i + 1)} disabled={i === etapes.length - 1}>

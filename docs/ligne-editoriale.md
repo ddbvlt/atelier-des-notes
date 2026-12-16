@@ -83,6 +83,7 @@ Chaque phrase qui décrit une écriture, un nombre de demi-tons ou un nom de not
 - **Le texte parle de ce qui est affiché.** Si une étape dit « sur l’horloge… », l’horloge doit montrer ce qui est décrit.
 - **Sur téléphone, une seule vue est affichée à la fois**, collée en haut de l’écran au-dessus du texte. Chaque leçon choisit sa vue principale (`mainView`) : celle qui explique le mieux la notion. Une étape qui parle d’une autre vue la demande avec `vue` (par exemple `vue: 'staff'` quand le texte dit « seule la portée montre la différence »).
 - **Dans le quiz**, une question « à l’œil » montre une seule vue ; les vues voilées sont cachées aussi aux lecteurs d’écran, et la lecture ne donne pas la réponse.
+- **Les leçons de rythme ont leur propre scène, la frise** (`stage: rythme` dans l’en-tête) : chaque point est un temps posé sur une échelle en secondes, les temps forts en corail, la mélodie en violet au-dessus, les tapes de l’élève en vert. Une étape donne ses lignes avec `rythme` à la place de `notes`.
 - **La scène garde ses quatre vues.** Une représentation propre à une notion (figure, outil d’atelier, fiche mémo) se place ailleurs : voir [`representations.md`](representations.md), qui recense aussi les idées pour les leçons à venir.
 - **Les couleurs gardent leur rôle** dans tout le site : corail pour la fondamentale, le départ ou la note grave ; violet pour la tierce, l’arrivée ou la note aiguë ; vert pour la quinte ; gris pour les notes neutres.
 
@@ -97,10 +98,11 @@ Les numéros sont ceux du plan du cursus, dans l’ordre où on lit les leçons.
 | 1. Un demi-ton à la fois | horloge (cercle chromatique), gamme chromatique, octave, demi-ton, ton, portée (en une phrase), dièse, bémol, notes enharmoniques |
 | 2. Lire la portée | portée (définition complète : cinq lignes, quatre interlignes), plus haut = plus aigu, clé, clé de sol, clé de fa, note repère d’une clé, lignes supplémentaires, do central, grande portée |
 | 3. Clavier et octaves | groupes de deux et de trois touches noires, place de chaque note sur le clavier, numéro d’octave (do4 = do central, notation internationale ; do3 dans la numérotation française), le numéro change sur do, registre (grave, médium, aigu) |
+| 4. Pulsation et tempo | pulsation, temps (un battement de la pulsation), métronome, tempo, pulsations par minute (BPM), tempo lent ou rapide, temps fort, temps faible |
 | 12. Entendre les tierces | intervalle, nombre d’un intervalle, qualité, tierce, tierce majeure, tierce mineure, interligne, intervalle mélodique, intervalle harmonique, seconde, seconde majeure, seconde mineure, seconde augmentée |
 | 13. Trois notes, un triangle | triade (accord de trois notes), fondamentale, tierce et quinte d’un accord, position fondamentale, accords majeur, mineur, diminué et augmenté, transposer, premier et deuxième renversement |
 
-Pas encore expliqués : la clé d’ut (alto et ténor), la quarte, la quinte en tant qu’intervalle, la qualité « juste », les intervalles diminués, les gammes, les degrés, les armures, le rythme et les mesures.
+Pas encore expliqués : la clé d’ut (alto et ténor), la quarte, la quinte en tant qu’intervalle, la qualité « juste », les intervalles diminués, les gammes, les degrés, les armures, les durées (noire, croche…) et les mesures.
 
 ## Avant de publier une leçon
 
@@ -141,3 +143,4 @@ Les corrections faites depuis la v2 (décembre 2026), et la règle qu’elles on
 | Le cursus devient un plan de 72 leçons en 13 parties, avec la chanson comme premier chemin : degrés et accords, rôle des accords, mélodie, puis une partie « Composer une chanson ». Le jazz, les modes et l’écriture classique viennent ensuite. Les idées générales de *Hooktheory I* (livre commercial) sont reprises et adaptées, sans en copier les textes, les figures ni les exemples (voir [`analyse-hooktheory.md`](analyse-hooktheory.md)). | Avant de publier une leçon |
 | Ajout du lecteur MIDI (`/lecteur/`) : accords en chiffres romains, notes colorées selon la gamme ou l’accord, une phrase qui explique la note de la mélodie. Ajout de la leçon « Improviser sur une grille » (73 leçons), inspirée du cours Learn Music Theory de ThinkSpace (voir [`cursus.md`](cursus.md)). | Avant de publier une leçon |
 | Leçon 3 « Clavier et octaves » : le numéro d’octave est enfin expliqué (do4 dans la notation internationale, do3 en France), ainsi que le désaccord entre logiciels (C3, C4 ou C5 pour le do central). Les numéros sous les do du clavier, affichés depuis la leçon 1, sont annoncés dès l’étape 2 et expliqués à l’étape 5. | 1. Jamais une notion avant sa définition |
+| Leçon 4 « Pulsation et tempo », première leçon de rythme : les quatre vues des notes ne montrent pas le temps qui passe, d’où une scène à part, la frise. Le mot « temps » n’est employé qu’au sens musical (un battement), jamais dans « en même temps » ou « à temps ». Les durées en noires et croches attendent la leçon suivante : la leçon dit « un temps, deux temps ». | 4. Pas de mot à double sens |

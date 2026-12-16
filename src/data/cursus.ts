@@ -40,7 +40,7 @@ export const plan: PlanPart[] = [
     title: 'Le rythme',
     goal: 'Sentir la pulsation et les temps forts, lire les durées : de quoi poser un groove.',
     lessons: [
-      { title: 'Pulsation et tempo', note: 'Taper la pulsation, sentir les temps forts.', omt: ['1.09'], autres: ['Ableton : Beats', 'Hooktheory I, ch. 3'] },
+      { slug: 'pulsation', title: 'Pulsation et tempo', note: 'Taper la pulsation, sentir les temps forts.', omt: ['1.09'], autres: ['Ableton : Beats', 'Hooktheory I, ch. 3'] },
       { title: 'Les durées', note: 'Ronde, blanche, noire, croche, et leurs silences.', omt: ['1.08'] },
       { title: 'Mesures à deux, trois et quatre temps', note: 'Lire 2/4, 3/4, 4/4, et trouver les temps forts.', omt: ['1.09'], autres: ['Hooktheory I, ch. 3'] },
       { title: 'Rythmes de batterie', note: 'Grosse caisse, caisse claire, charleston : le groove.', omt: ['7.02'], autres: ['Ableton : Beats'] },

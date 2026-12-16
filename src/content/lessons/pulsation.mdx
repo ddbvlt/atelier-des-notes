@@ -1,0 +1,197 @@
+---
+title: Pulsation et tempo
+slug: pulsation
+duration: 6 min
+kicker: "Le battement de la musique"
+intro: "Sous presque toute musique bat une pulsation régulière, celle sur laquelle on tape du pied. Sa vitesse, le tempo, se compte en pulsations par minute."
+takeaway: "La pulsation est le battement régulier de la musique, et chacun de ses battements est un temps. Le tempo est sa vitesse, en pulsations par minute : 60 = un temps par seconde, 120 = deux. Certains temps reviennent plus forts que les autres : ce sont les temps forts."
+legend: [Temps fort, Mélodie]
+steps: 7
+stage: rythme                    # la frise du rythme à la place des quatre vues
+resources:
+  - title: Ableton Learning Music — Composition de rythmes
+    url: https://learningmusic.ableton.com/fr/make-beats/make-beats.html
+    note: construire un rythme sur une grille, sans théorie (français)
+  - title: musictheory.net — Measures and Time Signature
+    url: https://www.musictheory.net/lessons/12
+    note: la pulsation et les temps, en une page animée (anglais)
+  - title: teoria — Exercices
+    url: https://www.teoria.com/fr/exercices/index.php
+    note: exercices de rythme et d’oreille, en français
+source:
+  title: Simple Meter and Time Signatures
+  url: https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/01%3A_Fundamentals/1.09%3A_Simple_Meter_and_Time_Signatures
+---
+{/*
+  Leçon de rythme : chaque étape donne `rythme`, les lignes de la frise.
+  Une ligne : { bpm, beats, accent?, notes?, clic? }. Les notes sont [note, début en temps, durée en temps].
+*/}
+import Stepper from '../../components/Stepper.tsx';
+import LabPulsation from '../../components/LabPulsation.tsx';
+import Quiz from '../../components/Quiz.tsx';
+import { AU_CLAIR, allure } from '../../lib/rythme';
+
+export const debut = AU_CLAIR.filter(([, start]) => start < 8);
+
+export const etapes = [
+  {
+    titre: 'La pulsation',
+    texte: `Écoute *Au clair de la lune* et tape du pied, ou des mains, en suivant la musique. Tes tapes reviennent régulièrement, comme les battements d’un cœur.
+
+Ce battement régulier qui porte la musique s’appelle la **pulsation**. Chacun de ses battements est un **temps**. Sur la frise, chaque point est un temps, et la mélodie est posée au-dessus.`,
+    rythme: [{ bpm: 100, beats: 16, notes: AU_CLAIR }],
+    lecture: { titre: 'Au clair de la lune', sous: 'la mélodie, et un clic sur chaque temps' },
+  },
+  {
+    titre: 'Des temps réguliers',
+    texte: `Voici la pulsation seule, sans la mélodie. Les points de la frise sont tous à la même distance les uns des autres : chaque temps dure exactement aussi longtemps que le précédent.
+
+Ce clic régulier est celui d’un **métronome**, un appareil ou une application qui fait entendre la pulsation. On s’en sert pour s’entraîner à jouer régulièrement.`,
+    rythme: [{ bpm: 100, beats: 8 }],
+    lecture: { titre: 'Le métronome', sous: 'huit temps, tous de la même durée' },
+  },
+  {
+    titre: 'Des notes plus longues qu’un temps',
+    texte: `La mélodie ne suit pas la pulsation note pour note. Au début, chaque note dure un temps : do, do, do, ré. Ensuite, mi et ré durent chacun deux temps : pendant qu’ils sonnent, la pulsation continue, et un clic tombe au milieu de la note.
+
+À la fin de la phrase, le dernier do dure quatre temps. Regarde sur la frise : sa barre couvre quatre points.`,
+    rythme: [{ bpm: 100, beats: 16, notes: AU_CLAIR }],
+    lecture: { titre: 'Un, deux ou quatre temps', sous: 'la pulsation continue sous les notes longues' },
+  },
+  {
+    titre: 'Le tempo',
+    texte: `La vitesse de la pulsation s’appelle le **tempo**. Écoute le début de la chanson deux fois : d’abord lentement, puis deux fois plus vite.
+
+La mélodie ne change pas. Ce sont les mêmes notes, et chacune dure le même nombre de temps. Seul le tempo change. Sur la frise, les temps de la deuxième ligne sont deux fois plus serrés : il en tient deux dans chaque seconde.`,
+    rythme: [
+      { bpm: 60, beats: 8, notes: debut },
+      { bpm: 120, beats: 8, notes: debut },
+    ],
+    lecture: { titre: 'Lent, puis deux fois plus vite', sous: 'la même mélodie à deux tempos' },
+  },
+  {
+    titre: 'Compter le tempo',
+    texte: `On donne le tempo en nombre de temps par minute, qu’on appelle **pulsations par minute**. Les logiciels de musique écrivent BPM, de l’anglais *beats per minute*. À 60 pulsations par minute, il y a un temps par seconde, comme la trotteuse d’une montre. À 120, il y en a deux par seconde. À 90, il y en a trois toutes les deux secondes. Les trois lignes de la frise durent chacune quatre secondes.
+
+En dessous de 80 pulsations par minute environ, le tempo paraît lent. Au-dessus de 120, il paraît rapide. Sur une partition, le tempo est souvent écrit en chiffres, ou par un mot italien comme *Adagio* (lent) ou *Allegro* (vif).`,
+    rythme: [
+      { bpm: 60, beats: 4 },
+      { bpm: 90, beats: 6 },
+      { bpm: 120, beats: 8 },
+    ],
+    lecture: { titre: '60, 90, 120', sous: 'quatre secondes à trois tempos' },
+  },
+  {
+    titre: 'Les temps forts',
+    texte: `Écoute ces deux lignes de clics. Certains temps sonnent plus fort que les autres : ce sont les **temps forts**. Les autres s’appellent les temps faibles.
+
+Dans la première ligne, un temps fort revient tous les deux temps : un, deux, un, deux. Dans la deuxième ligne, il revient tous les trois temps : un, deux, trois, un, deux, trois. Les deux lignes ont le même tempo, mais elles ne se balancent pas de la même façon.`,
+    rythme: [
+      { bpm: 100, beats: 8, accent: 2 },
+      { bpm: 100, beats: 9, accent: 3 },
+    ],
+    lecture: { titre: 'Par deux, puis par trois', sous: 'un temps fort tous les deux, puis tous les trois temps' },
+  },
+  {
+    titre: 'Les temps forts de la chanson',
+    texte: `Dans *Au clair de la lune*, un temps fort revient tous les quatre temps. Écoute où il tombe : sur le premier do, sur le mi long, sur le do qui recommence la phrase, puis sur le do final.
+
+Les notes importantes, celles qui commencent un groupe ou qui durent longtemps, tombent souvent sur un temps fort. Ces groupes de deux, trois ou quatre temps sont le sujet de la leçon « Mesures à deux, trois et quatre temps ».`,
+    rythme: [{ bpm: 100, beats: 16, notes: AU_CLAIR, accent: 4 }],
+    lecture: { titre: 'Un temps fort tous les quatre temps', sous: 'sur do, mi, do et do' },
+  },
+];
+
+export const comparer = (a, b) => ({
+  rythme: [
+    { bpm: a, beats: 8, notes: debut },
+    { bpm: b, beats: 8, notes: debut },
+  ],
+  question: 'Écoute les deux extraits. Le deuxième est-il plus rapide ou plus lent que le premier ?',
+  choix: ['Plus rapide', 'Plus lent'],
+  reponse: b > a ? 'Plus rapide' : 'Plus lent',
+  explication: `Le premier extrait est à ${a} pulsations par minute, le deuxième à ${b}. Ses temps sont plus ${b > a ? 'serrés' : 'espacés'} : il est plus ${b > a ? 'rapide' : 'lent'}.`,
+});
+
+export const parCombien = (n, bpm, oeil) => ({
+  rythme: [{ bpm, beats: n * 4, accent: n }],
+  question: oeil
+    ? 'Sur cette frise, tous les combien de temps revient un temps fort ?'
+    : 'Écoute ces clics. Les temps forts reviennent-ils tous les deux temps ou tous les trois temps ?',
+  choix: oeil ? ['Tous les deux temps', 'Tous les trois temps', 'Tous les quatre temps'] : ['Tous les deux temps', 'Tous les trois temps'],
+  reponse: `Tous les ${['', '', 'deux', 'trois', 'quatre'][n]} temps`,
+  explication: oeil
+    ? `Un point corail sur ${['', '', 'deux', 'trois', 'quatre'][n]} : on compte ${['un, deux', 'un, deux, trois', 'un, deux, trois, quatre'][n - 2]}, puis le temps fort revient.`
+    : `On entend ${['un, deux', 'un, deux, trois'][n - 2]}, puis le clic fort revient.`,
+});
+
+export const lentOuRapide = (bpm) => ({
+  rythme: [{ bpm, beats: 8, notes: debut }],
+  question: 'Écoute cet extrait. Son tempo est-il plutôt lent ou plutôt rapide ?',
+  choix: ['Plutôt lent', 'Plutôt rapide'],
+  reponse: bpm < 100 ? 'Plutôt lent' : 'Plutôt rapide',
+  explication: `Il est à ${bpm} pulsations par minute : un tempo ${allure(bpm)}${bpm < 100 ? ', moins de 80' : ', plus de 120'}.`,
+});
+
+export const lePlusRapide = (haut, bas) => ({
+  rythme: [
+    { bpm: haut, beats: Math.round((haut * 4) / 60) },
+    { bpm: bas, beats: Math.round((bas * 4) / 60) },
+  ],
+  cacherTempo: true,
+  question: 'Sur cette frise, quelle ligne a le tempo le plus rapide ?',
+  choix: ['Celle du haut', 'Celle du bas'],
+  reponse: haut > bas ? 'Celle du haut' : 'Celle du bas',
+  explication: `Les temps de la ligne du ${haut > bas ? 'haut' : 'bas'} sont plus serrés : il y en a plus dans chaque seconde (${Math.max(haut, bas)} pulsations par minute contre ${Math.min(haut, bas)}).`,
+});
+
+export const combienParMinute = (bpm) => ({
+  rythme: [{ bpm, beats: Math.round((bpm * 4) / 60) }],
+  cacherTempo: true,
+  question: 'Sur cette frise, quel est le tempo, en pulsations par minute ? Aide-toi des secondes écrites en bas.',
+  choix: ['60', '90', '120', '180'],
+  reponse: String(bpm),
+  explication: {
+    60: 'Il y a un temps par seconde, donc 60 temps dans une minute.',
+    90: 'Il y a trois temps toutes les deux secondes, soit un temps et demi par seconde : 1,5 × 60 = 90.',
+    120: 'Il y a deux temps par seconde : 2 × 60 = 120.',
+    180: 'Il y a trois temps par seconde : 3 × 60 = 180.',
+  }[bpm],
+});
+
+export const oreille = [
+  comparer(80, 120),
+  comparer(120, 80),
+  comparer(132, 88),
+  comparer(70, 105),
+  parCombien(2, 96, false),
+  parCombien(3, 96, false),
+  parCombien(3, 120, false),
+  lentOuRapide(60),
+  lentOuRapide(144),
+  lentOuRapide(66),
+  lentOuRapide(132),
+];
+
+export const oeil = [
+  lePlusRapide(60, 120),
+  lePlusRapide(120, 90),
+  combienParMinute(60),
+  combienParMinute(90),
+  combienParMinute(120),
+  parCombien(3, 100, true),
+  parCombien(4, 100, true),
+  parCombien(2, 100, true),
+];
+
+<Decouvrir>
+  <Stepper client:load lesson="pulsation" etapes={etapes} />
+</Decouvrir>
+
+<Experimenter>
+  <LabPulsation client:visible />
+</Experimenter>
+
+<AToi>
+  <Quiz client:visible lesson="pulsation" oreille={oreille} oeil={oeil} nbOreille={3} nbOeil={2} />
+</AToi>
