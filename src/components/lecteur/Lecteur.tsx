@@ -114,8 +114,23 @@ export default function Lecteur() {
     }
   };
   const seek = (t: number) => {
+    t = Math.max(0, Math.min(t, song.duration));
     engine.current?.seek(t);
     setPos(t);
+  };
+  // Pendant un glissement sur la grille, le son s'arrête et reprend au lâcher,
+  // sans changer le bouton lecture / pause.
+  const scrubResume = useRef(false);
+  const scrub = (active: boolean) => {
+    const e = engine.current;
+    if (!e) return;
+    if (active) {
+      scrubResume.current = e.playing;
+      if (e.playing) e.pause();
+    } else if (scrubResume.current) {
+      scrubResume.current = false;
+      e.play();
+    }
   };
   const barStart = (bar: number) => song.beats[Math.max(0, Math.min(bar * song.beatsPerBar, song.beats.length - 1))] ?? 0;
   const currentBar = Math.floor(beatIndexAt(song.beats, pos) / song.beatsPerBar);
@@ -278,7 +293,7 @@ export default function Lecteur() {
 
       <div className="lecteur-main">
         <div className="lecteur-stage" ref={stageRef}>
-          {stageW > 0 && <Roll song={song} an={an} mode={mode} pos={pos} width={stageW} height={height} zoom={zoom} hidden={hidden} lanes={lanes} onSeek={seek} />}
+          {stageW > 0 && <Roll song={song} an={an} mode={mode} pos={pos} width={stageW} height={height} zoom={zoom} hidden={hidden} lanes={lanes} onSeek={seek} onScrub={scrub} />}
         </div>
 
         <aside className="lecteur-now" aria-label="Ce qui sonne maintenant">

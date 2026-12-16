@@ -1313,8 +1313,14 @@ main {
 }
 .lecteur-roll {
   display: block;
-  cursor: pointer;
+  cursor: grab;
   user-select: none;
+  -webkit-user-select: none;
+  /* Le glissement horizontal fait défiler la musique ; le vertical fait défiler la page. */
+  touch-action: pan-y;
+}
+.lecteur-roll:active {
+  cursor: grabbing;
 }
 .lecteur-roll .roman {
   font-family: var(--serif);

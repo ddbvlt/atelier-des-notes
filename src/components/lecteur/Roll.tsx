@@ -2,7 +2,7 @@
  * Piano roll défilant du lecteur : ruban d'accords en haut, notes au milieu,
  * courbe de tension de la mélodie en bas. La tête de lecture reste fixe, la musique défile.
  */
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { chordName, chordPcs, fonctionOf, readMelodyNote, romanOf, scaleOf, type Analysis } from '../../lib/harmonie';
 import { isBlackKey, mod } from '../../lib/music';
 import type { Song } from '../../lib/smf';
@@ -22,6 +22,8 @@ interface Props {
   /** Surligne les lignes des notes de la gamme et, plus fort, celles de l'accord du moment. */
   lanes: boolean;
   onSeek: (t: number) => void;
+  /** Début et fin d'un glissement du doigt (ou de la souris) sur la grille. */
+  onScrub?: (active: boolean) => void;
 }
 
 const KEYS_W = 34;
@@ -29,7 +31,7 @@ const RIBBON_H = 46;
 const TENSION_H = 34;
 const HEAD = 0.28; // position de la tête de lecture, en fraction de la largeur
 
-export default function Roll({ song, an, mode, pos, width, height, zoom, hidden, lanes, onSeek }: Props) {
+export default function Roll({ song, an, mode, pos, width, height, zoom, hidden, lanes, onSeek, onScrub }: Props) {
   const rollW = Math.max(100, width - KEYS_W);
   const notesH = Math.max(80, height - RIBBON_H - TENSION_H);
   const t0 = pos - (HEAD * rollW) / zoom;
@@ -80,7 +82,35 @@ export default function Roll({ song, an, mode, pos, width, height, zoom, hidden,
     );
   }
 
-  const seek = (e: React.PointerEvent<SVGSVGElement>) => {
+  // Toucher sans bouger : on va à l'endroit touché.
+  // Glisser : la musique suit le doigt, comme une bande qu'on fait défiler.
+  const drag = useRef<{ id: number; x0: number; pos0: number; scale: number; moved: boolean } | null>(null);
+  const onDown = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (e.button !== 0) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { id: e.pointerId, x0: e.clientX, pos0: pos, scale: width / r.width, moved: false };
+  };
+  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x0;
+    if (!d.moved) {
+      if (Math.abs(dx) < 6) return;
+      d.moved = true;
+      onScrub?.(true);
+    }
+    onSeek(Math.max(0, d.pos0 - (dx * d.scale) / zoom));
+  };
+  const onUp = (e: React.PointerEvent<SVGSVGElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    if (d.moved) {
+      onScrub?.(false);
+      return;
+    }
+    if (e.type === 'pointercancel') return;
     const r = e.currentTarget.getBoundingClientRect();
     const px = ((e.clientX - r.left) / r.width) * width;
     if (px < KEYS_W) return;
@@ -95,9 +125,12 @@ export default function Roll({ song, an, mode, pos, width, height, zoom, hidden,
       viewBox={`0 0 ${width} ${height}`}
       width={width}
       height={height}
-      onPointerDown={seek}
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={onUp}
+      onPointerCancel={onUp}
       role="img"
-      aria-label="Piano roll du morceau. Touche ou clique pour aller à un endroit."
+      aria-label="Piano roll du morceau. Touche un endroit pour y aller, ou fais glisser pour avancer et reculer."
     >
       <rect x={0} y={0} width={width} height={height} fill={PAPER} />
       {lanes ? (

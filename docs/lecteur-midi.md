@@ -18,7 +18,7 @@ De haut en bas :
    - À gauche, un **clavier vertical** dont les touches s’allument quand elles sonnent.
    - La **mélodie** est en couleur pleine, l’accompagnement en clair.
    - Une **ligne de tension** en bas : une barre plus haute quand la mélodie joue une note hors de l’accord, encore plus haute sur un temps fort.
-   - Toucher ou cliquer le piano roll déplace la lecture à cet endroit.
+   - Toucher ou cliquer le piano roll déplace la lecture à cet endroit. Faire glisser le doigt (ou la souris) fait défiler la musique, aussi souplement qu’avec la barre de position : vers la gauche on avance, vers la droite on recule. Pendant le glissement le son se coupe, et la lecture reprend au lâcher. Un glissement vertical fait toujours défiler la page.
 5. **Le panneau « maintenant »** : l’accord du moment en grand (chiffre romain, nom français et anglais, fonction), une petite horloge des 12 notes avec la tonique en haut, la gamme et l’accord dessinés, et une **phrase** qui explique la note de la mélodie :
    « Mi : tierce de Do. Note stable, sur un temps fort. »
    « Ré : n’est pas dans Do. Note instable, sur un temps moyen : elle crée une tension, qui se résout sur do. »
