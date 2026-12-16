@@ -94,7 +94,7 @@ Le cours de ThinkSpace suit un ordre classique pour les fondamentaux (hauteurs, 
 
 ## Les leçons déjà publiées
 
-Les quatre premières leçons ont été écrites avant ce plan. Elles y trouvent leur place : 1 (demi-tons), 2 (portée), 12 (tierces) et 13 (triades). Elles restent accessibles dans l’ordre où elles ont été écrites : chacune n’utilise que des notions vues dans les précédentes (voir la [ligne éditoriale](ligne-editoriale.md#notions-déjà-expliquées)). Quand une leçon du plan est écrite plus tard, vérifie qu’elle ne suppose rien qui n’ait été expliqué avant elle.
+Les quatre premières leçons ont été écrites avant ce plan. Elles y trouvent leur place : 1 (demi-tons), 2 (portée), 12 (tierces) et 13 (triades). La leçon 3 (clavier et octaves) est la première écrite d’après le plan. Elles restent accessibles dans l’ordre où elles ont été écrites : chacune n’utilise que des notions vues dans les précédentes (voir la [ligne éditoriale](ligne-editoriale.md#notions-déjà-expliquées)). Quand une leçon du plan est écrite plus tard, vérifie qu’elle ne suppose rien qui n’ait été expliqué avant elle.
 
 ## Ajouter ou déplacer une leçon
 

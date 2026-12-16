@@ -1419,6 +1419,7 @@ main {
   align-items: center;
   gap: 8px 16px;
 }
+.lab-check,
 .lecteur-check {
   display: inline-flex;
   align-items: center;
@@ -1427,6 +1428,7 @@ main {
   font-size: 0.92rem;
   cursor: pointer;
 }
+.lab-check input,
 .lecteur-check input {
   width: 18px;
   height: 18px;

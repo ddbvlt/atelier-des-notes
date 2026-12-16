@@ -33,7 +33,7 @@ export const plan: PlanPart[] = [
     lessons: [
       { slug: 'demi-tons', title: 'Un demi-ton à la fois', note: 'Demi-tons, tons, dièses et bémols.', omt: ['1.05'] },
       { slug: 'portee', title: 'Lire la portée', note: 'Clé de sol, clé de fa, lignes supplémentaires.', omt: ['1.02', '1.03'] },
-      { title: 'Clavier et octaves', note: 'Numéroter les octaves : do3 en France, C4 ailleurs.', omt: ['1.04', '1.06'] },
+      { slug: 'clavier', title: 'Clavier et octaves', note: 'Trouver les notes, numéroter les octaves : do4, ou do3 en France.', omt: ['1.04', '1.06'] },
     ],
   },
   {

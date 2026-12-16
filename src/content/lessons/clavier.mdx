@@ -1,0 +1,197 @@
+---
+title: Clavier et octaves
+slug: clavier
+duration: 6 min
+kicker: "Se repérer sur le clavier"
+intro: "Le clavier répète le même motif de touches d’un bout à l’autre. Une fois qu’on sait y trouver le do, on trouve toutes les notes, et un numéro dit dans quelle octave on joue."
+takeaway: "Le do est juste à gauche de chaque groupe de deux touches noires. Le numéro d’octave change à chaque do : le do central s’appelle do4 dans la notation internationale, et souvent do3 en France."
+legend: [Repère, Note jouée]
+steps: 8
+readingMode: distance            # pas encore de noms d’intervalles dans la lecture
+mainView: keyboard               # vue montrée d’abord sur mobile
+resources:
+  - title: musictheory.net — Keyboard Note Identification
+    url: https://www.musictheory.net/exercises/keyboard
+    note: exercice, trouver le nom des touches (anglais)
+  - title: teoria — Keyboard Notes
+    url: https://www.teoria.com/en/tutorials/reading/16-keyboard.php
+    note: tutoriel illustré (anglais)
+  - title: teoria — Exercices
+    url: https://www.teoria.com/fr/exercices/index.php
+    note: exercices de lecture et d’oreille, en français
+  - title: Open Music Theory — American Standard Pitch Notation
+    url: https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/01%3A_Fundamentals/1.06%3A_American_Standard_Pitch_Notation_%28ASPN%29
+    note: la numérotation des octaves (anglais)
+source:
+  title: The Keyboard and the Grand Staff
+  url: https://human.libretexts.org/Bookshelves/Music/Music_Theory/Open_Music_Theory_2e_%28Gotham_et_al.%29/01%3A_Fundamentals/1.04%3A_The_Keyboard_and_the_Grand_Staff
+---
+{/*
+  Notes : [note, rôle, début, durée]. Rôle 0 = repère (corail), 1 = note jouée (violet), 3 = gris.
+  `cle` choisit la portée : 'sol' (par défaut), 'fa' ou 'deux' (grande portée).
+*/}
+import Stepper from '../../components/Stepper.tsx';
+import LabClavier from '../../components/LabClavier.tsx';
+import Quiz from '../../components/Quiz.tsx';
+import { capitalize, midiOf, noteLabel, noteName, parseNote } from '../../lib/music';
+import { labelFrancais } from '../../lib/clavier';
+
+export const etapes = [
+  {
+    titre: 'Deux touches noires, puis trois',
+    texte: `Regarde les touches noires du clavier. Elles ne sont pas réparties au hasard : elles vont par groupes de deux, puis de trois, puis de nouveau deux, puis trois, et ainsi de suite d’un bout à l’autre du clavier.
+
+Écoute les deux touches noires du premier groupe, puis les trois du groupe suivant. Ce motif sert de repère : c’est grâce à lui qu’on trouve une note sans avoir à compter toutes les touches depuis le bord.`,
+    notes: [['C#4', 0, 0, 1], ['D#4', 0, 1, 1], ['F#4', 1, 2, 1], ['G#4', 1, 3, 1], ['A#4', 1, 4, 2]],
+    lecture: { titre: 'Deux touches noires, puis trois', sous: 'un motif qui se répète tout le long du clavier' },
+  },
+  {
+    titre: 'Trouver le do',
+    texte: `Le **do** est la touche blanche placée juste à gauche d’un groupe de deux touches noires. Le clavier de la scène a deux groupes de deux : il a donc deux do. Écoute-les.
+
+Ils portent le même nom, mais le second est plus aigu. Les petits numéros écrits sous les do du clavier servent justement à les distinguer : on y vient à l’étape 5.`,
+    notes: [['C4', 0, 0, 2], ['C5', 0, 2, 2]],
+    lecture: { titre: 'Do, puis le do suivant', sous: 'juste à gauche de chaque groupe de deux touches noires' },
+  },
+  {
+    titre: 'Les touches blanches',
+    texte: `À partir du do, les touches blanches portent les noms ré, mi, fa, sol, la, si. Ré est entre les deux touches noires du groupe, et mi juste après. Fa est juste à gauche du groupe de trois, puis viennent sol, la et si. Après si, on retrouve un do.
+
+Entre mi et fa, et entre si et do, il n’y a pas de touche noire. Comme on l’a vu dans la première leçon, ces notes sont à un demi-ton l’une de l’autre.`,
+    notes: ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4'].map((n, i) => [n, i === 0 ? 0 : 1, i * 0.5, 0.5]).concat([['C5', 0, 3.5, 1.5]]),
+    lecture: { titre: 'Do, ré, mi, fa, sol, la, si, do', sous: 'les touches blanches, à partir du do' },
+  },
+  {
+    titre: 'Le même nom, une octave plus haut',
+    texte: `On l’a vu dans la première leçon : douze demi-tons plus haut, on retrouve une note du même nom, une octave plus haut. Sur le clavier, elle occupe la même place dans le motif des touches noires, sept touches blanches plus à droite.
+
+Écoute ce la et le la suivant, puis les deux ensemble. Les deux sons se fondent presque en un seul, c’est pour cela qu’on leur donne le même nom. Sur l’horloge, ils tombent à la même heure : l’horloge montre le nom des notes, pas leur octave.`,
+    notes: [['A4', 0, 0, 1], ['A5', 1, 1, 1], ['A4', 0, 2, 2], ['A5', 1, 2, 2]],
+    lecture: { titre: 'La, puis le la suivant', sous: '12 demi-tons, le même nom' },
+  },
+  {
+    titre: 'Numéroter les octaves',
+    texte: `Pour dire de quel do ou de quel la on parle, on ajoute au nom un **numéro d’octave**. Chaque numéro commence sur un do et vaut jusqu’au si suivant.
+
+Dans la notation internationale, le do central de la leçon « Lire la portée » s’appelle do4 (C4 en anglais). Les notes au-dessus s’appellent ré4, mi4, et ainsi de suite jusqu’à si4. Le do suivant s’appelle do5. Un piano a 88 touches : la plus grave est la0, la plus aiguë do8.`,
+    notes: ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4'].map((n, i) => [n, i === 0 ? 0 : 1, i * 0.5, 0.5]).concat([['C5', 0, 3.5, 1.5]]),
+    lecture: { titre: 'De do4 à si4, puis do5', sous: 'le numéro change sur le do' },
+  },
+  {
+    titre: 'Le numéro change sur le do',
+    texte: `Le passage d’un numéro au suivant se fait toujours entre si et do. Écoute si3, puis do4 : ces deux notes sont voisines, à un demi-ton l’une de l’autre, et pourtant elles n’ont pas le même numéro.
+
+À l’inverse, do4 et si4 ont le même numéro alors qu’il manque un seul demi-ton pour qu’elles soient à une octave l’une de l’autre. Pour trouver le numéro d’une note, cherche le do juste en dessous d’elle : il donne le numéro.`,
+    notes: [['B3', 1, 0, 1], ['C4', 0, 1, 1], ['B4', 1, 2, 2]],
+    lecture: { titre: 'Si3, do4, si4', sous: 'le numéro suit le do placé juste en dessous' },
+  },
+  {
+    titre: 'Grave, médium, aigu',
+    cle: 'deux',
+    texte: `Une zone de hauteurs s’appelle un **registre**. On parle du registre grave, à gauche du clavier, du médium autour du do central, et de l’aigu, à droite.
+
+Écoute do, mi, sol dans le grave (do3, mi3, sol3), puis les mêmes notes deux octaves plus haut (do5, mi5, sol5). La mélodie garde ses noms de notes, seuls les numéros changent. Sur la grande portée, la première s’écrit en clé de fa et la seconde en clé de sol.`,
+    notes: [['C3', 0, 0, 1], ['E3', 0, 1, 1], ['G3', 0, 2, 1], ['C5', 1, 3, 1], ['E5', 1, 4, 1], ['G5', 1, 5, 2]],
+    lecture: { titre: 'Do, mi, sol, dans le grave puis dans l’aigu', sous: 'mêmes noms, numéros différents' },
+  },
+  {
+    titre: 'Do3 ou do4 ?',
+    vue: 'staff',
+    cle: 'deux',
+    texte: `En France, dans les conservatoires et les manuels de solfège, on numérote souvent les octaves autrement, avec un numéro de moins : le do central y est appelé do3. C’est la même touche et le même son, seul le numéro change.
+
+Les logiciels de musique ne sont pas d’accord entre eux non plus : selon le logiciel, le do central s’appelle C3, C4 ou même C5. Pour savoir quelle numérotation suit un logiciel, joue le do central et regarde le nom qu’il affiche. Sur ce site, les numéros suivent la notation internationale : le do central est do4.`,
+    notes: [['C4', 0, 0, 2, 'sol'], ['C4', 0, 2, 2, 'fa']],
+    lecture: { titre: 'Do central', sous: 'do4 dans la notation internationale, do3 en France' },
+  },
+];
+
+export const octaveOuPas = (a, b) => {
+  const na = parseNote(a);
+  const nb = parseNote(b);
+  const d = Math.abs(midiOf(nb) - midiOf(na));
+  const oui = d % 12 === 0;
+  return {
+    notes: [[a, 0, 0, 1], [b, 1, 1, 1]],
+    question: 'Écoute ces deux notes. La deuxième porte-t-elle le même nom que la première, une octave plus haut ou plus bas ?',
+    choix: ['Oui, le même nom', 'Non, un autre nom'],
+    reponse: oui ? 'Oui, le même nom' : 'Non, un autre nom',
+    explication: oui
+      ? `${capitalize(noteLabel(na))} et ${noteLabel(nb)} sont à 12 demi-tons : c’est une octave, les deux notes portent le même nom.`
+      : `${capitalize(noteLabel(na))} et ${noteLabel(nb)} sont à ${d} demi-tons, pas 12 : ce n’est pas une octave, et les deux notes n’ont pas le même nom.`,
+  };
+};
+
+export const oreille = [
+  ['C4', 'C5'],
+  ['A4', 'A3'],
+  ['E4', 'E5'],
+  ['C4', 'B4'],
+  ['D4', 'C#5'],
+  ['G4', 'G#5'],
+  ['F4', 'E5'],
+].map(([a, b]) => octaveOuPas(a, b));
+
+export const nommer = (n, choix) => {
+  // Une touche à nommer, avec do4 en repère ; les noms sont cachés jusqu’à la réponse.
+  const note = parseNote(n);
+  return {
+    notes: [['C4', 0, 0, 1], [n, 1, 1, 2]],
+    montrer: ['keyboard'],
+    cacherNoms: true,
+    question: 'La touche corail est le do central, do4. Quelle est la touche violette ?',
+    choix,
+    reponse: noteLabel(note),
+    explication: `Le do placé juste en dessous de la touche violette est do${note.oct} : c’est donc ${noteLabel(note)}.`,
+  };
+};
+
+export const lirePortee = (n, cle, choix) => {
+  // Une note de la portée à nommer avec son numéro d’octave.
+  const note = parseNote(n);
+  return {
+    notes: [[n, 1, 0, 2]],
+    cle,
+    montrer: ['staff'],
+    cacherNoms: true,
+    question: 'Sur cette portée, quelle est cette note, avec son numéro d’octave ?',
+    choix,
+    reponse: noteLabel(note),
+    explication:
+      note.letter === 0
+        ? `En comptant les do à partir du do central (do4), celui-ci est ${noteLabel(note)}.`
+        : `Le do placé juste en dessous de ce ${noteName(note)} est do${note.oct}, en comptant à partir du do central (do4) : c’est donc ${noteLabel(note)}.`,
+  };
+};
+
+export const oeil = [
+  nommer('E5', ['mi4', 'mi5', 'ré5', 'fa5']),
+  nommer('A4', ['sol4', 'la4', 'la5', 'si4']),
+  nommer('G5', ['sol4', 'sol5', 'fa5', 'la5']),
+  nommer('B4', ['si3', 'si4', 'si5', 'do5']),
+  lirePortee('G4', 'sol', ['sol3', 'sol4', 'sol5', 'la4']),
+  lirePortee('C5', 'sol', ['do4', 'do5', 'do6', 'si4']),
+  lirePortee('F3', 'fa', ['fa2', 'fa3', 'fa4', 'mi3']),
+  lirePortee('B3', 'fa', ['si3', 'si4', 'do4', 'la3']),
+  {
+    notes: [['C4', 0, 0, 2]],
+    cle: 'deux',
+    montrer: ['staff'],
+    question: 'Ce do est le do central. Comment l’appelle-t-on souvent dans la numérotation française ?',
+    choix: ['do2', 'do3', 'do4', 'do5'],
+    reponse: labelFrancais(parseNote('C4')),
+    explication: 'La numérotation française a un numéro de moins que la notation internationale : le do central, do4, y devient do3.',
+  },
+];
+
+<Decouvrir>
+  <Stepper client:load lesson="clavier" etapes={etapes} />
+</Decouvrir>
+
+<Experimenter>
+  <LabClavier client:visible />
+</Experimenter>
+
+<AToi>
+  <Quiz client:visible lesson="clavier" oreille={oreille} oeil={oeil} nbOreille={2} nbOeil={3} />
+</AToi>

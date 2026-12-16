@@ -58,7 +58,9 @@ export default function Keyboard({ onPlay }: Props) {
     if (!list.some((o) => noteName(o.note) === noteName(n.note))) list.push(n);
     active.set(n.midi, list);
   }
-  const label = (m: number) => active.get(m)!.map((n) => noteName(n.note)).join('/');
+  // false : ni le nom des notes jouées, ni le numéro sous les do (questions de lecture du clavier).
+  const names = scene.labels !== false;
+  const label = (m: number) => (names ? active.get(m)!.map((n) => noteName(n.note)).join('/') : '');
 
   const keyProps = (k: Key) => ({
     role: 'button' as const,
@@ -85,12 +87,13 @@ export default function Keyboard({ onPlay }: Props) {
           <g key={k.midi} {...keyProps(k)}>
             <rect x={k.x + 1} y={TOP} width={W - 2} height={WH} rx={5} fill={a ? ROLE[role] : '#fff'} stroke={a ? ROLE[role] : LINE} strokeWidth={1.5} />
             {sounding.includes(k.midi) && <rect x={k.x + 3} y={TOP + 2} width={W - 6} height={WH - 4} rx={4} fill="none" stroke="#fff" strokeWidth={2.5} className="ring" />}
-            {a ? (
+            {a && names ? (
               <text x={k.x + W / 2} y={TOP + WH - 12} textAnchor="middle" fontSize={label(k.midi).length > 4 ? 9.5 : 12} fontWeight={700} fill="#fff">
                 {label(k.midi)}
               </text>
             ) : (
-              isC && (
+              isC &&
+              names && (
                 <text x={k.x + W / 2} y={TOP + WH - 12} textAnchor="middle" fontSize={10} fill={MUTED}>
                   do{k.midi / 12 - 1}
                 </text>
@@ -108,7 +111,7 @@ export default function Keyboard({ onPlay }: Props) {
           <g key={k.midi} {...keyProps(k)}>
             <rect x={k.x} y={TOP} width={BW} height={BH} rx={3} fill={a ? ROLE[role] : INK} stroke={INK} strokeWidth={1} />
             {sounding.includes(k.midi) && <rect x={k.x + 3} y={TOP + 3} width={BW - 6} height={BH - 6} rx={2} fill="none" stroke="#fff" strokeWidth={2} className="ring" />}
-            {a && (
+            {a && names && (
               <g>
                 <rect x={k.x + BW / 2 - pw / 2} y={4} width={pw} height={20} rx={10} fill={ROLE[role]} />
                 <text x={k.x + BW / 2} y={18} textAnchor="middle" fontSize={11} fontWeight={700} fill="#fff">
