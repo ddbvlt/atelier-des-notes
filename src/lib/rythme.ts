@@ -15,6 +15,10 @@ export interface RhythmRow {
   notes?: [string, number, number][];
   /** Le clic du métronome sur chaque temps (par défaut : oui). */
   clic?: boolean;
+  /** Accords et basse : joués, pas dessinés. */
+  accompagnement?: [string, number, number][];
+  /** Batterie : jouée, pas dessinée. */
+  batterie?: Batterie;
 }
 
 export interface RhythmSpec {
@@ -94,10 +98,51 @@ export function jugerTape(ecart: number, tolerance = 0.1): { ok: boolean; texte:
   return { ok: false, texte: `${ecart < 0 ? 'en avance' : 'en retard'} de ${String(ms).replace('.', ',')} s` };
 }
 
-/** « Au clair de la lune » (chanson traditionnelle), un temps par noire : 16 temps. */
-export const AU_CLAIR: [string, number, number][] = [
-  ['C4', 0, 1], ['C4', 1, 1], ['C4', 2, 1], ['D4', 3, 1],
-  ['E4', 4, 2], ['D4', 6, 2],
-  ['C4', 8, 1], ['E4', 9, 1], ['D4', 10, 1], ['D4', 11, 1],
-  ['C4', 12, 4],
-];
+/** Batterie en motif répété : positions en temps dans le motif (0,5 = entre deux temps). */
+export interface Batterie {
+  longueur: number;
+  /** Grosse caisse. */
+  gc?: number[];
+  /** Caisse claire. */
+  cc?: number[];
+  /** Charleston (cymbale). */
+  ch?: number[];
+}
+
+/**
+ * « Néons », une boucle pop écrite pour le site : quatre accords (do, sol, la mineur, fa),
+ * un par groupe de quatre temps, une mélodie, une basse et une batterie. 16 temps.
+ */
+export const BOUCLE = {
+  melodie: [
+    ['G4', 0, 1], ['E4', 1, 1], ['G4', 2, 1], ['A4', 3, 1],
+    ['G4', 4, 2], ['D4', 6, 2],
+    ['C5', 8, 1], ['B4', 9, 1], ['A4', 10, 1], ['E4', 11, 1],
+    ['F4', 12, 1], ['A4', 13, 1], ['G4', 14, 2],
+  ] as [string, number, number][],
+  accompagnement: [
+    // Accords, un par groupe de quatre temps.
+    ['C3', 0, 3.9], ['E3', 0, 3.9], ['G3', 0, 3.9],
+    ['B2', 4, 3.9], ['D3', 4, 3.9], ['G3', 4, 3.9],
+    ['C3', 8, 3.9], ['E3', 8, 3.9], ['A3', 8, 3.9],
+    ['F3', 12, 3.9], ['A3', 12, 3.9], ['C4', 12, 3.9],
+    // Basse : la note de l'accord, deux fois par groupe.
+    ['C2', 0, 1.9], ['C2', 2, 1.9], ['G2', 4, 1.9], ['G2', 6, 1.9],
+    ['A2', 8, 1.9], ['A2', 10, 1.9], ['F2', 12, 1.9], ['F2', 14, 1.9],
+  ] as [string, number, number][],
+  batterie: { longueur: 4, gc: [0, 2], cc: [1, 3], ch: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5] } as Batterie,
+};
+
+/** Une ligne de frise avec la boucle : mélodie seule (dessinée), ou toute la musique. */
+export function boucle(bpm: number, beats = 16, opts: { accent?: number; tout?: boolean; clic?: boolean } = {}): RhythmRow {
+  const tout = opts.tout ?? true;
+  return {
+    bpm,
+    beats,
+    accent: opts.accent,
+    clic: opts.clic,
+    notes: BOUCLE.melodie.filter(([, start]) => start < beats),
+    accompagnement: tout ? BOUCLE.accompagnement.filter(([, start]) => start < beats) : undefined,
+    batterie: tout ? BOUCLE.batterie : undefined,
+  };
+}

@@ -29,18 +29,18 @@ source:
 import Stepper from '../../components/Stepper.tsx';
 import LabPulsation from '../../components/LabPulsation.tsx';
 import Quiz from '../../components/Quiz.tsx';
-import { AU_CLAIR, allure } from '../../lib/rythme';
+import { allure, boucle } from '../../lib/rythme';
 
-export const debut = AU_CLAIR.filter(([, start]) => start < 8);
+export const debut = (bpm) => boucle(bpm, 8);
 
 export const etapes = [
   {
     titre: 'La pulsation',
-    texte: `Écoute *Au clair de la lune* et tape du pied, ou des mains, en suivant la musique. Tes tapes reviennent régulièrement, comme les battements d’un cœur.
+    texte: `Écoute cette boucle pop, écrite pour l’atelier, et tape du pied ou des mains en suivant la musique. Tes tapes reviennent régulièrement, comme les battements d’un cœur. Tu ferais la même chose sur n’importe quelle chanson que tu aimes.
 
-Ce battement régulier qui porte la musique s’appelle la **pulsation**. Chacun de ses battements est un **temps**. Sur la frise, chaque point est un temps, et la mélodie est posée au-dessus.`,
-    rythme: [{ bpm: 100, beats: 16, notes: AU_CLAIR }],
-    lecture: { titre: 'Au clair de la lune', sous: 'la mélodie, et un clic sur chaque temps' },
+Ce battement régulier qui porte la musique s’appelle la **pulsation**. Chacun de ses battements est un **temps**. Sur la frise, chaque point est un temps, et la mélodie est posée au-dessus. La batterie, la basse et les accords jouent aussi, mais seule la mélodie est dessinée.`,
+    rythme: [boucle(100)],
+    lecture: { titre: 'Néons, une boucle pop', sous: 'la musique, et un clic sur chaque temps' },
   },
   {
     titre: 'Des temps réguliers',
@@ -52,20 +52,20 @@ Ce clic régulier est celui d’un **métronome**, un appareil ou une applicatio
   },
   {
     titre: 'Des notes plus longues qu’un temps',
-    texte: `La mélodie ne suit pas la pulsation note pour note. Au début, chaque note dure un temps : do, do, do, ré. Ensuite, mi et ré durent chacun deux temps : pendant qu’ils sonnent, la pulsation continue, et un clic tombe au milieu de la note.
+    texte: `La mélodie ne suit pas la pulsation note pour note. Au début, chaque note dure un temps : sol, mi, sol, la. Ensuite, sol et ré durent chacun deux temps : pendant qu’ils sonnent, la pulsation continue, et un clic tombe au milieu de la note.
 
-À la fin de la phrase, le dernier do dure quatre temps. Regarde sur la frise : sa barre couvre quatre points.`,
-    rythme: [{ bpm: 100, beats: 16, notes: AU_CLAIR }],
-    lecture: { titre: 'Un, deux ou quatre temps', sous: 'la pulsation continue sous les notes longues' },
+Écoute cette fois la mélodie seule, avec le clic. Regarde sur la frise : la barre d’une note de deux temps couvre deux points. La dernière note de la boucle, un sol, dure aussi deux temps.`,
+    rythme: [boucle(100, 16, { tout: false })],
+    lecture: { titre: 'Un ou deux temps', sous: 'la pulsation continue sous les notes longues' },
   },
   {
     titre: 'Le tempo',
-    texte: `La vitesse de la pulsation s’appelle le **tempo**. Écoute le début de la chanson deux fois : d’abord lentement, puis deux fois plus vite.
+    texte: `La vitesse de la pulsation s’appelle le **tempo**. Écoute le début de la boucle deux fois : d’abord lentement, puis deux fois plus vite.
 
 La mélodie ne change pas. Ce sont les mêmes notes, et chacune dure le même nombre de temps. Seul le tempo change. Sur la frise, les temps de la deuxième ligne sont deux fois plus serrés : il en tient deux dans chaque seconde.`,
     rythme: [
-      { bpm: 60, beats: 8, notes: debut },
-      { bpm: 120, beats: 8, notes: debut },
+      debut(60),
+      debut(120),
     ],
     lecture: { titre: 'Lent, puis deux fois plus vite', sous: 'la même mélodie à deux tempos' },
   },
@@ -73,7 +73,7 @@ La mélodie ne change pas. Ce sont les mêmes notes, et chacune dure le même no
     titre: 'Compter le tempo',
     texte: `On donne le tempo en nombre de temps par minute, qu’on appelle **pulsations par minute**. Les logiciels de musique écrivent BPM, de l’anglais *beats per minute*. À 60 pulsations par minute, il y a un temps par seconde, comme la trotteuse d’une montre. À 120, il y en a deux par seconde. À 90, il y en a trois toutes les deux secondes. Les trois lignes de la frise durent chacune quatre secondes.
 
-En dessous de 80 pulsations par minute environ, le tempo paraît lent. Au-dessus de 120, il paraît rapide. Sur une partition, le tempo est souvent écrit en chiffres, ou par un mot italien comme *Adagio* (lent) ou *Allegro* (vif).`,
+En dessous de 80 pulsations par minute environ, le tempo paraît lent. Au-dessus de 120, il paraît rapide. Beaucoup de chansons pop se situent entre les deux, autour de 100 à 130. Dans l’onglet Expérimenter, tu peux taper sur une chanson que tu aimes pour trouver son tempo. Sur une partition, le tempo est souvent écrit en chiffres, ou par un mot italien comme *Adagio* (lent) ou *Allegro* (vif).`,
     rythme: [
       { bpm: 60, beats: 4 },
       { bpm: 90, beats: 6 },
@@ -93,19 +93,19 @@ Dans la première ligne, un temps fort revient tous les deux temps : un, deux, u
     lecture: { titre: 'Par deux, puis par trois', sous: 'un temps fort tous les deux, puis tous les trois temps' },
   },
   {
-    titre: 'Les temps forts de la chanson',
-    texte: `Dans *Au clair de la lune*, un temps fort revient tous les quatre temps. Écoute où il tombe : sur le premier do, sur le mi long, sur le do qui recommence la phrase, puis sur le do final.
+    titre: 'Les temps forts de la boucle',
+    texte: `Dans la boucle, un temps fort revient tous les quatre temps. Écoute ce qui s’y passe : c’est là que l’accord change, et la mélodie y commence chaque groupe : sol, puis le sol long, puis le do aigu, puis le fa.
 
-Les notes importantes, celles qui commencent un groupe ou qui durent longtemps, tombent souvent sur un temps fort. Ces groupes de deux, trois ou quatre temps sont le sujet de la leçon « Mesures à deux, trois et quatre temps ».`,
-    rythme: [{ bpm: 100, beats: 16, notes: AU_CLAIR, accent: 4 }],
-    lecture: { titre: 'Un temps fort tous les quatre temps', sous: 'sur do, mi, do et do' },
+La batterie suit les mêmes groupes. La grosse caisse frappe sur le premier et le troisième temps, et la caisse claire sur les temps faibles, le deuxième et le quatrième. C’est ce va-et-vient entre la grosse caisse et la caisse claire qui fait balancer la plupart des chansons pop. Les groupes de deux, trois ou quatre temps sont le sujet de la leçon « Mesures à deux, trois et quatre temps ».`,
+    rythme: [boucle(100, 16, { accent: 4 })],
+    lecture: { titre: 'Un temps fort tous les quatre temps', sous: 'l’accord change à chaque temps fort' },
   },
 ];
 
 export const comparer = (a, b) => ({
   rythme: [
-    { bpm: a, beats: 8, notes: debut },
-    { bpm: b, beats: 8, notes: debut },
+    debut(a),
+    debut(b),
   ],
   question: 'Écoute les deux extraits. Le deuxième est-il plus rapide ou plus lent que le premier ?',
   choix: ['Plus rapide', 'Plus lent'],
@@ -126,7 +126,7 @@ export const parCombien = (n, bpm, oeil) => ({
 });
 
 export const lentOuRapide = (bpm) => ({
-  rythme: [{ bpm, beats: 8, notes: debut }],
+  rythme: [debut(bpm)],
   question: 'Écoute cet extrait. Son tempo est-il plutôt lent ou plutôt rapide ?',
   choix: ['Plutôt lent', 'Plutôt rapide'],
   reponse: bpm < 100 ? 'Plutôt lent' : 'Plutôt rapide',

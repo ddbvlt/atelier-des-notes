@@ -190,6 +190,59 @@ export function clickAt(when: number, strong: boolean) {
   o.stop(when + 0.09);
 }
 
+let noise: AudioBuffer | null = null;
+function noiseBuffer(c: AudioContext) {
+  if (!noise) {
+    noise = c.createBuffer(1, Math.round(c.sampleRate * 0.4), c.sampleRate);
+    const d = noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  return noise;
+}
+
+/** Batterie synthétisée : grosse caisse, caisse claire, charleston. */
+export function drumAt(when: number, kind: 'gc' | 'cc' | 'ch') {
+  if (!ctx || !master) return;
+  const g = ctx.createGain();
+  g.connect(master);
+  if (kind === 'gc') {
+    const o = ctx.createOscillator();
+    o.frequency.setValueAtTime(140, when);
+    o.frequency.exponentialRampToValueAtTime(45, when + 0.14);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(0.9, when + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.32);
+    o.connect(g);
+    o.start(when);
+    o.stop(when + 0.35);
+    return;
+  }
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuffer(ctx);
+  const f = ctx.createBiquadFilter();
+  f.type = kind === 'cc' ? 'bandpass' : 'highpass';
+  f.frequency.value = kind === 'cc' ? 1900 : 7500;
+  const len = kind === 'cc' ? 0.18 : 0.04;
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(kind === 'cc' ? 0.7 : 0.16, when + 0.002);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + len);
+  src.connect(f).connect(g);
+  src.start(when);
+  src.stop(when + len + 0.02);
+  if (kind === 'cc') {
+    // Le corps de la caisse claire.
+    const o = ctx.createOscillator();
+    const og = ctx.createGain();
+    o.frequency.value = 190;
+    og.gain.setValueAtTime(0.0001, when);
+    og.gain.exponentialRampToValueAtTime(0.3, when + 0.003);
+    og.gain.exponentialRampToValueAtTime(0.0001, when + 0.09);
+    o.connect(og).connect(master);
+    o.start(when);
+    o.stop(when + 0.1);
+  }
+}
+
 /** Retard entre l'instant programmé et le son entendu (secondes), quand le navigateur le donne. */
 export function outputLatency(): number {
   if (!ctx) return 0;

@@ -5,7 +5,7 @@
 import { $rhythmPos } from '../lib/store';
 import { midiOf, parseNote } from '../lib/music';
 import { rowDuration, rowStarts, secondsPerBeat, isStrong, type RhythmSpec } from '../lib/rythme';
-import { clickAt, ensureAudio, onStopAll, stopAll, triggerAt } from './audio';
+import { clickAt, drumAt, ensureAudio, onStopAll, stopAll, triggerAt } from './audio';
 
 let pump = 0;
 let raf = 0;
@@ -47,7 +47,7 @@ export function playRhythm(spec: RhythmSpec) {
   const end = starts[last] + rowDuration(spec.rows[last]);
   // Prochain temps à programmer, par ligne.
   const next = spec.rows.map(() => 0);
-  const notes = spec.rows.map((r) => (r.notes ?? []).map(([n, start, dur]) => ({ midi: midiOf(parseNote(n)), start, dur })));
+  const notes = spec.rows.map((r) => [...(r.notes ?? []), ...(r.accompagnement ?? [])].map(([n, start, dur]) => ({ midi: midiOf(parseNote(n)), start, dur })));
 
   const schedule = () => {
     if (running !== me) return;
@@ -64,6 +64,12 @@ export function playRhythm(spec: RhythmSpec) {
           const inRow = k % row.beats;
           if (row.clic !== false) clickAt(when, isStrong(inRow, row.accent));
           for (const n of notes[r]) if (n.start >= inRow && n.start < inRow + 1) triggerAt(n.midi, when + (n.start - inRow) * spb, n.dur * spb * 0.95);
+          const bt = row.batterie;
+          if (bt) {
+            const p = inRow % bt.longueur;
+            for (const kind of ['gc', 'cc', 'ch'] as const)
+              for (const o of bt[kind] ?? []) if (o >= p && o < p + 1) drumAt(when + (o - p) * spb, kind);
+          }
         }
         next[r] = k + 1;
       }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { $activeTab, $rhythm, $rhythmPos, $tapHandler, $taps } from '../lib/store';
-import { allure, AU_CLAIR, jugerTape, secondsPerBeat, tempoDesTapes, tempsLePlusProche, type RhythmSpec } from '../lib/rythme';
+import { allure, boucle, jugerTape, secondsPerBeat, tempoDesTapes, tempsLePlusProche, type RhythmSpec } from '../lib/rythme';
 import { initProgress, markChallenge } from '../lib/progress';
 import { ensureAudio, outputLatency, stopAll } from './audio';
 import { playRhythm, rhythmTime } from './rythme-audio';
@@ -12,8 +12,8 @@ const SERIE = 8;
 const TOLERANCE = 0.1;
 const DEFIS: Defi[] = [
   { id: 'avec-clic', texte: `Lance la musique et tape ${SERIE} temps de suite avec le clic, chacun à moins d’un dixième de seconde.` },
-  { id: 'sans-clic', texte: `Coupe le clic et tape ${SERIE} temps de suite sur la mélodie seule, avec la même précision.` },
-  { id: 'deux-tempos', texte: 'Sans lancer la musique, tape une pulsation régulière autour de 60, puis une autre autour de 120.' },
+  { id: 'sans-clic', texte: `Coupe le clic et tape ${SERIE} temps de suite sur la musique seule, avec la même précision.` },
+  { id: 'deux-tempos', texte: 'Sans lancer la musique de l’atelier, tape une pulsation régulière autour de 60, puis une autre autour de 120.' },
 ];
 
 /** Atelier : taper la pulsation, avec ou sans clic, et trouver son propre tempo. */
@@ -41,7 +41,7 @@ export default function LabPulsation() {
 
   const spec = (): RhythmSpec => ({
     id: `lab-pulsation-${bpm}-${melodie}-${clic}`,
-    rows: [{ bpm, beats: 16, notes: melodie ? AU_CLAIR : undefined, clic }],
+    rows: [melodie ? boucle(bpm, 16, { clic }) : { bpm, beats: 16, clic }],
     loop: true,
     caption: { title: 'Tape avec la pulsation', sub: `${bpm} pulsations par minute, ${allure(bpm)}` },
   });
@@ -147,7 +147,7 @@ export default function LabPulsation() {
       <p className="lab-instruction">
         {playing
           ? 'Tape sur chaque temps : avec le gros bouton, la barre d’espace ou directement sur la frise. Un triangle vert plein veut dire que la tape tombe avec la pulsation.'
-          : 'Lance la musique pour taper avec elle. Musique arrêtée, tape librement : l’atelier te dit à quel tempo tu tapes.'}
+          : 'Lance la musique pour taper avec elle. Musique arrêtée, tape librement : l’atelier te dit à quel tempo tu tapes. Essaie avec une chanson que tu aimes, jouée sur un autre appareil : tu trouveras son tempo.'}
       </p>
       <div className="lab-range">
         <label htmlFor="lab-bpm">Tempo</label>
@@ -157,7 +157,7 @@ export default function LabPulsation() {
       <div className="lab-buttons">
         <label className="lab-check">
           <input type="checkbox" checked={melodie} onChange={(e) => setMelodie(e.target.checked)} />
-          Mélodie
+          Musique
         </label>
         <label className="lab-check">
           <input type="checkbox" checked={clic} onChange={(e) => setClic(e.target.checked)} />
